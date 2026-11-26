@@ -1,0 +1,6 @@
+orbital_virtual_env/
+__pycache__/
+.env
+*.pyc
+.idea/
+app/__pycache__/
