@@ -9,6 +9,14 @@ body[data-role="farmer"] {
 body[data-role="farmer"] .oh-nav a.active { border-left: 5px solid var(--oh-lime); color: var(--oh-green-600); }
 body[data-role="farmer"] .oh-nav .oh-count { background: var(--oh-lime); color: #1b4332; }
 
+/* Farmer topbar (Figma): white bar, bordered language button, bell badge, user block with chevron */
+body[data-role="farmer"] .oh-topbar { background: #fff; border-bottom: 1px solid var(--oh-border); }
+body[data-role="farmer"] .oh-lang-btn { background: #fff; border: 1px solid var(--oh-border); color: #6b6e6a; padding: 7px 12px; }
+.oh-bell-badge { position: absolute; top: -5px; right: -5px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 999px; background: var(--oh-red); color: #fff; font-size: 0.6rem; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; }
+body[data-role="farmer"] .oh-topbar .bi-chevron-down { color: #6b6e6a; }
+.oh-avatar-soft { background: var(--oh-green-100); color: var(--oh-green-600); }
+.oh-user-sub { font-size: 0.62rem; color: var(--oh-muted); }
+
 .fm-title { color: #315142; }
 .fm-muted { color: #828581; }
 

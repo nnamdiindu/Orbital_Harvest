@@ -4,6 +4,7 @@ const ROLES = {
   farmer: {
     label: "Farmer Workspace",
     user: { name: "Billy Kimber", sub: "Billy Kimber Farms" },
+    rich: true, // fuller topbar from the farmer Figma frames: language dropdown, bell badge, user chevron
     nav: [
       ["overview", "Overview", "bi-grid"],
       ["my-farm", "My Farm", "bi-flower1"],
@@ -11,17 +12,25 @@ const ROLES = {
       ["marketplace", "Marketplace", "bi-shop"],
       ["orders", "Orders", "bi-clipboard-check", 2],
       ["deliveries", "Deliveries", "bi-truck", 1],
+      // Pages not built yet: a sixth item overrides the link.
+      ["notifications", "Notifications", "bi-bell", null, "#"],
+      ["settings", "Settings", "bi-gear", null, "#"],
     ],
   },
   buyer: {
     label: "Buyer Workspace",
-    user: { name: "Nara Foods Ltd.", sub: "Buyer account" },
+    user: { name: "Billy Kimber", sub: "NIR FOODS LTD" },
+    rich: true, // same fuller topbar as the farmer frames
+    search: "Search marketplace, orders, suppliers...",
     nav: [
       ["overview", "Overview", "bi-grid"],
       ["marketplace", "Marketplace", "bi-shop"],
-      ["my-orders", "My Orders", "bi-clipboard-check"],
+      ["my-orders", "My Orders", "bi-clipboard-check", 5],
       ["farmers", "Farmers", "bi-people"],
-      ["deliveries", "Deliveries", "bi-truck"],
+      ["deliveries", "Deliveries", "bi-truck", 3],
+      // Pages not built yet: a sixth item overrides the link.
+      ["notifications", "Notifications", "bi-bell", null, "#"],
+      ["settings", "Settings", "bi-gear", null, "#"],
     ],
   },
   transporter: {
@@ -59,8 +68,8 @@ function renderShell() {
 
   const initial = cfg.user.name.charAt(0);
   const links = cfg.nav
-    .map(([slug, label, icon, count]) => `
-      <a href="/${role}/${slug}.html" class="${slug === page ? "active" : ""}">
+    .map(([slug, label, icon, count, href]) => `
+      <a href="${href || `/${role}/${slug}.html`}" class="${slug === page ? "active" : ""}">
         <i class="bi ${icon}"></i><span>${label}</span>${count ? `<span class="oh-count">${count}</span>` : ""}
       </a>`)
     .join("");
@@ -82,12 +91,14 @@ function renderShell() {
   const topbar = `
     <header class="oh-topbar">
       <button class="btn btn-light oh-menu-toggle" id="oh-menu-toggle" aria-label="Menu"><i class="bi bi-list"></i></button>
-      <div class="oh-search"><i class="bi bi-search"></i><input type="search" placeholder="Search products, orders, buyers..." /></div>
+      <div class="oh-search"><i class="bi bi-search"></i><input type="search" placeholder="${cfg.search || "Search products, orders, buyers..."}" /></div>
       <div class="ms-auto d-flex align-items-center gap-2">
-        <button class="btn btn-light btn-sm d-none d-md-inline-flex align-items-center gap-1"><i class="bi bi-translate"></i> EN</button>
+        <button class="btn btn-light btn-sm d-none d-md-inline-flex align-items-center gap-1 oh-lang-btn"><i class="bi bi-translate"></i> EN${cfg.rich ? ' <i class="bi bi-chevron-down"></i>' : ""}</button>
         <button class="btn btn-oh-light btn-sm d-flex align-items-center gap-1"><i class="bi bi-stars"></i> Ask AI</button>
-        <button class="btn btn-light btn-sm position-relative" aria-label="Notifications"><i class="bi bi-bell"></i></button>
-        <span class="d-none d-md-flex align-items-center gap-2 ms-2"><span class="oh-avatar">${initial}</span><span class="small">${cfg.user.name}</span></span>
+        <button class="btn btn-light btn-sm position-relative" aria-label="Notifications"><i class="bi bi-bell"></i>${cfg.rich ? '<span class="oh-bell-badge">3</span>' : ""}</button>
+        ${cfg.rich
+          ? `<span class="d-none d-md-flex align-items-center gap-2 ms-2"><span class="oh-avatar oh-avatar-soft">${initial}</span><span class="lh-sm"><span class="d-block small fw-semibold">${cfg.user.name}</span><span class="d-block oh-user-sub">${cfg.user.sub}</span></span><i class="bi bi-chevron-down small"></i></span>`
+          : `<span class="d-none d-md-flex align-items-center gap-2 ms-2"><span class="oh-avatar">${initial}</span><span class="small">${cfg.user.name}</span></span>`}
       </div>
     </header>`;
 
