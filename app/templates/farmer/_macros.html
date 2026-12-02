@@ -1,0 +1,50 @@
+{# Page title block; wrap action buttons with {% call page_header(...) %}...{% endcall %}. #}
+{% macro page_header(eyebrow, title, sub) -%}
+<div class="fm-head">
+  <div>
+    <div class="oh-eyebrow">{{ eyebrow }}</div>
+    <h1 class="oh-page-title fm-heading">{{ title }}</h1>
+    <p class="fm-lead">{{ sub }}</p>
+  </div>
+  {% if caller %}<div class="fm-head-actions">{{ caller() }}</div>{% endif %}
+</div>
+{%- endmacro %}
+
+{# Card heading: title + subtitle, optional right-hand action via {% call %}. #}
+{% macro card_head(title, sub, divided=true) -%}
+<div class="fm-card-head{{ ' divided' if divided }}">
+  <div><h2 class="fm-card-title">{{ title }}</h2><p class="fm-card-sub">{{ sub }}</p></div>
+  {% if caller %}{{ caller() }}{% endif %}
+</div>
+{%- endmacro %}
+
+{# Stat tile. tone: "" (green) | "blue" | "amber". #}
+{% macro stat_tile(label, value, icon, tone="", id=none) -%}
+<div class="col-12 col-sm-6 col-xl-3"><div class="fm-card fm-stat">
+  <div class="fm-stat-top"><span class="fm-stat-label">{{ label }}</span><span class="fm-stat-icon {{ tone }}"><i class="bi {{ icon }}"></i></span></div>
+  <div class="fm-stat-value"{% if id %} id="{{ id }}"{% endif %}>{{ value }}</div>
+</div></div>
+{%- endmacro %}
+
+{# Status pill from a status key (adds the icon the design uses for Active / Draft). #}
+{% macro pill(status, label=none, small=false) -%}
+{%- set labels = {"pending": "Pending", "processing": "Processing", "confirmed": "Confirmed", "completed": "Completed", "cancelled": "Canceled", "active": "Active", "draft": "Draft", "inactive": "Inactive"} -%}
+<span class="fm-pill fm-pill-{{ status }}{{ ' sm' if small }}" data-pill>{% if status == "active" %}<i class="bi bi-check2"></i>{% elif status == "draft" %}<i class="bi bi-clock"></i>{% endif %}{{ label or labels[status] }}</span>
+{%- endmacro %}
+
+{# Underline tabs; items = [(key, label), ...]. The first one starts active. #}
+{% macro utabs(items) -%}
+<div class="fm-utabs" role="tablist">
+  {% for key, label in items %}<button type="button" class="fm-utab{{ ' active' if loop.first }}" data-filter="{{ key }}">{{ label }}</button>{% endfor %}
+</div>
+{%- endmacro %}
+
+{# Three-dot row menu. items = [(action, label), ...]. #}
+{% macro row_menu(items) -%}
+<div class="dropdown">
+  <button type="button" class="fm-kebab" data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' aria-label="Actions"><i class="bi bi-three-dots-vertical"></i></button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    {% for action, label in items %}<li><button type="button" class="dropdown-item" data-action="{{ action }}">{{ label }}</button></li>{% endfor %}
+  </ul>
+</div>
+{%- endmacro %}

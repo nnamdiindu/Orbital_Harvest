@@ -1,0 +1,58 @@
+{% extends "farmer/base.html" %}
+{% from "farmer/_macros.html" import page_header, stat_tile %}
+{% set page = "my-products" %}
+{% set products = [
+  {"id": "PRD-001", "name": "Premium Yellow Maize", "img": "/static/img/farmer/maize.png", "status": "active", "category": "Grains", "location": "Zaria, Kaduna", "qty": 80, "unit": "bags", "price": 23000},
+  {"id": "PRD-001", "name": "Premium Yellow Maize", "img": "/static/img/farmer/maize.png", "status": "active", "category": "Grains", "location": "Zaria, Kaduna", "qty": 80, "unit": "bags", "price": 23000},
+  {"id": "PRD-001", "name": "Premium Yellow Maize", "img": "/static/img/farmer/maize.png", "status": "draft", "category": "Grains", "location": "Zaria, Kaduna", "qty": 80, "unit": "bags", "price": 23000}
+] %}
+{% block title %}My Products{% endblock %}
+
+{% block content %}
+  {% call page_header("Farmer Workspace · Inventory", "My Products", "Manage product availability and marketplace listings in one place") %}
+    <button type="button" class="fm-btn" data-add-product><i class="bi bi-plus-lg"></i> Add Products</button>
+  {% endcall %}
+
+  <div class="row g-3 mb-4">
+    {{ stat_tile("Total Products", products|length, "bi-boxes", id="fm-count-total") }}
+    {{ stat_tile("Active Listings", products|selectattr("status", "equalto", "active")|list|length, "bi-folder-check", "blue", id="fm-count-active") }}
+    {{ stat_tile("Draft listings", products|selectattr("status", "equalto", "draft")|list|length, "bi-clipboard-minus", "amber", id="fm-count-draft") }}
+    {{ stat_tile("Inactive listings", products|selectattr("status", "equalto", "inactive")|list|length, "bi-exclamation-circle", id="fm-count-inactive") }}
+  </div>
+
+  <section class="fm-card">
+    <div class="fm-toolbar">
+      <label class="fm-search"><i class="bi bi-search"></i><input type="search" id="fm-product-search" placeholder="Search products.." aria-label="Search products"></label>
+      <button type="button" class="fm-btn-ghost ms-auto" data-add-product><i class="bi bi-plus-lg"></i> Add Crop</button>
+    </div>
+    <div class="fm-plist" id="fm-product-list"></div>
+    <p class="fm-empty" id="fm-product-empty" hidden>No products match your search.</p>
+  </section>
+  <script id="fm-products-data" type="application/json">{{ products|tojson }}</script>
+{% endblock %}
+
+{% block modals %}
+<div class="modal fade" id="fm-product-modal" tabindex="-1" aria-labelledby="fm-product-modal-title" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <form class="modal-content" id="fm-product-form">
+      <div class="modal-header"><h2 class="modal-title fs-6 fm-card-title" id="fm-product-modal-title">Add Product</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+      <div class="modal-body">
+        <input type="hidden" name="index">
+        <div class="row g-3">
+          <div class="col-12 fm-field"><label for="pName">Product name</label><input class="form-control" id="pName" name="name" required></div>
+          <div class="col-md-6 fm-field"><label for="pCategory">Category</label>
+            <select class="form-select" id="pCategory" name="category">{% for c in ["Grains", "Legumes", "Vegetables", "Fruits", "Roots", "Others"] %}<option>{{ c }}</option>{% endfor %}</select></div>
+          <div class="col-md-6 fm-field"><label for="pStatus">Status</label>
+            <select class="form-select" id="pStatus" name="status"><option value="active">Active</option><option value="draft">Draft</option><option value="inactive">Inactive</option></select></div>
+          <div class="col-12 fm-field"><label for="pLocation">Location</label><input class="form-control" id="pLocation" name="location" value="Zaria, Kaduna" required></div>
+          <div class="col-md-4 fm-field"><label for="pQty">Available</label><input class="form-control" id="pQty" name="qty" type="number" min="1" required></div>
+          <div class="col-md-4 fm-field"><label for="pUnit">Unit</label>
+            <select class="form-select" id="pUnit" name="unit">{% for u in ["bags", "crates", "tonnes"] %}<option>{{ u }}</option>{% endfor %}</select></div>
+          <div class="col-md-4 fm-field"><label for="pPrice">Price / unit (₦)</label><input class="form-control" id="pPrice" name="price" type="number" min="1" required></div>
+        </div>
+      </div>
+      <div class="modal-footer"><button type="button" class="fm-btn-ghost" data-bs-dismiss="modal">Cancel</button><button type="submit" class="fm-btn">Save product</button></div>
+    </form>
+  </div>
+</div>
+{% endblock %}

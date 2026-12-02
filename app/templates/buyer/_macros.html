@@ -1,0 +1,66 @@
+{# Page title block. #}
+{% macro page_header(eyebrow, title, sub) -%}
+<div class="by-head">
+  <div class="by-eyebrow">{{ eyebrow }}</div>
+  <h1 class="by-h1">{{ title }}</h1>
+  <p class="by-lead">{{ sub }}</p>
+</div>
+{%- endmacro %}
+
+{# Card heading: title + subtitle, optional leading icon square, optional right-hand action via {% call %}. #}
+{% macro card_head(title, sub, divided=true, icon=none) -%}
+<div class="by-card-head{{ ' divided' if divided }}">
+  <div class="d-flex align-items-center gap-2">
+    {% if icon %}<span class="by-icon-sq"><i class="bi {{ icon }}"></i></span>{% endif %}
+    <div><h2 class="by-title">{{ title }}</h2><p class="by-sub">{{ sub }}</p></div>
+  </div>
+  {% if caller %}{{ caller() }}{% endif %}
+</div>
+{%- endmacro %}
+
+{# Stat tile. tone: "" (green) | "blue" | "amber". #}
+{% macro stat_tile(label, value, note, icon, tone="", note_icon=none) -%}
+<div class="col-12 col-sm-6 col-xl-3"><div class="by-card by-stat">
+  <div class="by-stat-top"><span class="by-stat-label">{{ label }}</span><span class="by-stat-icon {{ tone }}"><i class="bi {{ icon }}"></i></span></div>
+  <div class="by-stat-value">{{ value }}</div>
+  <div class="by-stat-note">{% if note_icon %}<i class="bi {{ note_icon }}"></i> {% endif %}{{ note }}</div>
+</div></div>
+{%- endmacro %}
+
+{# Status pill from a status key. #}
+{% macro pill(status, label=none) -%}
+{%- set labels = {"pending": "Pending", "processing": "Processing", "transit": "In Transit", "delivered": "Delivered", "completed": "Completed", "canceled": "Canceled"} -%}
+<span class="by-pill by-pill-{{ status }}" data-pill>{{ label or labels[status] }}</span>
+{%- endmacro %}
+
+{# Three-dot row menu. items = [(action, label), ...]. #}
+{% macro row_menu(items) -%}
+<div class="dropdown">
+  <button type="button" class="by-kebab" data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' aria-label="Actions"><i class="bi bi-three-dots-vertical"></i></button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    {% for action, label in items %}<li><button type="button" class="dropdown-item" data-action="{{ action }}">{{ label }}</button></li>{% endfor %}
+  </ul>
+</div>
+{%- endmacro %}
+
+{# Category chips used by the search cards. Each links/filters by data-category. #}
+{% macro category_chips(extra_class="") -%}
+{%- set cats = [("grains", "Grains"), ("tubers", "Tubers"), ("vegetables", "Vegetables"), ("fruits", "Fruits"), ("legumes", "Legumes"), ("livestock products", "Livestock products"), ("others", "Other")] -%}
+{% for key, label in cats %}<button type="button" class="by-chip {{ extra_class }}" data-category="{{ key }}">{{ label }}</button>{% endfor %}
+{%- endmacro %}
+
+{# Featured product tile (overview). p = dict with img, name, code, qty, price, supplier, loc. #}
+{% macro product_tile(p) -%}
+<div class="col-md-6 col-xl-4"><article class="by-product">
+  <div class="by-product-img"><img src="{{ p.img }}" alt="{{ p.name }}"><span class="by-avail"><i class="bi bi-check2"></i> Available</span></div>
+  <div class="by-product-body">
+    <div><div class="by-code">{{ p.code }}</div><h3 class="by-product-name">{{ p.name }}</h3></div>
+    <div class="by-split">
+      <div class="by-meta">Available<b>{{ p.qty }}</b></div>
+      <div class="by-meta text-end">Price<div class="by-price">{{ p.price }} <span>/ 50 kg bag</span></div></div>
+    </div>
+    <div class="by-split by-supplier"><span>{{ p.supplier }}</span><span>{{ p.loc }}</span></div>
+    <a class="by-btn-outline mt-auto" href="/buyer/marketplace.html">View Details</a>
+  </div>
+</article></div>
+{%- endmacro %}

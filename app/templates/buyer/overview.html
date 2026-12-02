@@ -1,108 +1,132 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Overview | Orbital Harvest Buyer</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-  <link href="/static/css/styles.css" rel="stylesheet">
-  <link href="/static/css/buyer.css" rel="stylesheet">
-</head>
-<body data-role="buyer" data-page="overview">
-  <main id="page-content">
-    <div class="by-eyebrow mt-3">Buyer workspace · Overview</div>
-    <h1 class="by-h1">Good Morning, Billy Kimber</h1>
-    <p class="by-lead">Here's what's happening across your orders and deliveries today</p>
-    <div class="row g-3 mb-4">
-      <div class="col-6 col-lg-3"><div class="by-card by-stat">
-        <div class="d-flex justify-content-between align-items-start"><span class="by-stat-label">Active Orders</span><span class="by-stat-icon"><i class="bi bi-clipboard-check"></i></span></div>
-        <div class="by-stat-value">5</div><div class="by-sub">2 awaiting payment</div>
-      </div></div>
-      <div class="col-6 col-lg-3"><div class="by-card by-stat">
-        <div class="d-flex justify-content-between align-items-start"><span class="by-stat-label">Marketplace Listings</span><span class="by-stat-icon"><i class="bi bi-shop"></i></span></div>
-        <div class="by-stat-value">6</div><div class="by-sub">Available to buy</div>
-      </div></div>
-      <div class="col-6 col-lg-3"><div class="by-card by-stat">
-        <div class="d-flex justify-content-between align-items-start"><span class="by-stat-label">Deliveries In Progress</span><span class="by-stat-icon"><i class="bi bi-truck"></i></span></div>
-        <div class="by-stat-value">3</div><div class="by-sub">1 currently in transit</div>
-      </div></div>
-      <div class="col-6 col-lg-3"><div class="by-card by-stat">
-        <div class="d-flex justify-content-between align-items-start"><span class="by-stat-label">Total Purchases</span><span class="by-stat-icon"><i class="bi bi-wallet2"></i></span></div>
-        <div class="by-stat-value">₦2,500,000</div><div class="by-sub">Completed orders</div>
-      </div></div>
+{% extends "buyer/base.html" %}
+{% from "buyer/_macros.html" import page_header, card_head, stat_tile, pill, row_menu, category_chips, product_tile %}
+{% set page = "overview" %}
+{% block title %}Overview{% endblock %}
+
+{% block content %}
+  {{ page_header("Buyer overview - NRI Foods Ltd", "Welcome back, Billy", "Discover quality agricultural products and manage your purchase") }}
+
+  <!-- Stats -->
+  <div class="row g-3 mb-4">
+    {{ stat_tile("Active Orders", "4", "2 awaiting action", "bi-clipboard-check", "blue", "bi-info-circle") }}
+    {{ stat_tile("Pending Deliveries", "2", "1 currently in transit", "bi-truck", "amber", "bi-info-circle") }}
+    {{ stat_tile("Completed Purchases", "12", "For entire period", "bi-check2-square") }}
+    {{ stat_tile("Total Purchase Value", "₦8,420,000", "Purchase records", "bi-journal-text") }}
+  </div>
+
+  <!-- Search -->
+  <section class="by-card by-find mb-4">
+    <div class="d-flex align-items-center gap-2">
+      <span class="by-icon-sq"><i class="bi bi-search"></i></span>
+      <div><h2 class="by-title">What are you looking to buy?</h2><p class="by-sub">Search products and supplies across Nigeria</p></div>
     </div>
-    <div class="row g-3 mb-4">
-      <div class="col-lg-8">
-        <div class="by-card by-card-pad h-100">
-          <h2 class="by-title">Featured Marketplace Listings</h2><p class="by-sub mb-3">Fresh sample listings from verified suppliers</p>
-          <div class="row g-3">
-          <div class="col-md-4"><div class="by-product">
-            <div class="by-product-img" style="background-image:url('/static/img/buyer/beans.png')"><span class="by-avail"><i class="bi bi-check2"></i> Available</span></div>
-            <div class="by-product-body"><div class="by-code">LEGUMES · MKT · 001</div><h3 class="by-product-name">Premium White Beans</h3>
-              <div class="by-price">₦23,000 <span class="by-meta">/ 50 kg bag</span></div>
-              <a class="by-btn-outline text-center text-decoration-none" href="/buyer/marketplace.html">View Details</a></div>
-          </div></div>
-          <div class="col-md-4"><div class="by-product">
-            <div class="by-product-img" style="background-image:url('/static/img/buyer/tomatoes.png')"><span class="by-avail"><i class="bi bi-check2"></i> Available</span></div>
-            <div class="by-product-body"><div class="by-code">LEGUMES · MKT · 001</div><h3 class="by-product-name">Premium Red Tomatoes</h3>
-              <div class="by-price">₦23,000 <span class="by-meta">/ 50 kg bag</span></div>
-              <a class="by-btn-outline text-center text-decoration-none" href="/buyer/marketplace.html">View Details</a></div>
-          </div></div>
-          <div class="col-md-4"><div class="by-product">
-            <div class="by-product-img" style="background-image:url('/static/img/buyer/rice.png')"><span class="by-avail"><i class="bi bi-check2"></i> Available</span></div>
-            <div class="by-product-body"><div class="by-code">LEGUMES · MKT · 001</div><h3 class="by-product-name">Premium White Rice</h3>
-              <div class="by-price">₦23,000 <span class="by-meta">/ 50 kg bag</span></div>
-              <a class="by-btn-outline text-center text-decoration-none" href="/buyer/marketplace.html">View Details</a></div>
-          </div></div>
-          </div>
-        </div>
+    <form id="by-home-search" class="by-search-row" role="search">
+      <label class="by-search" for="by-home-q"><i class="bi bi-search"></i><input id="by-home-q" name="q" type="search" placeholder="Search for crops, produce or suppliers..."></label>
+      <button class="by-btn" type="submit">Search</button>
+    </form>
+    <div class="by-chips" id="by-home-chips">{{ category_chips() }}</div>
+  </section>
+
+  <!-- Featured products -->
+  {% set featured = [
+    {"img": "/static/img/buyer/beans.png", "name": "Premium White Beans", "code": "Legumes · MKT · 001", "qty": "80 50 kg bags", "price": "₦23,000", "supplier": "Yusuf Family Farms", "loc": "Zaria, Kaduna"},
+    {"img": "/static/img/buyer/tomatoes.png", "name": "Premium Red Tomatoes", "code": "Legumes · MKT · 001", "qty": "80 50 kg bags", "price": "₦23,000", "supplier": "Yusuf Family Farms", "loc": "Zaria, Kaduna"},
+    {"img": "/static/img/farmer/maize.png", "name": "Premium Yellow Maize", "code": "Legumes · MKT · 001", "qty": "80 50 kg bags", "price": "₦23,000", "supplier": "Yusuf Family Farms", "loc": "Zaria, Kaduna"},
+  ] %}
+  <section class="by-card mb-4">
+    {% call card_head("Featured Products", "Sample listings from agricultural suppliers", false) %}
+      <a href="/buyer/marketplace.html" class="by-link">View marketplace <i class="bi bi-chevron-right"></i></a>
+    {% endcall %}
+    <div class="px-4 pb-4"><div class="row g-3">
+      {% for p in featured + featured %}{{ product_tile(p) }}{% endfor %}
+    </div></div>
+  </section>
+
+  <!-- Recent orders + delivery tracking -->
+  <div class="row g-3 mb-4">
+    <div class="col-lg-8"><section class="by-card h-100 overflow-hidden">
+      {% call card_head("Recent Orders", "Latest purchases") %}
+        <a href="/buyer/my-orders.html" class="by-link">View all orders <i class="bi bi-chevron-right"></i></a>
+      {% endcall %}
+      <div class="table-responsive">
+        <table class="by-table">
+          <thead><tr><th>Order</th><th>Supplier &amp; Product</th><th>Quantity</th><th>Total</th><th>Delivery</th><th></th></tr></thead>
+          <tbody>
+            {% for status in ["processing", "pending", "completed", "pending", "completed"] %}
+            <tr>
+              <td><div class="strong">OH-240618</div><div class="sub">16 Nov 2026</div></td>
+              <td><div class="strong">Nara Foods Ltd.</div><div class="sub">Premium White Maize</div></td>
+              <td>80 bags</td>
+              <td class="money">₦1,840,000</td>
+              <td>{{ pill(status) }}</td>
+              <td>{{ row_menu([("orders", "View in My Orders"), ("track", "Track delivery")]) }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
       </div>
-      <div class="col-lg-4">
-        <div class="by-card by-card-pad h-100">
-          <h2 class="by-title">Quick Actions</h2><p class="by-sub mb-2">Common tasks</p>
-          <div class="by-quick">
-            <a href="/buyer/marketplace.html"><span><i class="bi bi-shop me-2"></i>Browse Marketplace</span><i class="bi bi-chevron-right"></i></a>
-            <a href="/buyer/my-orders.html"><span><i class="bi bi-clipboard-check me-2"></i>View Orders</span><i class="bi bi-chevron-right"></i></a>
-            <a href="/buyer/farmers.html"><span><i class="bi bi-people me-2"></i>Find Farmers</span><i class="bi bi-chevron-right"></i></a>
-            <a href="/buyer/deliveries.html"><span><i class="bi bi-truck me-2"></i>Track Deliveries</span><i class="bi bi-chevron-right"></i></a>
-          </div>
+    </section></div>
+
+    <div class="col-lg-4"><section class="by-card h-100">
+      {{ card_head("Delivery Tracking", "CH-240618 - No Vehicle location") }}
+      <div class="by-card-pad">
+        <div class="by-carrier">
+          <i class="bi bi-truck"></i>
+          <div><div class="k">Transporter</div><div class="v">Balogun Haulage</div><div>Yusuf Family Farms, Zaria, Kaduna - Ikeja, Lagos</div></div>
         </div>
+        <ul class="by-timeline compact">
+          <li class="done"><span class="by-dot"><i class="bi bi-check2"></i></span><div><div class="by-step">Order confirmed</div><div class="by-step-sub">Sample order CH-240618</div></div></li>
+          <li class="done"><span class="by-dot"><i class="bi bi-check2"></i></span><div><div class="by-step">Payment record received</div><div class="by-step-sub">Event recorded</div></div></li>
+          <li class="done"><span class="by-dot"><i class="bi bi-check2"></i></span><div><div class="by-step">Transporter assigned</div><div class="by-step-sub">Event recorded</div></div></li>
+          <li class="done"><span class="by-dot"><i class="bi bi-check2"></i></span><div><div class="by-step">Product picked up</div><div class="by-step-sub">Event recorded</div></div></li>
+          <li class="current"><span class="by-dot"></span><div><div class="by-step">In transit</div><div class="by-step-sub">Event recorded</div></div></li>
+          <li class="todo"><span class="by-dot"></span><div><div class="by-step">Delivered</div><div class="by-step-sub">Awaiting update</div></div></li>
+          <li class="todo"><span class="by-dot"></span><div><div class="by-step">Buyer confirmation</div><div class="by-step-sub">Awaiting update</div></div></li>
+        </ul>
       </div>
+    </section></div>
+  </div>
+
+  <!-- Recommended products -->
+  <section class="by-card mb-4">
+    {{ card_head("Recommended Products", "Suggestions only") }}
+    <div class="by-rec">
+      {% for i in range(3) %}
+      <a class="by-rec-tile" href="/buyer/marketplace.html?category=vegetables">
+        <img src="/static/img/buyer/tomatoes.png" alt="">
+        <div><div class="by-rec-cat">Vegetables</div><div class="by-rec-name">Fresh Red Tomatoes</div><div class="by-rec-price">₦21,000 / 50kg Basket</div></div>
+      </a>
+      {% endfor %}
     </div>
-    <div class="row g-3 mb-4">
-      <div class="col-lg-8">
-        <div class="by-card h-100">
-          <div class="d-flex justify-content-between align-items-center by-card-pad"><div><h2 class="by-title">Recent Orders</h2><p class="by-sub">Latest sample purchases</p></div><a class="small" href="/buyer/my-orders.html">View all orders</a></div>
-          <div class="table-responsive"><table class="by-table"><thead><tr><th>Order</th><th>Supplier</th><th>Quantity</th><th>Amount</th><th>Status</th></tr></thead><tbody>
-            <tr><td><strong>OH-240618</strong>16 Nov 2026</td><td><strong>Arewa fresh Mart</strong>Wuse II Abuja</td><td>40 crates</td><td><strong>₦500,000</strong></td><td><span class="by-pill by-pill-pending">Pending</span></td></tr>
-            <tr><td><strong>OH-240618</strong>16 Nov 2026</td><td><strong>Arewa fresh Mart</strong>Wuse II Abuja</td><td>40 crates</td><td><strong>₦500,000</strong></td><td><span class="by-pill by-pill-processing">Processing</span></td></tr>
-            <tr><td><strong>OH-240618</strong>16 Nov 2026</td><td><strong>Arewa fresh Mart</strong>Wuse II Abuja</td><td>40 crates</td><td><strong>₦500,000</strong></td><td><span class="by-pill by-pill-completed">Completed</span></td></tr>
-          </tbody></table></div>
+  </section>
+
+  <!-- Ask AI + quick actions -->
+  <div class="row g-3">
+    <div class="col-lg-8"><section class="by-card h-100">
+      {{ card_head("Find better opportunities with Orbital AI", "Compare listings, understand market information, and prepare purchasing questions", true, "bi-stars") }}
+      <div class="by-card-pad">
+        <form id="by-ai-form" class="by-ai-input">
+          <input type="text" name="q" placeholder="Type your agricultural question...." aria-label="Agricultural question">
+          <button class="by-ai-send" type="submit" aria-label="Send"><i class="bi bi-chevron-right"></i></button>
+        </form>
+        <div class="by-chips mt-3">
+          <button type="button" class="by-chip" data-ai-prompt="Find Maize suppliers in Calabar?">Find Maize suppliers in Calabar?</button>
+          <button type="button" class="by-chip" data-ai-prompt="Compare available tomato listings">Compare available tomato listings</button>
+          <button type="button" class="by-chip" data-ai-prompt="What should I consider when buying in bulk?">What should I consider when buying in bulk?</button>
         </div>
+        <div id="by-ai-reply" class="by-ai-reply mt-3" hidden></div>
+        <p class="by-note mt-3"><i class="bi bi-info-circle"></i> Orbital AI provides knowledge-assisted information. Verify critical decisions with relevant experts and local conditions</p>
       </div>
-      <div class="col-lg-4">
-        <div class="by-card by-card-pad h-100">
-          <h2 class="by-title">Delivery Updates</h2><p class="by-sub mb-3">DLV-80418 · Order OH-240618</p>
-          <div class="by-ai-box mb-3"><div class="by-sub">Current status</div><div class="by-step">In transit</div><div class="by-sub">Zaria, Kaduna → Ikeja, Lagos</div></div>
-          <ul class="by-timeline">
-            <li><span class="by-dot"><i class="bi bi-check2-all"></i></span><div><div class="by-step">Delivery created</div><div class="by-step-sub">20 Nov · Record</div></div></li>
-            <li><span class="by-dot"><i class="bi bi-check2-all"></i></span><div><div class="by-step">Transporter assigned</div><div class="by-step-sub">Balogun Haulage</div></div></li>
-            <li class="current"><span class="by-dot"></span><div><div class="by-step">In transit</div><div class="by-step-sub">Current workflow status</div></div></li>
-            <li class="pending"><span class="by-dot"></span><div><div class="by-step">Delivered</div><div class="by-step-sub">Awaiting transporter update</div></div></li>
-          </ul>
-        </div>
+    </section></div>
+
+    <div class="col-lg-4"><section class="by-card h-100">
+      {{ card_head("Quick Actions", "Common tasks") }}
+      <div class="by-quick py-2">
+        <a href="/buyer/marketplace.html"><i class="bi bi-search"></i>View Marketplace<i class="bi bi-chevron-right"></i></a>
+        <a href="/buyer/deliveries.html"><i class="bi bi-truck"></i>Track Order<i class="bi bi-chevron-right"></i></a>
+        <a href="/buyer/my-orders.html"><i class="bi bi-wallet2"></i>View Payments<i class="bi bi-chevron-right"></i></a>
+        <a href="/buyer/farmers.html"><i class="bi bi-people"></i>Find Suppliers<i class="bi bi-chevron-right"></i></a>
       </div>
-    </div>
-    <div class="by-card by-card-pad">
-      <div class="d-flex align-items-center gap-2 mb-3"><span class="by-farmer-icon" style="width:35px;height:35px"><i class="bi bi-stars"></i></span><div><h2 class="by-title">Ask Orbital AI</h2><p class="by-sub">Get knowledge-assisted buying guidance</p></div></div>
-      <form id="ask-form" class="d-flex gap-2 mb-3"><input name="q" class="by-field flex-grow-1" placeholder="Type your question..."><button class="by-btn" type="submit"><i class="bi bi-arrow-right"></i></button></form>
-      <div class="d-flex flex-wrap gap-2"><button type="button" class="by-chip" data-ask="How do I compare supplier prices?">How do I compare supplier prices?</button><button type="button" class="by-chip" data-ask="What grade of maize should I buy?">What grade of maize should I buy?</button></div>
-      <p id="ask-out" class="by-sub mt-3 d-none"></p>
-    </div>
-  </main>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="/static/js/layout.js"></script>
-  <script src="/static/js/buyer.js"></script>
-</body>
-</html>
+    </section></div>
+  </div>
+{% endblock %}

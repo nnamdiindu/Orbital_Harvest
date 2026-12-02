@@ -1,0 +1,56 @@
+{% extends "farmer/base.html" %}
+{% from "farmer/_macros.html" import page_header, card_head, pill, row_menu %}
+{% set page = "deliveries" %}
+{# stage = number of completed steps in the 5-step workflow (see DELIVERY_STEPS in farmer.js). #}
+{% set deliveries = [
+  {"id": "DLV-80418", "order": "OH-240618", "transporter": "Balogun Haulage", "pickup_point": "Yusuf Family Farms, Zaria", "destination": "Ikeja, Lagos", "scheduled": "19 Dec 2026- 08:00", "history_pickup": "26 Nov 2026 - 08:00", "history_destination": "Ikeja, lagos", "status": "processing", "stage": 3},
+  {"id": "DLV-80418", "order": "OH-240618", "transporter": "Balogun Haulage", "pickup_point": "Yusuf Family Farms, Zaria", "destination": "Ikeja, Lagos", "scheduled": "19 Dec 2026- 08:00", "history_pickup": "19 Dec 2026 - 08:00", "history_destination": "Ikeja, Lagos", "status": "pending", "stage": 1},
+  {"id": "DLV-80418", "order": "OH-240618", "transporter": "Balogun Haulage", "pickup_point": "Yusuf Family Farms, Zaria", "destination": "Ikeja, Lagos", "scheduled": "19 Dec 2026- 08:00", "history_pickup": "19 Dec 2026 - 08:00", "history_destination": "Ikeja, Lagos", "status": "processing", "stage": 3},
+  {"id": "DLV-80418", "order": "OH-240618", "transporter": "Balogun Haulage", "pickup_point": "Yusuf Family Farms, Zaria", "destination": "Ikeja, Lagos", "scheduled": "19 Dec 2026- 08:00", "history_pickup": "19 Dec 2026 - 08:00", "history_destination": "Ikeja, Lagos", "status": "completed", "stage": 5},
+  {"id": "DLV-80418", "order": "OH-240618", "transporter": "Balogun Haulage", "pickup_point": "Yusuf Family Farms, Zaria", "destination": "Ikeja, Lagos", "scheduled": "19 Dec 2026- 08:00", "history_pickup": "19 Dec 2026 - 08:00", "history_destination": "Ikeja, Lagos", "status": "completed", "stage": 5}
+] %}
+{% block title %}Deliveries{% endblock %}
+
+{% block content %}
+  {{ page_header("Farmer Workspace · Logistics", "Deliveries", "Review scheduled pickups, transporter details, and delivery history") }}
+
+  <section class="fm-card overflow-hidden">
+    <div class="table-responsive">
+      <table class="fm-table">
+        <thead><tr><th>Delivery</th><th>Order</th><th>Transporter</th><th>Pickup point</th><th>Destination</th><th>Scheduled pickup</th><th>Status</th><th></th></tr></thead>
+        <tbody>
+          {% for d in deliveries %}
+          <tr class="fm-row-select{{ ' selected' if loop.first }}" tabindex="0" data-id="{{ d.id }}" data-order="{{ d.order }}" data-status="{{ d.status }}" data-stage="{{ d.stage }}" data-transporter="{{ d.transporter }}" data-pickup-point="{{ d.pickup_point }}" data-pickup="{{ d.history_pickup }}" data-destination="{{ d.history_destination }}">
+            <td class="strong" style="font-size:.95rem">{{ d.id }}</td>
+            <td>{{ d.order }}</td>
+            <td>{{ d.transporter }}</td>
+            <td>{{ d.pickup_point }}</td>
+            <td class="strong">{{ d.destination }}</td>
+            <td>{{ d.scheduled }}</td>
+            <td>{{ pill(d.status) }}</td>
+            <td class="text-end">{{ row_menu([("view", "View history")]) }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="fm-dl-grid">
+    <section class="fm-card overflow-hidden">
+      {% call card_head("Delivery History", "DLV-80418 · Order OH-240618", divided=false) %}<span id="fm-dl-pill">{{ pill("processing") }}</span>{% endcall %}
+      <div class="fm-dl-meta">
+        <div><div class="k">Transporter</div><div class="v" data-dl="transporter">Balogun Haulage</div></div>
+        <div><div class="k">Scheduled pickup</div><div class="v" data-dl="pickup">26 Nov 2026 - 08:00</div></div>
+        <div><div class="k">Pickup point</div><div class="v" data-dl="pickup-point">Yusuf Family Farms, Zaria</div></div>
+        <div><div class="k">Destination</div><div class="v" data-dl="destination">Ikeja, lagos</div></div>
+      </div>
+      <ul class="fm-tl" id="fm-dl-steps"></ul>
+    </section>
+
+    <section class="fm-card">
+      {% call card_head("Route Reference", "Location details were provided for this delivery") %}{% endcall %}
+      <div class="fm-card-body"><img class="fm-route-map" src="/static/img/transporter/route-map.png" alt="Route map for the selected delivery"></div>
+    </section>
+  </div>
+{% endblock %}

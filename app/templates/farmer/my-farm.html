@@ -1,0 +1,135 @@
+{% extends "farmer/base.html" %}
+{% from "farmer/_macros.html" import page_header, card_head %}
+{% set page = "my-farm" %}
+{% set crops = [
+  {"name": "Yellow Maize", "status": "active", "stage": "Growing", "note": "Rain-fed field. Monitor drying conditions before storage.", "harvest": "Estimated Jan–Mar 2027", "qty": "80 bags recorded available"},
+  {"name": "Yellow Maize", "status": "active", "stage": "Growing", "note": "Rain-fed field. Monitor drying conditions before storage.", "harvest": "Estimated Jan–Mar 2027", "qty": "80 bags recorded available"},
+  {"name": "Yellow Maize", "status": "active", "stage": "Growing", "note": "Rain-fed field. Monitor drying conditions before storage.", "harvest": "Estimated Jan–Mar 2027", "qty": "80 bags recorded available"}
+] %}
+{% block title %}My Farm{% endblock %}
+
+{% block content %}
+  {% call page_header("Farmer Workspace · My Farm", "My Farm", "Keep your farm information and crop records clear and up to date") %}
+    <button type="button" class="fm-btn" data-edit-modal="fm-profile-modal"><i class="bi bi-gear"></i> Edit Profile</button>
+  {% endcall %}
+
+  <div class="fm-farm-grid">
+    <section class="fm-card">
+      <div class="fm-farm-cover-wrap">
+        <img class="fm-farm-cover" src="/static/img/farmer/farm.jpg" alt="Workers harvesting vegetables inside the Billy Kimber Farms greenhouse">
+        <span class="fm-farm-logo"><i class="bi bi-flower1"></i></span>
+      </div>
+      <div class="fm-farm-body">
+        <div class="d-flex justify-content-between align-items-start gap-3">
+          <div>
+            <div class="fm-code">PRIMARY FARM</div>
+            <h2 class="fm-farm-name" data-bind="name">Billy Kimber Farms</h2>
+            <div class="fm-prow-loc" data-bind="location">Zaria, Kaduna State</div>
+          </div>
+          <span class="fm-pill fm-pill-active"><i class="bi bi-check2"></i> Active</span>
+        </div>
+        <p class="fm-farm-desc" data-bind="description">A family-operated mixed crop farm producing maize, tomatoes, and cowpeas for buyers across northern Nigeria.</p>
+      </div>
+      <div class="fm-farm-meta">
+        <div><div class="fm-meta-label">Farm size</div><div class="fm-meta-value" data-bind="size">12 hectares</div></div>
+        <div><div class="fm-meta-label">Crops cultivated</div><div class="fm-meta-value" data-bind="crops">Yellow Maize, Roma Tomatoes, Brown Cowpeas</div></div>
+        <div><div class="fm-meta-label">Production capacity</div><div class="fm-meta-value" data-bind="capacity">Approx. 120 tonnes per production cycle</div></div>
+        <div><div class="fm-meta-label">Farm location</div><div class="fm-meta-value" data-bind="location">Zaria, Kaduna State</div></div>
+      </div>
+    </section>
+
+    <section class="fm-card d-flex flex-column">
+      <div class="fm-card-head divided" style="justify-content:flex-start;gap:12px;padding:20px 22px">
+        <span class="fm-icon-sq"><i class="bi bi-person"></i></span>
+        <div><h2 class="fm-card-title">Contact Information</h2><p class="fm-card-sub">Primary farm contact</p></div>
+      </div>
+      <div class="fm-contact-body flex-grow-1">
+        <div><div class="fm-contact-label">Contact person</div><div class="fm-contact-value" data-bind="person">Amina Yusuf</div></div>
+        <div><div class="fm-contact-label">Phone number</div><div class="fm-contact-value" data-bind="phone">+234 803 456 7812</div></div>
+        <div><div class="fm-contact-label">Email address</div><div class="fm-contact-value" data-bind="email">billy@billykimberfarms.com</div></div>
+        <div><div class="fm-contact-label">Preferred contact</div><div class="fm-contact-value" data-bind="preferred">Phone call or WhatsApp</div></div>
+        <button type="button" class="fm-btn-ghost block mt-auto" data-edit-modal="fm-contact-modal"><i class="bi bi-gear fs-5"></i> Edit Contact Details</button>
+      </div>
+    </section>
+  </div>
+
+  <section class="fm-card mb-4">
+    {% call card_head("Farm Images", "Sample images connected to the farm profile") %}
+      <button type="button" class="fm-btn-ghost" id="fm-add-images"><i class="bi bi-plus-lg"></i> Add Images</button>
+      <input type="file" id="fm-image-input" accept="image/*" multiple hidden>
+    {% endcall %}
+    <div class="fm-photos" id="fm-photos">
+      <img class="fm-photo" src="/static/img/farmer/farm.jpg" alt="Farm image 1">
+      <img class="fm-photo" src="/static/img/farmer/farm.jpg" alt="Farm image 2">
+      <img class="fm-photo" src="/static/img/farmer/farm.jpg" alt="Farm image 3">
+    </div>
+  </section>
+
+  <section class="fm-card">
+    {% call card_head("Crops Cultivated", "Production information entered by the farmer") %}
+      <button type="button" class="fm-btn-ghost" data-add-crop><i class="bi bi-plus-lg"></i> Add Crop</button>
+    {% endcall %}
+    <div class="fm-crops" id="fm-crops"></div>
+  </section>
+  <script id="fm-crops-data" type="application/json">{{ crops|tojson }}</script>
+{% endblock %}
+
+{% block modals %}
+<div class="modal fade" id="fm-profile-modal" tabindex="-1" aria-labelledby="fm-profile-title" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <form class="modal-content" data-bind-form>
+      <div class="modal-header"><h2 class="modal-title fs-6 fm-card-title" id="fm-profile-title">Edit Farm Profile</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+      <div class="modal-body"><div class="row g-3">
+        <div class="col-md-6 fm-field"><label for="bf-name">Farm name</label><input class="form-control" id="bf-name" name="name" required></div>
+        <div class="col-md-6 fm-field"><label for="bf-location">Location</label><input class="form-control" id="bf-location" name="location" required></div>
+        <div class="col-12 fm-field"><label for="bf-description">Description</label><textarea class="form-control" id="bf-description" name="description" rows="3"></textarea></div>
+        <div class="col-md-6 fm-field"><label for="bf-size">Farm size</label><input class="form-control" id="bf-size" name="size"></div>
+        <div class="col-md-6 fm-field"><label for="bf-capacity">Production capacity</label><input class="form-control" id="bf-capacity" name="capacity"></div>
+        <div class="col-12 fm-field"><label for="bf-crops">Crops cultivated</label><input class="form-control" id="bf-crops" name="crops"></div>
+      </div></div>
+      <div class="modal-footer"><button type="button" class="fm-btn-ghost" data-bs-dismiss="modal">Cancel</button><button type="submit" class="fm-btn">Save changes</button></div>
+    </form>
+  </div>
+</div>
+
+<div class="modal fade" id="fm-contact-modal" tabindex="-1" aria-labelledby="fm-contact-title" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <form class="modal-content" data-bind-form>
+      <div class="modal-header"><h2 class="modal-title fs-6 fm-card-title" id="fm-contact-title">Edit Contact Details</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+      <div class="modal-body"><div class="row g-3">
+        <div class="col-12 fm-field"><label for="bc-person">Contact person</label><input class="form-control" id="bc-person" name="person" required></div>
+        <div class="col-12 fm-field"><label for="bc-phone">Phone number</label><input class="form-control" id="bc-phone" name="phone" type="tel" required></div>
+        <div class="col-12 fm-field"><label for="bc-email">Email address</label><input class="form-control" id="bc-email" name="email" type="email" required></div>
+        <div class="col-12 fm-field"><label for="bc-preferred">Preferred contact</label>
+          <select class="form-select" id="bc-preferred" name="preferred">{% for p in ["Phone call or WhatsApp", "Phone call", "WhatsApp", "Email"] %}<option>{{ p }}</option>{% endfor %}</select></div>
+      </div></div>
+      <div class="modal-footer"><button type="button" class="fm-btn-ghost" data-bs-dismiss="modal">Cancel</button><button type="submit" class="fm-btn">Save changes</button></div>
+    </form>
+  </div>
+</div>
+
+<div class="modal fade" id="fm-crop-modal" tabindex="-1" aria-labelledby="fm-crop-title" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <form class="modal-content" id="fm-crop-form">
+      <div class="modal-header"><h2 class="modal-title fs-6 fm-card-title" id="fm-crop-title">Add Crop</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+      <div class="modal-body">
+        <input type="hidden" name="index">
+        <div class="row g-3">
+          <div class="col-md-8 fm-field"><label for="cr-name">Crop name</label><input class="form-control" id="cr-name" name="name" required></div>
+          <div class="col-md-4 fm-field"><label for="cr-status">Status</label>
+            <select class="form-select" id="cr-status" name="status"><option value="active">Active</option><option value="draft">Draft</option><option value="inactive">Inactive</option></select></div>
+          <div class="col-md-6 fm-field"><label for="cr-stage">Growth stage</label>
+            <select class="form-select" id="cr-stage" name="stage">{% for s in ["Planning", "Planting", "Growing", "Harvesting", "Harvested"] %}<option>{{ s }}</option>{% endfor %}</select></div>
+          <div class="col-md-6 fm-field"><label for="cr-harvest">Harvest period</label><input class="form-control" id="cr-harvest" name="harvest" placeholder="Estimated Jan–Mar 2027" required></div>
+          <div class="col-12 fm-field"><label for="cr-qty">Available quantity</label><input class="form-control" id="cr-qty" name="qty" placeholder="80 bags recorded available" required></div>
+          <div class="col-12 fm-field"><label for="cr-note">Notes</label><textarea class="form-control" id="cr-note" name="note" rows="2"></textarea></div>
+        </div>
+      </div>
+      <div class="modal-footer justify-content-between">
+        <button type="button" class="btn btn-link text-danger text-decoration-none px-0" id="fm-crop-delete" hidden>Delete crop</button>
+        <div class="d-flex gap-2 ms-auto"><button type="button" class="fm-btn-ghost" data-bs-dismiss="modal">Cancel</button><button type="submit" class="fm-btn">Save crop</button></div>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

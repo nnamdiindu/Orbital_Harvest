@@ -1,0 +1,41 @@
+{% extends "farmer/base.html" %}
+{% from "farmer/_macros.html" import page_header, pill, utabs, row_menu %}
+{% set page = "orders" %}
+{% set orders = [
+  {"id": "OH-240618", "date": "16 Nov 2026", "buyer": "Arewa fresh Mart", "where": "Wuse II Abuja", "product": "Fresh Roma Tomatoes", "qty": "40 crates", "total": 500000, "payment": "Awaiting buyer action", "status": "pending"},
+  {"id": "OH-240618", "date": "16 Nov 2026", "buyer": "Arewa fresh Mart", "where": "Wuse II Abuja", "product": "Fresh Roma Tomatoes", "qty": "40 crates", "total": 500000, "payment": "Payment record recieved", "status": "completed"},
+  {"id": "OH-240618", "date": "16 Nov 2026", "buyer": "Arewa fresh Mart", "where": "Wuse II Abuja", "product": "Fresh Roma Tomatoes", "qty": "40 crates", "total": 500000, "payment": "Payment record recieved", "status": "completed"},
+  {"id": "OH-240618", "date": "16 Nov 2026", "buyer": "Arewa fresh Mart", "where": "Wuse II Abuja", "product": "Fresh Roma Tomatoes", "qty": "40 crates", "total": 500000, "payment": "Payment record recieved", "status": "completed"},
+  {"id": "OH-240618", "date": "16 Nov 2026", "buyer": "Arewa fresh Mart", "where": "Wuse II Abuja", "product": "Fresh Roma Tomatoes", "qty": "40 crates", "total": 500000, "payment": "Awaiting buyer action", "status": "pending"}
+] %}
+{% block title %}Orders{% endblock %}
+
+{% block content %}
+  {% call page_header("Farmer Workspace · Sales", "Orders", "Review new requests and follow confirmed marketplace orders") %}
+    <button type="button" class="fm-btn" id="fm-export"><i class="bi bi-download"></i> Export Orders</button>
+  {% endcall %}
+
+  <section class="fm-card overflow-hidden" data-filter-list>
+    {{ utabs([("all", "All Orders"), ("pending", "New Orders"), ("confirmed", "Confirmed"), ("processing", "Processing"), ("completed", "Completed"), ("cancelled", "Canceled / Disputed")]) }}
+    <div class="table-responsive">
+      <table class="fm-table" id="fm-orders-table">
+        <thead><tr><th>Order</th><th>Buyer</th><th>Product</th><th>Quantity</th><th>Total</th><th>Payment</th><th>Status</th><th></th></tr></thead>
+        <tbody>
+          {% for o in orders %}
+          <tr data-status="{{ o.status }}">
+            <td><div class="strong">{{ o.id }}</div><div class="sub">{{ o.date }}</div></td>
+            <td><div class="strong">{{ o.buyer }}</div><div class="sub">{{ o.where }}</div></td>
+            <td>{{ o.product }}</td>
+            <td>{{ o.qty }}</td>
+            <td class="money">₦{{ "{:,}".format(o.total) }}</td>
+            <td data-payment>{{ o.payment }}</td>
+            <td data-status-cell>{{ pill(o.status) }}</td>
+            <td class="text-end">{{ row_menu([("accept", "Accept order"), ("decline", "Decline order"), ("process", "Start processing"), ("complete", "Mark completed")]) }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p class="fm-empty" data-filter-empty hidden>No orders in this view.</p>
+  </section>
+{% endblock %}

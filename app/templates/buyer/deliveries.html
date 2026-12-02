@@ -1,46 +1,50 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Deliveries | Orbital Harvest Buyer</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-  <link href="/static/css/styles.css" rel="stylesheet">
-  <link href="/static/css/buyer.css" rel="stylesheet">
-</head>
-<body data-role="buyer" data-page="deliveries">
-  <main id="page-content">
-    <div class="by-eyebrow mt-3">Buyer workspace · Logistics</div>
-    <h1 class="by-h1">Deliveries</h1>
-    <p class="by-lead">Review transport arrangements and sample delivery history</p>
-    <div class="by-card overflow-hidden mb-4">
-      <div class="table-responsive"><table class="by-table"><thead><tr><th>Delivery</th><th>Order</th><th>Supplier</th><th>Pickup point</th><th>Destination</th><th>Scheduled pickup</th><th>Status</th><th></th></tr></thead>
+{% extends "buyer/base.html" %}
+{% from "buyer/_macros.html" import page_header, card_head, pill, row_menu %}
+{% set page = "deliveries" %}
+{% block title %}Deliveries{% endblock %}
+
+{% block content %}
+  {{ page_header("Buyer workspace · Logistics", "Deliveries", "Review transport arrangements and sample delivery history") }}
+
+  {# stage = index of the current step in the timeline (5 = every step done) #}
+  {% set deliveries = [
+    ("DLV-80418", "OH-240618", "processing", 3),
+    ("DLV-80417", "OH-240617", "pending", 1),
+    ("DLV-80416", "OH-240616", "processing", 3),
+    ("DLV-80415", "OH-240615", "completed", 5),
+    ("DLV-80414", "OH-240614", "completed", 5),
+  ] %}
+
+  <section class="by-card overflow-hidden mb-4">
+    <div class="table-responsive">
+      <table class="by-table">
+        <thead><tr><th>Delivery</th><th>Order</th><th>Supplier</th><th>Pickup point</th><th>Destination</th><th>Scheduled pickup</th><th>Status</th><th></th></tr></thead>
         <tbody>
-          <tr class="selectable selected" data-id="DLV-80418" data-order="OH-240618" data-status="processing" data-label="Processing"><td><strong>DLV-80418</strong></td><td>OH-240618</td><td>Yusuf Family Farms</td><td>Yusuf Family Farms, Zaria</td><td><strong>Ikeja, Lagos</strong></td><td>19 Dec 2026- 08:00</td><td><span class="by-pill by-pill-processing">Processing</span></td><td><button class="by-kebab" aria-label="Actions"><i class="bi bi-three-dots-vertical"></i></button></td></tr>
-          <tr class="selectable" data-id="DLV-80418" data-order="OH-240618" data-status="pending" data-label="Pending"><td><strong>DLV-80418</strong></td><td>OH-240618</td><td>Yusuf Family Farms</td><td>Yusuf Family Farms, Zaria</td><td><strong>Ikeja, Lagos</strong></td><td>19 Dec 2026- 08:00</td><td><span class="by-pill by-pill-pending">Pending</span></td><td><button class="by-kebab" aria-label="Actions"><i class="bi bi-three-dots-vertical"></i></button></td></tr>
-          <tr class="selectable" data-id="DLV-80418" data-order="OH-240618" data-status="processing" data-label="Processing"><td><strong>DLV-80418</strong></td><td>OH-240618</td><td>Yusuf Family Farms</td><td>Yusuf Family Farms, Zaria</td><td><strong>Ikeja, Lagos</strong></td><td>19 Dec 2026- 08:00</td><td><span class="by-pill by-pill-processing">Processing</span></td><td><button class="by-kebab" aria-label="Actions"><i class="bi bi-three-dots-vertical"></i></button></td></tr>
-          <tr class="selectable" data-id="DLV-80418" data-order="OH-240618" data-status="completed" data-label="Completed"><td><strong>DLV-80418</strong></td><td>OH-240618</td><td>Yusuf Family Farms</td><td>Yusuf Family Farms, Zaria</td><td><strong>Ikeja, Lagos</strong></td><td>19 Dec 2026- 08:00</td><td><span class="by-pill by-pill-completed">Completed</span></td><td><button class="by-kebab" aria-label="Actions"><i class="bi bi-three-dots-vertical"></i></button></td></tr>
-          <tr class="selectable" data-id="DLV-80418" data-order="OH-240618" data-status="completed" data-label="Completed"><td><strong>DLV-80418</strong></td><td>OH-240618</td><td>Yusuf Family Farms</td><td>Yusuf Family Farms, Zaria</td><td><strong>Ikeja, Lagos</strong></td><td>19 Dec 2026- 08:00</td><td><span class="by-pill by-pill-completed">Completed</span></td><td><button class="by-kebab" aria-label="Actions"><i class="bi bi-three-dots-vertical"></i></button></td></tr>
-        </tbody></table></div>
+          {% for id, order, status, stage in deliveries %}
+          <tr class="by-row-select" tabindex="0" data-id="{{ id }}" data-order="{{ order }}" data-status="{{ status }}" data-stage="{{ stage }}" data-transporter="Balogun Haulage" data-pickup="26 Nov 2026 - 08:00" data-pickup-point="Yusuf Family Farms, Zaria" data-destination="Ikeja, Lagos">
+            <td class="strong">{{ id }}</td>
+            <td>{{ order }}</td>
+            <td>Yusuf Family Farms</td>
+            <td>Yusuf Family Farms, Zaria</td>
+            <td class="strong">Ikeja, Lagos</td>
+            <td>19 Dec 2026- 08:00</td>
+            <td>{{ pill(status) }}</td>
+            <td>{{ row_menu([("view", "View history")]) }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
     </div>
-    <div class="by-card overflow-hidden">
-      <div class="d-flex justify-content-between align-items-center by-card-pad"><div><h2 class="by-title">Delivery History</h2><p class="by-sub" id="hist-ref">DLV-80418 · Order OH-240618</p></div><span id="hist-pill" class="by-pill by-pill-processing">Processing</span></div>
-      <dl class="by-summary row g-0 mb-0">
-        <div class="col-6 col-md-3"><dt>Transporter</dt><dd>Balogun Haulage</dd><dt>Pickup point</dt><dd>Yusuf Family Farms, Zaria</dd></div>
-        <div class="col-6 col-md-3 ms-md-auto text-md-end"><dt>Scheduled pickup</dt><dd>26 Nov 2026 - 08:00</dd><dt>Destination</dt><dd>Ikeja, lagos</dd></div>
-      </dl>
-      <div class="by-card-pad"><ul class="by-timeline">
-          <li class=""><span class="by-dot"><i class="bi bi-check2-all"></i></span><div><div class="by-step">Delivery created</div><div class="by-step-sub">20 Nov · Record</div></div></li>
-          <li class=""><span class="by-dot"><i class="bi bi-check2-all"></i></span><div><div class="by-step">Transporter assigned</div><div class="by-step-sub">Balogun Haulage</div></div></li>
-          <li class=""><span class="by-dot"><i class="bi bi-check2-all"></i></span><div><div class="by-step">Product picked up</div><div class="by-step-sub">22 Nov 09:10</div></div></li>
-          <li class="current"><span class="by-dot"></span><div><div class="by-step">In transit</div><div class="by-step-sub">Current workflow status</div></div></li>
-          <li class="pending"><span class="by-dot"></span><div><div class="by-step">Delivered</div><div class="by-step-sub">Awaiting transporter update</div></div></li>
-      </ul></div>
+  </section>
+
+  <section class="by-card overflow-hidden" aria-live="polite">
+    {% call card_head("Delivery History", "", false) %}
+      <span id="by-dl-pill"></span>
+    {% endcall %}
+    <div class="by-dl-meta">
+      <div><div class="k">Transporter</div><div class="v" data-dl="transporter"></div><div class="k">Pickup point</div><div class="v" data-dl="pickup-point"></div></div>
+      <div class="text-md-end"><div class="k">Scheduled pickup</div><div class="v" data-dl="pickup"></div><div class="k">Destination</div><div class="v" data-dl="destination"></div></div>
     </div>
-  </main>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="/static/js/layout.js"></script>
-  <script src="/static/js/buyer.js"></script>
-</body>
-</html>
+    <ul class="by-timeline" id="by-dl-steps"></ul>
+  </section>
+{% endblock %}

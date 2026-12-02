@@ -1,138 +1,100 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Marketplace | Orbital Harvest Buyer</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-  <link href="/static/css/styles.css" rel="stylesheet">
-  <link href="/static/css/buyer.css" rel="stylesheet">
-</head>
-<body data-role="buyer" data-page="marketplace">
-  <main id="page-content">
-    <div class="by-eyebrow mt-3">Buyer workspace · Discover products</div>
-    <h1 class="by-h1">Marketplace</h1>
-    <p class="by-lead">Search and compare sample agricultural product listings across Nigeria</p>
-    <div class="by-card by-card-pad mb-4">
-      <div class="d-flex gap-3 mb-3">
-        <input id="by-search" class="by-field flex-grow-1" placeholder="Search for crops, produce, or suppliers">
-        <select id="by-sort" class="by-select" style="width:150px"><option value="newest">Newest</option><option value="price-asc">Price: low to high</option><option value="price-desc">Price: high to low</option></select>
-      </div>
-      <div class="d-flex flex-wrap gap-1"><button class="by-chip active" data-category="all">All categories</button><button class="by-chip" data-category="grains">Grains</button><button class="by-chip" data-category="tubers">Tubers</button><button class="by-chip" data-category="vegetables">Vegetables</button><button class="by-chip" data-category="fruits">Fruits</button><button class="by-chip" data-category="legumes">Legumes</button><button class="by-chip" data-category="livestock products">Livestock products</button><button class="by-chip" data-category="others">Others</button></div>
+{% extends "buyer/base.html" %}
+{% from "buyer/_macros.html" import page_header, category_chips %}
+{% set page = "marketplace" %}
+{% block title %}Marketplace{% endblock %}
+
+{% block content %}
+  {{ page_header("Buyer workspace · Discover products", "Marketplace", "Search and compare sample agricultural product listings across Nigeria") }}
+
+  <!-- Search, sort and category chips -->
+  <section class="by-card by-card-pad mb-4">
+    <div class="by-mkt-top mb-3">
+      <label class="by-search" for="by-search"><i class="bi bi-search"></i><input id="by-search" type="search" placeholder="Search for crops, produce, or suppliers"></label>
+      <select id="by-sort" class="by-select" aria-label="Sort listings">
+        <option value="newest">Newest</option>
+        <option value="price-asc">Price: low to high</option>
+        <option value="price-desc">Price: high to low</option>
+      </select>
     </div>
-    <div class="row g-3">
-      <div class="col-lg-3 col-xl-2" style="min-width:210px">
-        <div class="by-card by-filter-card">
-          <h2 class="by-title">Filters</h2><p class="by-sub mb-3">Narrow the demonstration listings</p>
-          <div class="mb-3"><div class="by-label">Category</div><select id="f-category" class="by-select w-100"><option value="">All categories</option><option value="grains">Grains</option><option value="tubers">Tubers</option><option value="vegetables">Vegetables</option><option value="fruits">Fruits</option><option value="legumes">Legumes</option><option value="livestock products">Livestock products</option><option value="others">Others</option></select></div>
-          <div class="mb-3"><div class="by-label">State</div><select id="f-state" class="by-select w-100"><option value="">All states</option><option value="Ogun">Ogun</option><option value="Kaduna">Kaduna</option><option value="Kano">Kano</option></select></div>
-          <div class="mb-3"><div class="by-label">Maximum price (NGN)</div><input id="f-price" type="number" min="0" class="by-select w-100" placeholder="e.g 30,000"></div>
-          <div class="mb-3"><div class="by-label">Minimum quantity</div><input id="f-qty" type="number" min="0" class="by-select w-100" placeholder="e.g 40"></div>
-          <div class="mb-3"><div class="by-label">Quality / grade</div><select id="f-grade" class="by-select w-100"><option value="">All grades</option><option value="Milled premium">Milled premium</option><option value="Grade A">Grade A</option><option value="Grade B">Grade B</option></select></div>
-          <div class="mb-3"><div class="by-label">Supplier</div><select id="f-supplier" class="by-select w-100"><option value="">All suppliers</option><option value="Ogun Beans Growers">Ogun Beans Growers</option><option value="Yusuf Family Farms">Yusuf Family Farms</option><option value="Kano Rice Co-op">Kano Rice Co-op</option></select></div>
-          <button id="by-clear" class="by-btn-outline">Clear Filters</button>
-          <button id="by-search-btn" class="d-none"></button>
-        </div>
-      </div>
-      <div class="col">
-        <div class="mb-3"><p id="by-count" class="by-title">6 products found</p><p class="by-sub">Marketplace products</p></div>
-        <div class="row g-3" id="by-grid">
-          <div class="col-md-6 col-xl-4" data-product data-order="0" data-name="Premium White Beans" data-category="legumes" data-state="Ogun" data-grade="Milled premium" data-price="23000" data-qty="110" data-supplier="Ogun Beans Growers">
-            <div class="by-product">
-              <div class="by-product-img" style="background-image:url('/static/img/buyer/beans.png')"><span class="by-avail"><i class="bi bi-check2"></i> Available</span></div>
-              <div class="by-product-body">
-                <div><div class="by-code">LEGUMES · MKT · 001</div><h3 class="by-product-name">Premium White Beans</h3></div>
-                <div class="by-meta">Available<b>110 bags</b></div>
-                <div class="by-meta">Quality / grade<b>Milled premium</b></div>
-                <hr class="my-1">
-                <div class="by-meta">Price<div class="by-price">₦23,000 <span class="by-meta">/ 50 kg bag</span></div></div>
-                <div class="by-meta text-dark fw-semibold">Ogun Beans Growers<br>Abeokuta Ogun</div>
-                <button class="by-btn-outline mt-auto" data-details>View Details</button>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-6 col-xl-4" data-product data-order="1" data-name="Premium Red Tomatoes" data-category="vegetables" data-state="Kaduna" data-grade="Grade A" data-price="18500" data-qty="80" data-supplier="Yusuf Family Farms">
-            <div class="by-product">
-              <div class="by-product-img" style="background-image:url('/static/img/buyer/tomatoes.png')"><span class="by-avail"><i class="bi bi-check2"></i> Available</span></div>
-              <div class="by-product-body">
-                <div><div class="by-code">VEGETABLES · MKT · 002</div><h3 class="by-product-name">Premium Red Tomatoes</h3></div>
-                <div class="by-meta">Available<b>80 bags</b></div>
-                <div class="by-meta">Quality / grade<b>Grade A</b></div>
-                <hr class="my-1">
-                <div class="by-meta">Price<div class="by-price">₦18,500 <span class="by-meta">/ 50 kg bag</span></div></div>
-                <div class="by-meta text-dark fw-semibold">Yusuf Family Farms<br>Zaria Kaduna</div>
-                <button class="by-btn-outline mt-auto" data-details>View Details</button>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-6 col-xl-4" data-product data-order="2" data-name="Premium White Rice" data-category="grains" data-state="Kano" data-grade="Milled premium" data-price="41000" data-qty="150" data-supplier="Kano Rice Co-op">
-            <div class="by-product">
-              <div class="by-product-img" style="background-image:url('/static/img/buyer/rice.png')"><span class="by-avail"><i class="bi bi-check2"></i> Available</span></div>
-              <div class="by-product-body">
-                <div><div class="by-code">GRAINS · MKT · 003</div><h3 class="by-product-name">Premium White Rice</h3></div>
-                <div class="by-meta">Available<b>150 bags</b></div>
-                <div class="by-meta">Quality / grade<b>Milled premium</b></div>
-                <hr class="my-1">
-                <div class="by-meta">Price<div class="by-price">₦41,000 <span class="by-meta">/ 50 kg bag</span></div></div>
-                <div class="by-meta text-dark fw-semibold">Kano Rice Co-op<br>Kano</div>
-                <button class="by-btn-outline mt-auto" data-details>View Details</button>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-6 col-xl-4" data-product data-order="3" data-name="Premium Red Tomatoes" data-category="vegetables" data-state="Ogun" data-grade="Grade B" data-price="16000" data-qty="60" data-supplier="Ogun Beans Growers">
-            <div class="by-product">
-              <div class="by-product-img" style="background-image:url('/static/img/buyer/tomatoes.png')"><span class="by-avail"><i class="bi bi-check2"></i> Available</span></div>
-              <div class="by-product-body">
-                <div><div class="by-code">VEGETABLES · MKT · 004</div><h3 class="by-product-name">Premium Red Tomatoes</h3></div>
-                <div class="by-meta">Available<b>60 bags</b></div>
-                <div class="by-meta">Quality / grade<b>Grade B</b></div>
-                <hr class="my-1">
-                <div class="by-meta">Price<div class="by-price">₦16,000 <span class="by-meta">/ 50 kg bag</span></div></div>
-                <div class="by-meta text-dark fw-semibold">Ogun Beans Growers<br>Abeokuta Ogun</div>
-                <button class="by-btn-outline mt-auto" data-details>View Details</button>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-6 col-xl-4" data-product data-order="4" data-name="Premium White Rice" data-category="grains" data-state="Kaduna" data-grade="Grade A" data-price="39500" data-qty="200" data-supplier="Yusuf Family Farms">
-            <div class="by-product">
-              <div class="by-product-img" style="background-image:url('/static/img/buyer/rice.png')"><span class="by-avail"><i class="bi bi-check2"></i> Available</span></div>
-              <div class="by-product-body">
-                <div><div class="by-code">GRAINS · MKT · 005</div><h3 class="by-product-name">Premium White Rice</h3></div>
-                <div class="by-meta">Available<b>200 bags</b></div>
-                <div class="by-meta">Quality / grade<b>Grade A</b></div>
-                <hr class="my-1">
-                <div class="by-meta">Price<div class="by-price">₦39,500 <span class="by-meta">/ 50 kg bag</span></div></div>
-                <div class="by-meta text-dark fw-semibold">Yusuf Family Farms<br>Zaria Kaduna</div>
-                <button class="by-btn-outline mt-auto" data-details>View Details</button>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-6 col-xl-4" data-product data-order="5" data-name="Premium White Beans" data-category="legumes" data-state="Kano" data-grade="Grade A" data-price="24500" data-qty="95" data-supplier="Kano Rice Co-op">
-            <div class="by-product">
-              <div class="by-product-img" style="background-image:url('/static/img/buyer/beans.png')"><span class="by-avail"><i class="bi bi-check2"></i> Available</span></div>
-              <div class="by-product-body">
-                <div><div class="by-code">LEGUMES · MKT · 006</div><h3 class="by-product-name">Premium White Beans</h3></div>
-                <div class="by-meta">Available<b>95 bags</b></div>
-                <div class="by-meta">Quality / grade<b>Grade A</b></div>
-                <hr class="my-1">
-                <div class="by-meta">Price<div class="by-price">₦24,500 <span class="by-meta">/ 50 kg bag</span></div></div>
-                <div class="by-meta text-dark fw-semibold">Kano Rice Co-op<br>Kano</div>
-                <button class="by-btn-outline mt-auto" data-details>View Details</button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+    <div class="by-chips" id="by-chips">
+      <button type="button" class="by-chip active" data-category="all">All categories</button>
+      {{ category_chips() }}
     </div>
-    <div class="modal fade" id="detail-modal" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><div class="modal-content">
-      <div class="modal-header"><h5 class="modal-title" id="detail-name">Product</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
-      <div class="modal-body" id="detail-body"></div>
-      <div class="modal-footer"><button class="by-btn" data-bs-dismiss="modal">Close</button></div>
-    </div></div></div>
-  </main>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="/static/js/layout.js"></script>
-  <script src="/static/js/buyer.js"></script>
-</body>
-</html>
+  </section>
+
+  <!-- Quick search card (mirrors the search above) -->
+  <section class="by-card by-find mb-4">
+    <div class="d-flex align-items-center gap-2">
+      <span class="by-icon-sq"><i class="bi bi-search"></i></span>
+      <div><h2 class="by-title">What are you looking to buy?</h2><p class="by-sub">Search products and supplies across Nigeria</p></div>
+    </div>
+    <form id="by-hero-search" class="by-search-row" role="search">
+      <label class="by-search" for="by-hero-q"><i class="bi bi-search"></i><input id="by-hero-q" type="search" placeholder="Search for crops, produce or suppliers..."></label>
+      <button class="by-btn" type="submit">Search</button>
+    </form>
+    <div class="by-chips" id="by-hero-chips">{{ category_chips() }}</div>
+  </section>
+
+  <div class="by-mkt">
+    <!-- Filters -->
+    <aside class="by-card by-filter-card" aria-label="Filters">
+      <h2 class="by-title">Filters</h2>
+      <p class="by-sub pb-3 mb-3 border-bottom">Narrow the demonstration listings</p>
+      <div class="by-field-group"><div class="by-label">Category</div>
+        <select id="f-category" class="by-select"><option value="">All categories</option><option value="grains">Grains</option><option value="tubers">Tubers</option><option value="vegetables">Vegetables</option><option value="fruits">Fruits</option><option value="legumes">Legumes</option><option value="livestock products">Livestock products</option><option value="others">Others</option></select></div>
+      <div class="by-field-group"><div class="by-label">State</div>
+        <select id="f-state" class="by-select"><option value="">All states</option><option value="Ogun">Ogun</option><option value="Kaduna">Kaduna</option><option value="Kano">Kano</option></select></div>
+      <div class="by-field-group"><div class="by-label">LGA or Location</div>
+        <input id="f-lga" type="text" class="by-field" placeholder="e.g Kuba"></div>
+      <div class="by-field-group"><div class="by-label">Maximum price (NGN)</div>
+        <input id="f-price" type="number" min="0" class="by-field" placeholder="e.g 30,000"></div>
+      <div class="by-field-group"><div class="by-label">Minimum quantity</div>
+        <input id="f-qty" type="number" min="0" class="by-field" placeholder="e.g 40"></div>
+      <div class="by-field-group"><div class="by-label">Quality / grade</div>
+        <select id="f-grade" class="by-select"><option value="">All grades</option><option value="Milled premium">Milled premium</option><option value="Grade A">Grade A</option><option value="Grade B">Grade B</option></select></div>
+      <div class="by-field-group"><div class="by-label">Availability</div>
+        <select id="f-availability" class="by-select"><option value="">All availability</option><option value="available">Available</option><option value="low">Low stock</option></select></div>
+      <div class="by-field-group"><div class="by-label">Supplier</div>
+        <select id="f-supplier" class="by-select"><option value="">All suppliers</option><option value="Ogun Beans Growers">Ogun Beans Growers</option><option value="Yusuf Family Farms">Yusuf Family Farms</option><option value="Kano Rice Co-op">Kano Rice Co-op</option></select></div>
+      <button type="button" id="by-clear" class="by-btn-outline mt-2">Clear Filters</button>
+    </aside>
+
+    <!-- Results -->
+    <section aria-live="polite">
+      <div class="mb-3"><h2 class="by-title" id="by-count">6 products found</h2><p class="by-sub">Marketplace products</p></div>
+      {% set products = [
+        {"name": "Premium White Beans", "img": "/static/img/buyer/beans.png", "category": "legumes", "state": "Ogun", "lga": "Abeokuta", "grade": "Milled premium", "price": 23000, "qty": 110, "supplier": "Ogun Beans Growers", "loc": "Abeokuta Ogun", "avail": "available", "code": "LEGUMES · MKT · 001"},
+        {"name": "Premium Red Tomatoes", "img": "/static/img/buyer/tomatoes.png", "category": "vegetables", "state": "Kaduna", "lga": "Zaria", "grade": "Grade A", "price": 18500, "qty": 80, "supplier": "Yusuf Family Farms", "loc": "Zaria Kaduna", "avail": "available", "code": "VEGETABLES · MKT · 002"},
+        {"name": "Premium White Rice", "img": "/static/img/buyer/rice.png", "category": "grains", "state": "Kano", "lga": "Kano", "grade": "Milled premium", "price": 41000, "qty": 150, "supplier": "Kano Rice Co-op", "loc": "Kano", "avail": "available", "code": "GRAINS · MKT · 003"},
+        {"name": "Premium Red Tomatoes", "img": "/static/img/buyer/tomatoes.png", "category": "vegetables", "state": "Ogun", "lga": "Abeokuta", "grade": "Grade B", "price": 16000, "qty": 60, "supplier": "Ogun Beans Growers", "loc": "Abeokuta Ogun", "avail": "low", "code": "VEGETABLES · MKT · 004"},
+        {"name": "Premium White Rice", "img": "/static/img/buyer/rice.png", "category": "grains", "state": "Kaduna", "lga": "Zaria", "grade": "Grade A", "price": 39500, "qty": 200, "supplier": "Yusuf Family Farms", "loc": "Zaria Kaduna", "avail": "available", "code": "GRAINS · MKT · 005"},
+        {"name": "Premium White Beans", "img": "/static/img/buyer/beans.png", "category": "legumes", "state": "Kano", "lga": "Kano", "grade": "Grade A", "price": 24500, "qty": 95, "supplier": "Kano Rice Co-op", "loc": "Kano", "avail": "available", "code": "LEGUMES · MKT · 006"},
+      ] %}
+      <div class="by-mkt-grid" id="by-grid">
+        {% for p in products %}
+        <article class="by-product" data-product data-order="{{ loop.index0 }}" data-name="{{ p.name }}" data-code="{{ p.code }}" data-category="{{ p.category }}" data-state="{{ p.state }}" data-lga="{{ p.lga }}" data-grade="{{ p.grade }}" data-price="{{ p.price }}" data-qty="{{ p.qty }}" data-supplier="{{ p.supplier }}" data-location="{{ p.loc }}" data-avail="{{ p.avail }}">
+          <div class="by-product-img"><img src="{{ p.img }}" alt="{{ p.name }}"><span class="by-avail"><i class="bi bi-check2"></i> Available</span></div>
+          <div class="by-product-body">
+            <div><div class="by-code">{{ p.code }}</div><h3 class="by-product-name">{{ p.name }}</h3></div>
+            <div class="by-meta">Available<b>{{ p.qty }} bags</b></div>
+            <div class="by-meta">Quality / grade<b>{{ p.grade }}</b></div>
+            <hr class="by-rule">
+            <div class="by-meta">Price<div class="by-price">₦{{ "{:,}".format(p.price) }} <span>/ 50 kg bag</span></div></div>
+            <div class="by-supplier"><div>{{ p.supplier }}</div><div class="mt-2">{{ p.loc }}</div></div>
+            <button type="button" class="by-btn-outline mt-auto" data-details>View Details</button>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+      <p class="by-empty" id="by-empty" hidden>No listings match your filters.</p>
+    </section>
+  </div>
+{% endblock %}
+
+{% block modals %}
+<div class="modal fade by-modal" id="detail-modal" tabindex="-1" aria-labelledby="detail-name" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+  <div class="modal-header"><h2 class="modal-title" id="detail-name">Product</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+  <div class="modal-body" id="detail-body"></div>
+  <div class="modal-footer"><button type="button" class="by-btn" data-bs-dismiss="modal">Close</button></div>
+</div></div></div>
+{% endblock %}

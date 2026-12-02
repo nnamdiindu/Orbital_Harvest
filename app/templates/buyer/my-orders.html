@@ -1,33 +1,53 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>My Orders | Orbital Harvest Buyer</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-  <link href="/static/css/styles.css" rel="stylesheet">
-  <link href="/static/css/buyer.css" rel="stylesheet">
-</head>
-<body data-role="buyer" data-page="my-orders">
-  <main id="page-content">
-    <div class="by-eyebrow mt-3">Buyer workspace · Purchases</div>
-    <h1 class="by-h1">Orders</h1>
-    <p class="by-lead">Follow purchase requests, payment conditions, and delivery progress</p>
-    <div class="by-card overflow-hidden">
-      <div class="by-tabs"><button class="by-tab active" data-filter="all">All Orders</button><button class="by-tab" data-filter="pending">Awaiting Payment</button><button class="by-tab" data-filter="processing">Processing</button><button class="by-tab" data-filter="transit">In Transit</button><button class="by-tab" data-filter="delivered">Delivered</button><button class="by-tab" data-filter="completed">Completed</button><button class="by-tab" data-filter="canceled">Canceled / Disputed</button></div>
-      <div class="table-responsive"><table class="by-table"><thead><tr><th>Order</th><th>Supplier</th><th>Products</th><th>Quantity</th><th>Total</th><th>Payment</th><th>Status</th><th></th></tr></thead>
-        <tbody>
-          <tr data-status="pending"><td><strong>OH-240618</strong>16 Nov 2026</td><td><strong>Arewa fresh Mart</strong>Wuse II Abuja</td><td>Fresh Roma Tomatoes</td><td>40 crates</td><td><strong>₦500,000</strong></td><td>Awaiting buyer action</td><td><span class="by-pill by-pill-pending">Pending</span></td><td><button class="by-kebab" aria-label="Actions"><i class="bi bi-three-dots-vertical"></i></button></td></tr>
-          <tr data-status="processing"><td><strong>OH-240618</strong>16 Nov 2026</td><td><strong>Arewa fresh Mart</strong>Wuse II Abuja</td><td>Fresh Roma Tomatoes</td><td>40 crates</td><td><strong>₦500,000</strong></td><td>Payment record recieved</td><td><span class="by-pill by-pill-processing">Processing</span></td><td><button class="by-kebab" aria-label="Actions"><i class="bi bi-three-dots-vertical"></i></button></td></tr>
-          <tr data-status="completed"><td><strong>OH-240618</strong>16 Nov 2026</td><td><strong>Arewa fresh Mart</strong>Wuse II Abuja</td><td>Fresh Roma Tomatoes</td><td>40 crates</td><td><strong>₦500,000</strong></td><td>Payment record recieved</td><td><span class="by-pill by-pill-completed">Completed</span></td><td><button class="by-kebab" aria-label="Actions"><i class="bi bi-three-dots-vertical"></i></button></td></tr>
-          <tr data-status="completed"><td><strong>OH-240618</strong>16 Nov 2026</td><td><strong>Arewa fresh Mart</strong>Wuse II Abuja</td><td>Fresh Roma Tomatoes</td><td>40 crates</td><td><strong>₦500,000</strong></td><td>Payment record recieved</td><td><span class="by-pill by-pill-completed">Completed</span></td><td><button class="by-kebab" aria-label="Actions"><i class="bi bi-three-dots-vertical"></i></button></td></tr>
-          <tr data-status="canceled"><td><strong>OH-240618</strong>16 Nov 2026</td><td><strong>Arewa fresh Mart</strong>Wuse II Abuja</td><td>Fresh Roma Tomatoes</td><td>40 crates</td><td><strong>₦500,000</strong></td><td>Awaiting buyer action</td><td><span class="by-pill by-pill-canceled">Canceled</span></td><td><button class="by-kebab" aria-label="Actions"><i class="bi bi-three-dots-vertical"></i></button></td></tr>
-        </tbody></table></div>
+{% extends "buyer/base.html" %}
+{% from "buyer/_macros.html" import page_header, pill, row_menu %}
+{% set page = "my-orders" %}
+{% block title %}My Orders{% endblock %}
+
+{% block content %}
+  {{ page_header("Buyer workspace · Purchases", "Orders", "Follow purchase requests, payment conditions, and delivery progress") }}
+
+  {% set tabs = [("all", "All Orders"), ("pending", "Awaiting Payment"), ("processing", "Processing"), ("transit", "In Transit"), ("delivered", "Delivered"), ("completed", "Completed"), ("canceled", "Canceled / Disputed")] %}
+  {% set orders = [
+    ("OH-240618", "16 Nov 2026", "pending", "Awaiting buyer action"),
+    ("OH-240617", "15 Nov 2026", "processing", "Payment record received"),
+    ("OH-240616", "14 Nov 2026", "completed", "Payment record received"),
+    ("OH-240615", "12 Nov 2026", "completed", "Payment record received"),
+    ("OH-240614", "10 Nov 2026", "canceled", "Awaiting buyer action"),
+    ("OH-240613", "08 Nov 2026", "transit", "Payment record received"),
+    ("OH-240612", "05 Nov 2026", "delivered", "Payment record received"),
+  ] %}
+
+  <section class="by-card overflow-hidden" data-filter-list>
+    <div class="by-tabs" role="tablist">
+      {% for key, label in tabs %}<button type="button" class="by-tab{{ ' active' if loop.first }}" data-filter="{{ key }}">{{ label }}</button>{% endfor %}
     </div>
-  </main>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="/static/js/layout.js"></script>
-  <script src="/static/js/buyer.js"></script>
-</body>
-</html>
+    <div class="table-responsive">
+      <table class="by-table" id="by-orders-table">
+        <thead><tr><th>Order</th><th>Supplier</th><th>Products</th><th>Quantity</th><th>Total</th><th>Payment</th><th>Status</th><th></th></tr></thead>
+        <tbody>
+          {% for id, date, status, payment in orders %}
+          <tr data-status="{{ status }}">
+            <td><div class="strong" data-f="order">{{ id }}</div><div class="sub" data-f="date">{{ date }}</div></td>
+            <td><div class="strong" data-f="supplier">Arewa fresh Mart</div><div class="sub">Wuse II Abuja</div></td>
+            <td data-f="product">Fresh Roma Tomatoes</td>
+            <td data-f="qty">40 crates</td>
+            <td class="money" data-f="total">₦500,000</td>
+            <td data-f="payment">{{ payment }}</td>
+            <td data-status-cell>{{ pill(status) }}</td>
+            <td>{{ row_menu([("view", "View order"), ("track", "Track delivery"), ("cancel", "Cancel order")]) }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p class="by-empty" data-filter-empty hidden>No orders in this view.</p>
+  </section>
+{% endblock %}
+
+{% block modals %}
+<div class="modal fade by-modal" id="order-modal" tabindex="-1" aria-labelledby="order-modal-title" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+  <div class="modal-header"><h2 class="modal-title" id="order-modal-title">Order</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+  <div class="modal-body" id="order-modal-body"></div>
+  <div class="modal-footer"><button type="button" class="by-btn" data-bs-dismiss="modal">Close</button></div>
+</div></div></div>
+{% endblock %}

@@ -1,0 +1,83 @@
+{% extends "farmer/base.html" %}
+{% from "farmer/_macros.html" import page_header, card_head %}
+{% set page = "marketplace" %}
+{% set prices = [
+  {"name": "Yellow maize · 50 kg bag", "range": "₦21,000–₦24,500", "when": "Aug - Sept 2027"},
+  {"name": "Yellow maize · 50 kg bag", "range": "₦21,000–₦24,500", "when": "Aug - Sept 2027"},
+  {"name": "Yellow maize · 50 kg bag", "range": "₦21,000–₦24,500", "when": "Aug - Sept 2027"}
+] %}
+{% set listings = [
+  {"code": "MKT-101", "name": "Yellow Maize", "category": "grains", "tag": "Grains", "price": 23000, "unit": "50 kg bag", "location": "Giwa, kaduna", "state": "kaduna", "img": "/static/img/farmer/maize.png"},
+  {"code": "MKT-101", "name": "Yellow Maize", "category": "grains", "tag": "Grains", "price": 23000, "unit": "50 kg bag", "location": "Giwa, kaduna", "state": "kaduna", "img": "/static/img/farmer/maize.png"},
+  {"code": "MKT-101", "name": "Yellow Maize", "category": "grains", "tag": "Grains", "price": 23000, "unit": "50 kg bag", "location": "Giwa, kaduna", "state": "kaduna", "img": "/static/img/farmer/maize.png"}
+] %}
+{% block title %}Marketplace{% endblock %}
+
+{% block content %}
+  {% call page_header("Farmer Workspace · Discover", "Marketplace", "Explore products, sample price information, and potential buyer needs.") %}
+    <a class="fm-btn" href="/farmer/my-products.html"><i class="bi bi-boxes"></i> List My Products</a>
+  {% endcall %}
+
+  <section class="fm-card fm-filter-card">
+    <div class="fm-filter-row">
+      <label class="fm-search"><i class="bi bi-search"></i><input type="search" id="fm-mkt-search" placeholder="Search maize, tomatoes, products..." aria-label="Search the marketplace"></label>
+      <select class="fm-select form-select w-auto" id="fm-mkt-category" aria-label="Category">
+        <option value="all">All Categories</option><option value="vegetables">Vegetables</option><option value="grains">Grains</option><option value="roots">Roots</option>
+      </select>
+      <select class="fm-select form-select w-auto" id="fm-mkt-location" aria-label="Location">
+        <option value="all">All Locations</option><option value="kaduna">Kaduna</option><option value="kano">Kano</option><option value="ogun">Ogun</option><option value="benue">Benue</option>
+      </select>
+      <a class="fm-btn-ghost" href="/farmer/my-products.html"><i class="bi bi-plus-lg"></i> Add Crop</a>
+    </div>
+    <div class="fm-chips" id="fm-mkt-chips">
+      <button type="button" class="fm-chip-pill active" data-category="all">All categories</button>
+      <button type="button" class="fm-chip-pill" data-category="vegetables">Vegetables</button>
+      <button type="button" class="fm-chip-pill" data-category="grains">Grains</button>
+      <button type="button" class="fm-chip-pill" data-category="roots">Roots</button>
+    </div>
+  </section>
+
+  <section class="fm-card mb-4">
+    {% call card_head("Market Price Information", "Live market prices") %}{% endcall %}
+    <div class="fm-price-tiles">
+      {% for p in prices %}
+      <div class="fm-price-tile">
+        <img src="/static/img/farmer/maize.png" alt="">
+        <div><div class="name">{{ p.name }}</div><div class="range">{{ p.range }}</div><div class="when">{{ p.when }}</div></div>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="fm-card">
+    {% call card_head("Products in the Marketplace", "3 listings match your filter") %}{% endcall %}
+    <div class="fm-mkt-grid" id="fm-mkt-grid">
+      {% for l in listings %}
+      <article class="fm-mkt" data-category="{{ l.category }}" data-state="{{ l.state }}" data-name="{{ l.name }}" data-code="{{ l.code }}" data-price="{{ l.price }}" data-unit="{{ l.unit }}" data-location="{{ l.location }}">
+        <div class="fm-mkt-img" style="background-image:url('{{ l.img }}')"><span class="fm-mkt-tag">{{ l.tag }}</span></div>
+        <div class="fm-mkt-body">
+          <div class="fm-mkt-code">{{ l.code }}</div>
+          <h3 class="fm-mkt-name">{{ l.name }}</h3>
+          <div class="fm-kv-label" style="font-size:.65rem">Price</div>
+          <div class="fm-mkt-price">₦{{ "{:,}".format(l.price) }} <small>/ {{ l.unit }}</small></div>
+          <div class="fm-mkt-loc">{{ l.location }}</div>
+          <button type="button" class="fm-btn-ghost" data-details>View Details</button>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    <p class="fm-empty" id="fm-mkt-empty" hidden>No listings match your filter.</p>
+  </section>
+{% endblock %}
+
+{% block modals %}
+<div class="modal fade" id="fm-mkt-modal" tabindex="-1" aria-labelledby="fm-mkt-modal-title" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header"><h2 class="modal-title fs-6 fm-card-title" id="fm-mkt-modal-title">Listing details</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+      <div class="modal-body" id="fm-mkt-modal-body"></div>
+      <div class="modal-footer"><button type="button" class="fm-btn" data-bs-dismiss="modal">Close</button></div>
+    </div>
+  </div>
+</div>
+{% endblock %}
