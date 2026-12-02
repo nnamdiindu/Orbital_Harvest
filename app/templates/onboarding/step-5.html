@@ -1,0 +1,18 @@
+{% extends "onboarding/_shell.html" %}
+{% from "onboarding/_macros.html" import next_button %}
+{% set step = 5 %}
+{% set back_href = "/onboarding/step-4.html" %}
+{% block title %}You're all set{% endblock %}
+
+{% block header %}
+  <div class="ob-done-badge mb-2"><img src="/static/img/onboarding/check.svg" alt=""></div>
+  <p class="ob-eyebrow mb-0">Welcome aboard</p>
+  <h1 class="ob-heading ob-title mb-0">You’re all set, <span class="ob-accent" id="ob-first-name">friend</span></h1>
+  <p class="ob-lead mb-0">Your <span id="ob-role-name">Farmer</span> workspace is ready. Here’s a summary of what we set up.</p>
+{% endblock %}
+
+{% block content %}
+<section class="ob-card ob-narrow"><dl class="ob-summary" id="ob-summary"></dl></section>
+{% endblock %}
+
+{% block footer_actions %}{{ next_button("/farmer/overview.html", "Go to my workspace", id=none, finish=true) }}{% endblock %}

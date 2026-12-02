@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Overview | Farmer Workspace | Orbital Harvest</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="/static/css/styles.css" rel="stylesheet">
+  <link href="/static/css/farmer.css" rel="stylesheet">
+</head>
+<body data-role="farmer" data-page="overview">
+<main id="page-content">
+
+  <div class="mb-4">
+    <div class="oh-eyebrow">Overview - Monday, 16 November</div>
+    <h1 class="oh-page-title" style="color:#1b4332">Good Morning, Billy Kimber</h1>
+    <p class="oh-page-sub mb-0">Here's what's happening across your farm and marketplace today</p>
+  </div>
+
+  <!-- Stats -->
+  <div class="row g-3 mb-4">
+    <div class="col-12 col-sm-6 col-xl-3"><div class="oh-card oh-stat h-100">
+      <div class="d-flex justify-content-between"><span class="oh-stat-label">Total Products Listed</span><span class="oh-stat-icon"><i class="bi bi-box-seam"></i></span></div>
+      <div class="oh-stat-value">3</div>
+      <div class="oh-stat-note"><i class="bi bi-info-circle"></i> 2 active, 1 draft</div>
+    </div></div>
+    <div class="col-12 col-sm-6 col-xl-3"><div class="oh-card oh-stat h-100">
+      <div class="d-flex justify-content-between"><span class="oh-stat-label">Active Orders</span><span class="oh-stat-icon" style="background:var(--oh-blue-bg);color:var(--oh-blue)"><i class="bi bi-clipboard-check"></i></span></div>
+      <div class="oh-stat-value">2</div>
+      <div class="oh-stat-note"><i class="bi bi-info-circle"></i> 2 awaiting action</div>
+    </div></div>
+    <div class="col-12 col-sm-6 col-xl-3"><div class="oh-card oh-stat h-100">
+      <div class="d-flex justify-content-between"><span class="oh-stat-label">Pending Deliveries</span><span class="oh-stat-icon" style="background:var(--oh-amber-bg);color:var(--oh-amber)"><i class="bi bi-truck"></i></span></div>
+      <div class="oh-stat-value">1</div>
+      <div class="oh-stat-note">1 currently in transit</div>
+    </div></div>
+    <div class="col-12 col-sm-6 col-xl-3"><div class="oh-card oh-stat h-100">
+      <div class="d-flex justify-content-between"><span class="oh-stat-label">Total Sales/ Earnings</span><span class="oh-stat-icon"><i class="bi bi-journal-text"></i></span></div>
+      <div class="oh-stat-value">₦3,652,500</div>
+      <div class="oh-stat-note">Completed orders</div>
+    </div></div>
+  </div>
+
+  <!-- Farm snapshot + quick actions -->
+  <div class="row g-3 mb-4">
+    <div class="col-lg-8"><div class="oh-card h-100">
+      <div class="oh-card-header">
+        <div><h2 class="oh-card-title fm-title">Farm Snapshot</h2><p class="oh-card-sub">Your primary farm profile</p></div>
+        <a href="/farmer/my-farm.html" class="btn btn-sm btn-oh-outline"><i class="bi bi-gear"></i> Edit Farm Details</a>
+      </div>
+      <div class="d-flex align-items-center gap-3 p-3 px-4">
+        <img class="fm-farm-photo" src="/static/img/farmer/farm.jpg" alt="Billy Kimber Farms">
+        <div>
+          <div class="oh-eyebrow" style="font-size:.6rem">Primary Farm</div>
+          <div class="fw-semibold fm-title">Billy Kimber Farms</div>
+          <div class="fm-muted small">Zaria, Kaduna State</div>
+        </div>
+      </div>
+      <div class="fm-farm-meta">
+        <div><div class="fm-muted">Farm size</div><div class="fm-title">12 hectares</div></div>
+        <div><div class="fm-muted">Main crops</div><div class="fm-title">Maize, Tomatoes, Cowpeas</div></div>
+      </div>
+      <div class="p-4 pt-3">
+        <div class="d-flex justify-content-between small mb-1" style="color:#646464"><span>Profile completion</span><span style="color:var(--oh-green-600)">80%</span></div>
+        <div class="fm-progress"><span style="width:80%"></span></div>
+        <div class="mt-2" style="font-size:.65rem;color:#646464">Add a farm location pin to complete your profile</div>
+      </div>
+    </div></div>
+
+    <div class="col-lg-4"><div class="oh-card h-100">
+      <div class="oh-card-header"><div><h2 class="oh-card-title fm-title">Quick Actions</h2><p class="oh-card-sub">Common tasks</p></div></div>
+      <div class="py-2">
+        <a class="fm-action" href="/farmer/my-products.html"><i class="bi bi-box-seam"></i>Add Product<i class="bi bi-chevron-right"></i></a>
+        <a class="fm-action" href="/farmer/orders.html"><i class="bi bi-file-earmark-text"></i>View Orders<i class="bi bi-chevron-right"></i></a>
+        <a class="fm-action" href="/farmer/my-farm.html"><i class="bi bi-flower1"></i>Update farm Profile<i class="bi bi-chevron-right"></i></a>
+        <a class="fm-action" href="#fm-ai-form"><i class="bi bi-stars"></i>Ask AI<i class="bi bi-chevron-right"></i></a>
+        <a class="fm-action" href="/farmer/marketplace.html"><i class="bi bi-search"></i>View Marketplace<i class="bi bi-chevron-right"></i></a>
+      </div>
+    </div></div>
+  </div>
+
+  <!-- Product listings -->
+  <section class="oh-card mb-4">
+    <div class="oh-card-header"><div><h2 class="oh-card-title fm-title">My Product Listings</h2><p class="oh-card-sub">Your marketplace listings</p></div></div>
+    <div class="oh-card-body">
+      <div class="row g-3">
+        <div class="col-md-6 col-xl-4"><article class="oh-card fm-product h-100">
+          <div class="position-relative"><img src="/static/img/farmer/beans.png" alt="Premium White Beans"><span class="fm-chip"><i class="bi bi-check2"></i> Active</span></div>
+          <div class="p-3">
+            <div class="fm-product-code">PRO-001</div>
+            <div class="fw-semibold fm-title mb-2">Premium White Beans</div>
+            <div class="d-flex justify-content-between small"><div><div class="fm-muted" style="font-size:.6rem">Available</div>80 50 kg bags</div><div class="text-end"><div class="fm-muted" style="font-size:.6rem">Price</div><strong style="color:var(--oh-green-600)">₦23,000</strong> <span class="fm-muted" style="font-size:.6rem">/ 50 kg bag</span></div></div>
+            <div class="d-flex justify-content-between fm-muted mt-3" style="font-size:.62rem"><span>Billy Kimber Farms</span><span>Listed: 16 Nov 2026</span></div>
+            <div class="mt-3 d-flex gap-2"><a href="/farmer/my-products.html" class="btn btn-sm btn-oh-outline">View</a><a href="/farmer/my-products.html" class="btn btn-sm btn-link text-decoration-none fm-title">Edit</a></div>
+          </div>
+        </article></div>
+        <div class="col-md-6 col-xl-4"><article class="oh-card fm-product h-100">
+          <div class="position-relative"><img src="/static/img/farmer/tomatoes.png" alt="Premium Red Tomatoes"><span class="fm-chip"><i class="bi bi-check2"></i> Active</span></div>
+          <div class="p-3">
+            <div class="fm-product-code">PRO-001</div>
+            <div class="fw-semibold fm-title mb-2">Premium Red Tomatoes</div>
+            <div class="d-flex justify-content-between small"><div><div class="fm-muted" style="font-size:.6rem">Available</div>80 50 kg bags</div><div class="text-end"><div class="fm-muted" style="font-size:.6rem">Price</div><strong style="color:var(--oh-green-600)">₦23,000</strong> <span class="fm-muted" style="font-size:.6rem">/ 50 kg bag</span></div></div>
+            <div class="d-flex justify-content-between fm-muted mt-3" style="font-size:.62rem"><span>Billy Kimber Farms</span><span>Listed: 16 Nov 2026</span></div>
+            <div class="mt-3 d-flex gap-2"><a href="/farmer/my-products.html" class="btn btn-sm btn-oh-outline">View</a><a href="/farmer/my-products.html" class="btn btn-sm btn-link text-decoration-none fm-title">Edit</a></div>
+          </div>
+        </article></div>
+        <div class="col-md-6 col-xl-4"><article class="oh-card fm-product h-100">
+          <div class="position-relative"><img src="/static/img/farmer/maize.png" alt="Premium Yellow Maize"><span class="fm-chip"><i class="bi bi-check2"></i> Active</span></div>
+          <div class="p-3">
+            <div class="fm-product-code">PRO-001</div>
+            <div class="fw-semibold fm-title mb-2">Premium Yellow Maize</div>
+            <div class="d-flex justify-content-between small"><div><div class="fm-muted" style="font-size:.6rem">Available</div>80 50 kg bags</div><div class="text-end"><div class="fm-muted" style="font-size:.6rem">Price</div><strong style="color:var(--oh-green-600)">₦23,000</strong> <span class="fm-muted" style="font-size:.6rem">/ 50 kg bag</span></div></div>
+            <div class="d-flex justify-content-between fm-muted mt-3" style="font-size:.62rem"><span>Billy Kimber Farms</span><span>Listed: 16 Nov 2026</span></div>
+            <div class="mt-3 d-flex gap-2"><a href="/farmer/my-products.html" class="btn btn-sm btn-oh-outline">View</a><a href="/farmer/my-products.html" class="btn btn-sm btn-link text-decoration-none fm-title">Edit</a></div>
+          </div>
+        </article></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Recent orders + delivery updates -->
+  <div class="row g-3 mb-4">
+    <div class="col-lg-8"><div class="oh-card h-100">
+      <div class="oh-card-header">
+        <div><h2 class="oh-card-title fm-title">Recent Orders</h2><p class="oh-card-sub">Latest sample marketplace orders</p></div>
+        <a href="/farmer/orders.html" class="small fm-muted text-decoration-none">View all orders <i class="bi bi-chevron-right"></i></a>
+      </div>
+      <div class="table-responsive">
+        <table class="oh-table">
+          <thead><tr><th>Order</th><th>Buyer</th><th>Quantity</th><th>Amount</th><th>Status</th><th></th></tr></thead>
+          <tbody>
+            <tr><td><div class="fm-title fw-medium">OH-240618</div><div class="fm-muted">16 Nov 2026</div></td><td><div class="fm-title fw-medium">Nara Foods Ltd.</div><div class="fm-muted">Premium White Maize</div></td><td class="fm-muted">80 bags</td><td class="fw-semibold">₦1,840,000</td><td><span class="oh-badge oh-badge-processing">Processing</span></td><td><i class="bi bi-three-dots-vertical"></i></td></tr>
+            <tr><td><div class="fm-title fw-medium">OH-240618</div><div class="fm-muted">16 Nov 2026</div></td><td><div class="fm-title fw-medium">Nara Foods Ltd.</div><div class="fm-muted">Premium White Maize</div></td><td class="fm-muted">80 bags</td><td class="fw-semibold">₦1,840,000</td><td><span class="oh-badge oh-badge-pending">Pending</span></td><td><i class="bi bi-three-dots-vertical"></i></td></tr>
+            <tr><td><div class="fm-title fw-medium">OH-240618</div><div class="fm-muted">16 Nov 2026</div></td><td><div class="fm-title fw-medium">Nara Foods Ltd.</div><div class="fm-muted">Premium White Maize</div></td><td class="fm-muted">80 bags</td><td class="fw-semibold">₦1,840,000</td><td><span class="oh-badge oh-badge-completed">Completed</span></td><td><i class="bi bi-three-dots-vertical"></i></td></tr>
+            <tr><td><div class="fm-title fw-medium">OH-240618</div><div class="fm-muted">16 Nov 2026</div></td><td><div class="fm-title fw-medium">Nara Foods Ltd.</div><div class="fm-muted">Premium White Maize</div></td><td class="fm-muted">80 bags</td><td class="fw-semibold">₦1,840,000</td><td><span class="oh-badge oh-badge-pending">Pending</span></td><td><i class="bi bi-three-dots-vertical"></i></td></tr>
+            <tr><td><div class="fm-title fw-medium">OH-240618</div><div class="fm-muted">16 Nov 2026</div></td><td><div class="fm-title fw-medium">Nara Foods Ltd.</div><div class="fm-muted">Premium White Maize</div></td><td class="fm-muted">80 bags</td><td class="fw-semibold">₦1,840,000</td><td><span class="oh-badge oh-badge-completed">Completed</span></td><td><i class="bi bi-three-dots-vertical"></i></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div></div>
+
+    <div class="col-lg-4"><div class="oh-card h-100">
+      <div class="oh-card-header"><div><h2 class="oh-card-title fm-title">Delivery Updates</h2><p class="oh-card-sub">CH-240618 - No live GPS tracking</p></div></div>
+      <div class="oh-card-body">
+        <div class="fm-status-box d-flex gap-3 align-items-center">
+          <i class="bi bi-truck fs-4" style="color:var(--oh-green-600)"></i>
+          <div><div class="fm-muted" style="font-size:.6rem">Current status</div><strong class="fm-title">In transit</strong><div class="fm-muted">Zaria, Kaduna - Ikeja, Lagos</div></div>
+        </div>
+        <ul class="fm-steps">
+          <li class="done"><span class="fm-dot"><i class="bi bi-check"></i></span><div><strong>Order confirmed</strong><small>Sample order CH-240818</small></div></li>
+          <li class="done"><span class="fm-dot"><i class="bi bi-check"></i></span><div><strong>Payment record received</strong><small>Escrow status only</small></div></li>
+          <li class="done"><span class="fm-dot"><i class="bi bi-check"></i></span><div><strong>Transporter assigned</strong><small>Balogun Adamu-Partner</small></div></li>
+          <li class="done"><span class="fm-dot"><i class="bi bi-check"></i></span><div><strong>Product picked up</strong><small>Recorded 18 Nov</small></div></li>
+          <li class="current"><span class="fm-dot"></span><div><strong>In transit</strong><small>Current workflow status. No live GPS</small></div></li>
+          <li class="todo"><span class="fm-dot"></span><div><strong>Delivered</strong><small>Awaiting transporter update</small></div></li>
+          <li class="todo"><span class="fm-dot"></span><div><strong>Buyer confirmation</strong><small>Available after delivery</small></div></li>
+        </ul>
+      </div>
+    </div></div>
+  </div>
+
+  <!-- Ask AI + payments -->
+  <div class="row g-3">
+    <div class="col-lg-8"><div class="oh-card h-100">
+      <div class="oh-card-header justify-content-start">
+        <span class="oh-avatar" style="background:var(--oh-green-900);color:#fff"><i class="bi bi-stars"></i></span>
+        <div><h2 class="oh-card-title fm-title">Ask Orbital AI</h2><p class="oh-card-sub">Get knowledge assisted agricultural guidance</p></div>
+      </div>
+      <div class="oh-card-body">
+        <form id="fm-ai-form" class="fm-ai-input">
+          <input type="text" placeholder="Type your agricultural question...." aria-label="Agricultural question">
+          <button class="fm-ai-send" type="submit" aria-label="Send"><i class="bi bi-chevron-right"></i></button>
+        </form>
+        <div class="d-flex flex-wrap gap-2 mt-3">
+          <button type="button" class="fm-chip-btn" data-ai-prompt="How can I improve tomato production?">How can I improve tomato production?</button>
+          <button type="button" class="fm-chip-btn" data-ai-prompt="How can I improve maize yield?">How can I improve maize yield?</button>
+          <button type="button" class="fm-chip-btn" data-ai-prompt="How do I store cowpeas safely?">How do I store cowpeas safely?</button>
+        </div>
+        <div id="fm-ai-reply" class="fm-ai-reply mt-3" hidden></div>
+        <p class="mt-3 mb-0 fm-muted" style="font-size:.62rem"><i class="bi bi-info-circle"></i> Orbital AI provides knowledge-assisted information. Verify critical decisions with relevant experts and local conditions</p>
+      </div>
+    </div></div>
+
+    <div class="col-lg-4"><div class="oh-card h-100">
+      <div class="oh-card-header"><div><h2 class="oh-card-title fm-title">Payments &amp; Earnings</h2><p class="oh-card-sub">Financial summary</p></div></div>
+      <div class="oh-card-body">
+        <div class="fm-muted small">Available balance</div>
+        <div class="fm-balance my-2">₦1,125,000</div>
+        <span class="oh-badge oh-badge-completed">Completed order record</span>
+      </div>
+      <div class="d-flex justify-content-between px-4 py-3 border-top small"><span class="fm-muted">Pending records</span><strong style="color:#1b4332">₦687,500</strong></div>
+    </div></div>
+  </div>
+
+</main>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/static/js/layout.js"></script>
+<script src="/static/js/farmer.js"></script>
+</body>
+</html>

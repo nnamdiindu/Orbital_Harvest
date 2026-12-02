@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Overview | Orbital Harvest</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="/static/css/styles.css" rel="stylesheet">
+  <link href="/static/css/admin.css" rel="stylesheet">
+</head>
+<body data-role="admin" data-page="overview">
+<main id="page-content">
+  <div class="oh-eyebrow">ADMINISTRATOR CONTROL CENTER</div>
+  <h1 class="oh-page-title">Platform Overview</h1>
+  <p class="oh-page-sub mb-4">Monitor users, marketplace activity, transactions and system operations</p>
+
+  <div class="row g-3 mb-3">
+    <div class="col-6 col-xl-3"><div class="adm-stat"><div class="adm-stat-label">Total Registered Users</div><div class="adm-stat-value">1,284</div><div class="adm-stat-note">+108 registrations</div></div></div>
+    <div class="col-6 col-xl-3"><div class="adm-stat"><div class="adm-stat-label">Active Farmers</div><div class="adm-stat-value">682</div><div class="adm-stat-note">53.1% of users</div></div></div>
+    <div class="col-6 col-xl-3"><div class="adm-stat"><div class="adm-stat-label">Registered Buyers</div><div class="adm-stat-value">341</div><div class="adm-stat-note">26.0% of users</div></div></div>
+    <div class="col-6 col-xl-3"><div class="adm-stat"><div class="adm-stat-label">Registered Transporters</div><div class="adm-stat-value">176</div><div class="adm-stat-note">13.7% of users</div></div></div>
+  </div>
+  <div class="row g-3 mb-4">
+    <div class="col-6 col-xl-3"><div class="adm-stat"><div class="adm-stat-label">Total Product Listings</div><div class="adm-stat-value">946</div><div class="adm-stat-note">82% currently active</div></div></div>
+    <div class="col-6 col-xl-3"><div class="adm-stat"><div class="adm-stat-label">Active Orders</div><div class="adm-stat-value">128</div><div class="adm-stat-note">31 awaiting confirmation</div></div></div>
+    <div class="col-6 col-xl-3"><div class="adm-stat"><div class="adm-stat-label">Completed Deliveries</div><div class="adm-stat-value">574</div><div class="adm-stat-note">Platform total</div></div></div>
+    <div class="col-6 col-xl-3"><div class="adm-stat"><div class="adm-stat-label">Pending Transactions</div><div class="adm-stat-value">42</div><div class="adm-stat-note">₦0.8m sample value</div></div></div>
+  </div>
+
+  <div class="adm-panel mb-4">
+    <div class="d-flex justify-content-between align-items-start mb-3">
+      <div><h2 class="adm-panel-title">Platform Activity</h2><p class="adm-panel-sub">Six months trend; live performance analytics</p></div>
+      <a href="/admin/payments.html" class="btn btn-sm btn-oh-outline">View analytics</a>
+    </div>
+    <div class="row g-4">
+      <div class="col-6 col-lg-3"><div class="small fw-medium mb-2">Registration over time <span class="text-muted float-end">108</span></div><div data-values="42,55,61,74,90,108"></div></div>
+      <div class="col-6 col-lg-3"><div class="small fw-medium mb-2">Marketplace listings <span class="text-muted float-end">146</span></div><div data-values="80,95,110,120,131,146"></div></div>
+      <div class="col-6 col-lg-3"><div class="small fw-medium mb-2">Order activity <span class="text-muted float-end">96</span></div><div data-values="40,52,60,71,84,96"></div></div>
+      <div class="col-6 col-lg-3"><div class="small fw-medium mb-2">Transaction activity <span class="text-muted float-end">88</span></div><div data-values="35,48,59,66,77,88"></div></div>
+    </div>
+  </div>
+
+  <div class="row g-3 mb-4">
+    <div class="col-lg-5">
+      <div class="adm-panel h-100">
+        <h2 class="adm-panel-title">Stakeholder Distribution</h2><p class="adm-panel-sub mb-3">Account composition</p>
+        <div class="d-flex align-items-center gap-4">
+          <div class="position-relative flex-shrink-0" style="width:140px;height:140px">
+            <div style="width:140px;height:140px;border-radius:50%;background:conic-gradient(#2a824b 0 53.1%,#a7d56d 53.1% 79.7%,#f0b429 79.7% 98.4%,#8a8a8a 98.4% 100%)"></div>
+            <div class="position-absolute top-50 start-50 translate-middle text-center bg-white rounded-circle d-flex flex-column justify-content-center" style="width:88px;height:88px"><strong>1,284</strong><span style="font-size:.55rem;color:#8a8a8a">Total registered users</span></div>
+          </div>
+          <div class="flex-grow-1">
+            <div class="adm-row"><span><i class="adm-dot" style="background:#2a824b"></i>Farmers</span><span class="adm-val">682</span></div>
+            <div class="adm-row"><span><i class="adm-dot" style="background:#a7d56d"></i>Buyers</span><span class="adm-val">341</span></div>
+            <div class="adm-row"><span><i class="adm-dot" style="background:#f0b429"></i>Transporters</span><span class="adm-val">176</span></div>
+            <div class="adm-row"><span><i class="adm-dot" style="background:#8a8a8a"></i>Administrators</span><span class="adm-val">21</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-7">
+      <div class="adm-panel h-100">
+        <div class="d-flex justify-content-between"><div><h2 class="adm-panel-title">Transaction Overview</h2><p class="adm-panel-sub mb-2">Financial records</p></div><span class="oh-badge oh-badge-info align-self-start">CURRENT DATA ONLY</span></div>
+        <div class="adm-row"><span>Pending payments</span><span class="adm-val">42 records</span></div>
+        <div class="adm-row"><span>Released</span><span class="adm-val">612 records</span></div>
+        <div class="adm-row"><span>Escrow-held</span><span class="adm-val">98 records</span></div>
+        <div class="adm-row"><span>Failed</span><span class="adm-val">3 records</span></div>
+        <div class="adm-row"><span>Total transaction value</span><span class="adm-val fs-5">₦184.6m</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="adm-panel mb-4">
+    <h2 class="adm-panel-title">Order &amp; Delivery Monitoring</h2><p class="adm-panel-sub mb-3">Current workflow volume</p>
+    <div class="row g-3 text-center">
+      <div class="col-4 col-lg-2"><div class="adm-stat-value mt-0">24</div><div class="adm-stat-note">New orders</div></div>
+      <div class="col-4 col-lg-2"><div class="adm-stat-value mt-0">31</div><div class="adm-stat-note">Awaiting confirmation</div></div>
+      <div class="col-4 col-lg-2"><div class="adm-stat-value mt-0">73</div><div class="adm-stat-note">In progress</div></div>
+      <div class="col-4 col-lg-2"><div class="adm-stat-value mt-0">38</div><div class="adm-stat-note">Active deliveries</div></div>
+      <div class="col-4 col-lg-2"><div class="adm-stat-value mt-0">574</div><div class="adm-stat-note">Completed deliveries</div></div>
+      <div class="col-4 col-lg-2"><div class="adm-stat-value mt-0 text-danger">4</div><div class="adm-stat-note">Disputed</div></div>
+    </div>
+  </div>
+
+  <div class="row g-3">
+    <div class="col-lg-6">
+      <div class="adm-panel h-100">
+        <h2 class="adm-panel-title">Recent Platform Activity</h2><p class="adm-panel-sub mb-2">Event stream</p>
+        <div class="adm-event"><div><div class="fw-semibold small">New farmer account created</div><div class="adm-panel-sub">USR-1042 - Amina Yusuf</div></div><span class="time">12 min ago</span></div>
+        <div class="adm-event"><div><div class="fw-semibold small">Product listing submitted</div><div class="adm-panel-sub">MKT-204 - Premium Yellow Maize</div></div><span class="time">29 min ago</span></div>
+        <div class="adm-event"><div><div class="fw-semibold small">Order moved to processing</div><div class="adm-panel-sub">OH-240512</div></div><span class="time">47 min ago</span></div>
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="adm-panel h-100">
+        <h2 class="adm-panel-title">System Alerts</h2><p class="adm-panel-sub mb-2">Requires authorized review</p>
+        <div class="adm-event align-items-center"><div><div class="fw-semibold small">Failed payment events</div><div class="adm-panel-sub">Provider-event failures require review</div></div><span class="ms-auto adm-alert-count">3</span></div>
+        <div class="adm-event align-items-center"><div><div class="fw-semibold small">Pending verification</div><div class="adm-panel-sub">Profiles are waiting for authorized review</div></div><span class="ms-auto adm-alert-count">18</span></div>
+        <div class="adm-event align-items-center"><div><div class="fw-semibold small">Reported disputes</div><div class="adm-panel-sub">Order disputes need triage</div></div><span class="ms-auto adm-alert-count">4</span></div>
+        <div class="adm-event align-items-center"><div><div class="fw-semibold small">Unusual system activity</div><div class="adm-panel-sub">Anomaly flags, not confirmed incidents</div></div><span class="ms-auto adm-alert-count">2</span></div>
+      </div>
+    </div>
+  </div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/static/js/layout.js"></script>
+<script src="/static/js/admin.js"></script>
+</body>
+</html>

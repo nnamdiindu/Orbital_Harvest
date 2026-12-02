@@ -1,0 +1,23 @@
+{% extends "onboarding/_shell.html" %}
+{% from "onboarding/_macros.html" import next_button, page_header, switch_row %}
+{% set step = 4 %}
+{% set back_href = "/onboarding/step-3.html" %}
+{% block title %}Preferences{% endblock %}
+
+{% block header %}
+  {{ page_header("Make it yours", "What are you interested in?", "Pick as many as you like. You can change these later in settings.", title_id="ob-pref-title") }}
+{% endblock %}
+
+{% block content %}
+<section class="ob-card ob-narrow d-flex flex-column gap-4">
+  <div class="ob-chips" id="ob-interests" role="group" aria-label="Interests"></div>
+  <div>
+    <h2 class="h6 fw-bold mb-2" style="color:var(--ob-green-dark)">Notifications</h2>
+    {{ switch_row("n-sms", "sms", "SMS alerts for orders and deliveries", checked=true) }}
+    {{ switch_row("n-prices", "prices", "Market price updates", checked=true) }}
+    {{ switch_row("n-weather", "weather", "Weather and agricultural advisories") }}
+  </div>
+</section>
+{% endblock %}
+
+{% block footer_actions %}{{ next_button("/onboarding/step-5.html") }}{% endblock %}

@@ -1,0 +1,30 @@
+{#
+  Shared layout for onboarding steps 2-5: topbar, optional progress bar, page header, content, footer.
+  Child pages set:  {% set step = N %} (shows the progress bar), {% set back_href = "..." %}
+  and fill the blocks: title, header, content, footer_actions.
+#}
+{% extends "onboarding/base.html" %}
+
+{% block body %}
+<main class="ob-shell">
+  {% include "onboarding/_topbar.html" %}
+
+  {% if step %}
+  <ol class="ob-stepper" aria-hidden="true">
+    {% for n in range(1, 6) %}<li class="{{ 'done' if n < step else 'current' if n == step else '' }}"></li>{% endfor %}
+  </ol>
+  <p class="ob-stepper-label">Step {{ step }} of 5</p>
+  {% endif %}
+
+  <header class="text-center mx-auto mt-{{ 4 if step else 5 }} mb-5 d-flex flex-column gap-3 {{ 'ob-narrow' if step }}">
+    {% block header %}{% endblock %}
+  </header>
+
+  {% block content %}{% endblock %}
+
+  <footer class="ob-footer">
+    <a class="ob-back" href="{{ back_href }}"><img src="/static/img/onboarding/arrow-left.svg" width="24" alt="">Back</a>
+    {% block footer_actions %}{% endblock %}
+  </footer>
+</main>
+{% endblock %}

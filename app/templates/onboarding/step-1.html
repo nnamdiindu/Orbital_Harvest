@@ -1,0 +1,30 @@
+{% extends "onboarding/base.html" %}
+{% block title %}Welcome{% endblock %}
+
+{% block body %}
+<main class="ob-welcome container-fluid">
+  <div class="row g-4 g-lg-5 align-items-center">
+    <div class="col-lg-6">
+      <img class="ob-welcome-img" src="/static/img/onboarding/hero.png" alt="Hands holding a seedling in soil with agricultural data overlays">
+    </div>
+    <div class="col-lg-6">
+      <div class="ob-welcome-copy mx-auto d-flex flex-column gap-5">
+        {% set topbar_class = "mb-lg-5" %}
+        {% include "onboarding/_topbar.html" %}
+        <div class="d-flex flex-column gap-3">
+          <p class="ob-eyebrow mb-0">Nigeria’s connected agricultural network</p>
+          <h1 class="ob-heading mb-0">Welcome to a Smarter <span class="ob-accent">Agricultural Network</span></h1>
+          <p class="ob-lead mb-0">Connect to markets, access agricultural intelligence, coordinate logistics, and grow your opportunities with Orbital Harvest.</p>
+        </div>
+        <div class="d-flex flex-column gap-3">
+          <div class="row g-3">
+            <div class="col-sm-6"><a class="ob-btn ob-btn-primary w-100" href="/onboarding/step-2.html">Get Started <img src="/static/img/onboarding/arrow-right.svg" width="24" alt=""></a></div>
+            <div class="col-sm-6"><a class="ob-btn ob-btn-outline w-100 text-center" href="/farmer/overview.html">I Already Have an Account</a></div>
+          </div>
+          <p class="ob-terms mb-0">By signing in you agree to our <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+{% endblock %}

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Transporter Overview | Orbital Harvest</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="/static/css/styles.css" rel="stylesheet">
+  <link href="/static/css/transporter.css" rel="stylesheet">
+</head>
+<body data-role="transporter" data-page="overview">
+  <main id="page-content">
+    <div class="mb-4">
+      <div class="oh-eyebrow">Transporter Overview - Kunle Foods Ltd</div>
+      <h1 class="oh-page-title">Welcome back, Kunle</h1>
+      <p class="oh-page-sub mb-0">Manage delivery requests, assignments and active trips</p>
+    </div>
+
+    <!-- Stats -->
+    <div class="row g-3 mb-4">
+      <div class="col-6 col-xl-3"><div class="oh-card oh-stat h-100">
+        <div class="d-flex justify-content-between"><span class="oh-stat-label">New Delivery Requests</span><span class="oh-stat-icon"><i class="bi bi-file-earmark-text"></i></span></div>
+        <div class="oh-stat-value">3</div>
+        <div class="oh-stat-note"><i class="bi bi-exclamation-circle"></i> Requests awaiting review</div>
+      </div></div>
+      <div class="col-6 col-xl-3"><div class="oh-card oh-stat h-100">
+        <div class="d-flex justify-content-between"><span class="oh-stat-label">Active Assignments</span><span class="oh-stat-icon tr-icon-blue"><i class="bi bi-truck"></i></span></div>
+        <div class="oh-stat-value">2</div>
+        <div class="oh-stat-note">Require trip updates</div>
+      </div></div>
+      <div class="col-6 col-xl-3"><div class="oh-card oh-stat h-100">
+        <div class="d-flex justify-content-between"><span class="oh-stat-label">Completed Deliveries</span><span class="oh-stat-icon"><i class="bi bi-check2-square"></i></span></div>
+        <div class="oh-stat-value">2</div>
+        <div class="oh-stat-note">For entire period</div>
+      </div></div>
+      <div class="col-6 col-xl-3"><div class="oh-card oh-stat h-100">
+        <div class="d-flex justify-content-between"><span class="oh-stat-label">Pending Payments</span><span class="oh-stat-icon tr-icon-amber"><i class="bi bi-wallet2"></i></span></div>
+        <div class="oh-stat-value">&#8358;288,000</div>
+        <div class="oh-stat-note">Expected not confirmed payment</div>
+      </div></div>
+    </div>
+
+    <!-- New delivery requests -->
+    <section class="oh-card mb-4">
+      <div class="oh-card-header">
+        <h2 class="oh-card-title">New Delivery Requests</h2>
+        <a href="/transporter/delivery-requests.html" class="small text-decoration-none text-secondary">View all requests <i class="bi bi-chevron-right"></i></a>
+      </div>
+      <div class="oh-card-body">
+        <div class="row g-3" id="request-list"></div>
+      </div>
+    </section>
+
+    <div class="row g-4 mb-4">
+      <!-- Active deliveries -->
+      <div class="col-lg-8">
+        <section class="oh-card h-100">
+          <div class="oh-card-header">
+            <div><h2 class="oh-card-title">Active Deliveries</h2><p class="oh-card-sub">Quick access to assignments that needs status update</p></div>
+          </div>
+          <div class="oh-card-body d-flex flex-column gap-3" id="active-list"></div>
+        </section>
+      </div>
+      <!-- Schedule -->
+      <div class="col-lg-4">
+        <section class="oh-card h-100">
+          <div class="oh-card-header">
+            <div><h2 class="oh-card-title">Delivery Schedule</h2><p class="oh-card-sub">Agenda breakdown - Nov 2026</p></div>
+          </div>
+          <div class="oh-card-body" id="schedule-list"></div>
+          <div class="px-3 pb-3 oh-card-sub">Completed trips and pending assignments are included as schedule records</div>
+        </section>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <section class="oh-card h-100">
+          <div class="oh-card-header">
+            <div><h2 class="oh-card-title">Route Overview</h2><p class="oh-card-sub">DLV-80418 - Current sample assignment</p></div>
+            <a href="/transporter/active-deliveries.html" class="small text-decoration-none text-secondary">Open route <i class="bi bi-chevron-right"></i></a>
+          </div>
+          <div class="oh-card-body"><img class="tr-route-map" src="/static/img/transporter/route-map.png" alt="Route map for delivery DLV-80418"></div>
+        </section>
+      </div>
+      <div class="col-lg-4">
+        <section class="oh-card h-100">
+          <div class="oh-card-header"><div><h2 class="oh-card-title">Vehicle Summary</h2><p class="oh-card-sub">Fleet availability at a glance</p></div></div>
+          <div id="vehicle-list"></div>
+        </section>
+      </div>
+      <div class="col-lg-4">
+        <section class="oh-card h-100">
+          <div class="oh-card-header"><div><h2 class="oh-card-title">Quick Actions</h2><p class="oh-card-sub">Common transporter tasks</p></div></div>
+          <div class="tr-actions">
+            <a href="/transporter/delivery-requests.html"><i class="bi bi-file-earmark-text"></i>View Requests<i class="bi bi-chevron-right ms-auto"></i></a>
+            <a href="/transporter/active-deliveries.html"><i class="bi bi-truck"></i>Update Delivery Status<i class="bi bi-chevron-right ms-auto"></i></a>
+            <a href="/transporter/vehicles.html"><i class="bi bi-car-front"></i>Manage Vehicles<i class="bi bi-chevron-right ms-auto"></i></a>
+            <a href="/transporter/active-deliveries.html"><i class="bi bi-clock-history"></i>View History<i class="bi bi-chevron-right ms-auto"></i></a>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/static/js/layout.js"></script>
+  <script src="/static/js/transporter.js"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{% extends "onboarding/_shell.html" %}
+{% from "onboarding/_macros.html" import next_button, page_header, role_card %}
+{% set back_href = "/onboarding/step-1.html" %}
+{% block title %}Choose your role{% endblock %}
+
+{% block header %}
+  {{ page_header("Personalize your experience", "How will you use Orbital Harvest?", "Select the role that best describes you. We’ll personalize your workspace.", size="ob-title-xl") }}
+{% endblock %}
+
+{% block content %}
+<section class="ob-role-grid" aria-label="Roles">
+  {{ role_card("farmer", "Grow", "Farmer", "I grow or produce agricultural products and want to reach more buyers.") }}
+  {{ role_card("buyer", "Source", "Buyer", "I want to discover and purchase agricultural products from verified suppliers.") }}
+  {{ role_card("transporter", "Deliver", "Transporter", "I provide transportation and delivery services for agricultural products.") }}
+  {{ role_card("admin", "Oversee", "Administrator", "I manage and oversee the Orbital Harvest platform", note="Invitation and authorization code required") }}
+</section>
+{% endblock %}
+
+{% block footer_actions %}
+<div class="d-flex align-items-center gap-3">
+  <span class="ob-selected-label" id="ob-selected-label">Farmer Selected</span>
+  {{ next_button("/onboarding/step-3.html") }}
+</div>
+{% endblock %}

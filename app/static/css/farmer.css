@@ -1,0 +1,53 @@
+/* Farmer workspace — tweaks on top of styles.css to match the Figma values */
+body[data-role="farmer"] {
+  --oh-bg: #f5f6f2;
+  --oh-green-900: #234731;
+  --oh-green-600: #2a824b;
+  --oh-lime: #a7d56d;
+  background: var(--oh-bg);
+}
+body[data-role="farmer"] .oh-nav a.active { border-left: 5px solid var(--oh-lime); color: var(--oh-green-600); }
+body[data-role="farmer"] .oh-nav .oh-count { background: var(--oh-lime); color: #1b4332; }
+
+.fm-title { color: #315142; }
+.fm-muted { color: #828581; }
+
+/* Farm snapshot */
+.fm-farm-photo { width: 56px; height: 56px; border-radius: 6px; object-fit: cover; }
+.fm-farm-meta { background: var(--oh-bg); padding: 14px 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; font-size: 0.75rem; }
+.fm-progress { height: 6px; background: var(--oh-border); border-radius: 999px; overflow: hidden; }
+.fm-progress > span { display: block; height: 100%; background: var(--oh-green-600); border-radius: 999px; }
+
+/* Quick actions */
+.fm-action { display: flex; align-items: center; gap: 12px; padding: 12px 20px; font-size: 0.78rem; color: #315142; text-decoration: none; }
+.fm-action:hover { background: var(--oh-green-50); }
+.fm-action .bi:first-child { font-size: 1.1rem; color: var(--oh-green-600); }
+.fm-action .bi-chevron-right { margin-left: auto; color: var(--oh-muted); }
+
+/* Product cards */
+.fm-product { overflow: hidden; }
+.fm-product img { width: 100%; height: 170px; object-fit: cover; display: block; }
+.fm-product .fm-chip { position: absolute; top: 10px; left: 10px; background: #fff; color: var(--oh-green-600); border-radius: 999px; font-size: 0.7rem; padding: 3px 10px; font-weight: 500; }
+.fm-product-code { color: var(--oh-green-600); font-size: 0.65rem; font-weight: 600; }
+
+/* Timeline */
+.fm-status-box { background: var(--oh-green-50); border: 1px solid var(--oh-border); border-radius: 10px; padding: 12px 16px; font-size: 0.75rem; }
+.fm-steps { list-style: none; margin: 20px 0 0; padding: 0; }
+.fm-steps li { position: relative; display: flex; gap: 12px; padding-bottom: 14px; font-size: 0.72rem; }
+.fm-steps li:not(:last-child)::before { content: ""; position: absolute; left: 10px; top: 22px; bottom: 0; width: 1px; background: var(--oh-border); }
+.fm-dot { width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; font-size: 0.7rem; border: 1px solid var(--oh-border); color: #bebebe; background: #fff; }
+.fm-steps .done .fm-dot { background: var(--oh-green-600); border-color: var(--oh-green-600); color: #fff; }
+.fm-steps .current .fm-dot { background: var(--oh-green-300); border-color: var(--oh-green-300); }
+.fm-steps .done strong, .fm-steps .current strong { color: #163826; }
+.fm-steps .todo strong, .fm-steps .todo small { color: #bebebe; }
+.fm-steps small { display: block; color: #8e8e8e; font-size: 0.65rem; }
+
+/* AI box */
+.fm-ai-input { display: flex; gap: 8px; border: 1px solid var(--oh-border); border-radius: 8px; padding: 6px; }
+.fm-ai-input input { flex: 1; border: 0; outline: 0; padding: 6px 10px; font-size: 0.8rem; background: transparent; }
+.fm-ai-send { background: var(--oh-green-900); color: #fff; border: 0; border-radius: 6px; width: 34px; height: 34px; }
+.fm-chip-btn { border: 1px solid var(--oh-border); background: var(--oh-bg); border-radius: 999px; padding: 4px 12px; font-size: 0.68rem; color: #828581; }
+.fm-chip-btn:hover { border-color: var(--oh-green-600); color: var(--oh-green-600); }
+.fm-ai-reply { background: var(--oh-green-50); border-radius: 8px; padding: 12px 14px; font-size: 0.78rem; }
+
+.fm-balance { font-size: 1.6rem; font-weight: 600; color: #1b4332; }

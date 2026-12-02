@@ -1,0 +1,33 @@
+/* Transporter workspace */
+.tr-icon-blue { background: var(--oh-blue-bg); color: var(--oh-blue); }
+.tr-icon-amber { background: var(--oh-amber-bg); color: var(--oh-amber); }
+
+.tr-request { border: 1px solid var(--oh-border); border-radius: var(--oh-radius); padding: 16px; height: 100%; display: flex; flex-direction: column; gap: 12px; font-size: 0.8rem; }
+.tr-request.is-hidden { display: none; }
+.tr-meta-label { font-size: 0.65rem; text-transform: uppercase; color: var(--oh-muted); letter-spacing: 0.03em; }
+.tr-request hr { margin: 0; border-color: var(--oh-border); opacity: 1; }
+.tr-load-icon { width: 36px; height: 36px; border-radius: 8px; background: var(--oh-green-100); color: var(--oh-green-800); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+
+.tr-delivery { border: 1px solid var(--oh-border); border-radius: var(--oh-radius); padding: 16px; display: grid; grid-template-columns: auto 1fr; gap: 12px 16px; font-size: 0.8rem; }
+.tr-delivery .tr-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.tr-delivery .tr-footer { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; border-top: 1px solid var(--oh-border); padding-top: 12px; }
+
+.tr-schedule-item { display: flex; gap: 14px; padding: 10px 0; border-bottom: 1px solid var(--oh-border); font-size: 0.8rem; }
+.tr-schedule-item:last-child { border-bottom: 0; }
+.tr-schedule-date { width: 40px; text-align: center; flex-shrink: 0; }
+.tr-schedule-date strong { display: block; font-size: 1.1rem; }
+.tr-schedule-date span { font-size: 0.65rem; color: var(--oh-muted); }
+
+.tr-route-map { width: 100%; height: auto; border-radius: 8px; display: block; }
+
+.tr-vehicle { display: flex; align-items: center; gap: 12px; padding: 14px 20px; border-bottom: 1px solid var(--oh-border); font-size: 0.8rem; }
+.tr-vehicle:last-child { border-bottom: 0; }
+
+.tr-actions a { display: flex; align-items: center; gap: 12px; padding: 14px 20px; border-bottom: 1px solid var(--oh-border); color: var(--oh-text); text-decoration: none; font-size: 0.85rem; }
+.tr-actions a:last-child { border-bottom: 0; }
+.tr-actions a:hover { background: var(--oh-green-50); }
+.tr-actions i:first-child { color: var(--oh-green-800); font-size: 1.1rem; }
+
+@media (max-width: 575.98px) {
+  .tr-delivery .tr-cols { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,106 @@
+// Injects the workspace shell (sidebar + topbar) around <main id="page-content">.
+// Pages declare: <body data-role="farmer" data-page="overview">
+const ROLES = {
+  farmer: {
+    label: "Farmer Workspace",
+    user: { name: "Billy Kimber", sub: "Billy Kimber Farms" },
+    nav: [
+      ["overview", "Overview", "bi-grid"],
+      ["my-farm", "My Farm", "bi-flower1"],
+      ["my-products", "My Products", "bi-box-seam", 3],
+      ["marketplace", "Marketplace", "bi-shop"],
+      ["orders", "Orders", "bi-clipboard-check", 2],
+      ["deliveries", "Deliveries", "bi-truck", 1],
+    ],
+  },
+  buyer: {
+    label: "Buyer Workspace",
+    user: { name: "Nara Foods Ltd.", sub: "Buyer account" },
+    nav: [
+      ["overview", "Overview", "bi-grid"],
+      ["marketplace", "Marketplace", "bi-shop"],
+      ["my-orders", "My Orders", "bi-clipboard-check"],
+      ["farmers", "Farmers", "bi-people"],
+      ["deliveries", "Deliveries", "bi-truck"],
+    ],
+  },
+  transporter: {
+    label: "Transporter Workspace",
+    user: { name: "Kunle Balogu", sub: "KUNLE FOODS LTD" },
+    nav: [
+      ["overview", "Overview", "bi-grid"],
+      ["delivery-requests", "Delivery Requests", "bi-inbox", 3],
+      ["active-deliveries", "Active Deliveries", "bi-truck", 3],
+      ["vehicles", "Vehicles", "bi-car-front"],
+      ["earnings", "Earnings / Payments", "bi-wallet2"],
+    ],
+  },
+  admin: {
+    label: "Admin Workspace",
+    user: { name: "Admin", sub: "Administrator" },
+    nav: [
+      ["overview", "Overview", "bi-grid"],
+      ["user-management", "User Management", "bi-people"],
+      ["farmer-management", "Farmer Management", "bi-flower1"],
+      ["buyer-management", "Buyer Management", "bi-bag"],
+      ["transporter-management", "Transporter Management", "bi-truck"],
+      ["product-listings", "Product Listings", "bi-box-seam"],
+      ["payments", "Payments & Transactions", "bi-cash-stack"],
+      ["deliveries", "Deliveries & Logistics", "bi-geo-alt"],
+    ],
+  },
+};
+
+function renderShell() {
+  const { role, page } = document.body.dataset;
+  const cfg = ROLES[role];
+  const content = document.getElementById("page-content");
+  if (!cfg || !content) return;
+
+  const initial = cfg.user.name.charAt(0);
+  const links = cfg.nav
+    .map(([slug, label, icon, count]) => `
+      <a href="/${role}/${slug}.html" class="${slug === page ? "active" : ""}">
+        <i class="bi ${icon}"></i><span>${label}</span>${count ? `<span class="oh-count">${count}</span>` : ""}
+      </a>`)
+    .join("");
+
+  const sidebar = `
+    <aside class="oh-sidebar" id="oh-sidebar">
+      <a class="oh-brand" href="/"><i class="bi bi-flower2"></i>ORBITAL HARVEST</a>
+      <div class="oh-role-label">${cfg.label}</div>
+      <nav class="oh-nav">${links}</nav>
+      <div class="oh-sidebar-footer">
+        <div class="d-flex align-items-center gap-2 mb-3 px-2">
+          <span class="oh-avatar">${initial}</span>
+          <div class="small lh-sm"><div class="text-white fw-medium">${cfg.user.name}</div><div class="opacity-75" style="font-size:.65rem">${cfg.user.sub}</div></div>
+        </div>
+        <a class="d-flex align-items-center gap-2 px-2 text-white text-decoration-none" href="/"><i class="bi bi-box-arrow-left"></i>Sign Out</a>
+      </div>
+    </aside>`;
+
+  const topbar = `
+    <header class="oh-topbar">
+      <button class="btn btn-light oh-menu-toggle" id="oh-menu-toggle" aria-label="Menu"><i class="bi bi-list"></i></button>
+      <div class="oh-search"><i class="bi bi-search"></i><input type="search" placeholder="Search products, orders, buyers..." /></div>
+      <div class="ms-auto d-flex align-items-center gap-2">
+        <button class="btn btn-light btn-sm d-none d-md-inline-flex align-items-center gap-1"><i class="bi bi-translate"></i> EN</button>
+        <button class="btn btn-oh-light btn-sm d-flex align-items-center gap-1"><i class="bi bi-stars"></i> Ask AI</button>
+        <button class="btn btn-light btn-sm position-relative" aria-label="Notifications"><i class="bi bi-bell"></i></button>
+        <span class="d-none d-md-flex align-items-center gap-2 ms-2"><span class="oh-avatar">${initial}</span><span class="small">${cfg.user.name}</span></span>
+      </div>
+    </header>`;
+
+  const main = document.createElement("div");
+  main.className = "oh-main";
+  main.innerHTML = topbar;
+  content.classList.add("oh-content");
+  content.parentNode.insertBefore(main, content);
+  main.appendChild(content);
+  document.body.insertAdjacentHTML("afterbegin", sidebar);
+
+  document.getElementById("oh-menu-toggle").addEventListener("click", () =>
+    document.getElementById("oh-sidebar").classList.toggle("open"));
+}
+
+document.addEventListener("DOMContentLoaded", renderShell);
