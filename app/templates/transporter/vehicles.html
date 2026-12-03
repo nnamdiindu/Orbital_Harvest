@@ -1,0 +1,36 @@
+{% extends "transporter/base.html" %}
+{% from "transporter/_macros.html" import page_header %}
+{% from "transporter/_data.html" import VEHICLES %}
+{% set page = "vehicles" %}
+{% block title %}Vehicles{% endblock %}
+
+{% block content %}
+  {% call page_header("Transporter overview - Opportunities", "Vehicles", "Maintain sample fleet details, capacity, availability and assignment visibility") %}
+    <button type="button" class="tr-btn" data-add-vehicle><i class="bi bi-plus-lg"></i> Add Vehicle</button>
+  {% endcall %}
+
+  <div class="tr-vgrid" id="tr-vehicle-grid" aria-live="polite"></div>
+  <p class="tr-empty" id="tr-vehicle-empty" hidden>No vehicles yet. Use Add Vehicle to register one.</p>
+  <script type="application/json" id="tr-vehicles-data">{{ VEHICLES|tojson }}</script>
+{% endblock %}
+
+{% block modals %}
+<div class="modal fade tr-modal" id="tr-vehicle-modal" tabindex="-1" aria-labelledby="tr-vehicle-title" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+  <form id="tr-vehicle-form">
+    <div class="modal-header"><h2 class="modal-title" id="tr-vehicle-title">Add Vehicle</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+    <div class="modal-body d-flex flex-column gap-3">
+      <input type="hidden" name="index">
+      <div class="row g-3">
+        <div class="col-6 tr-field"><label for="tr-v-plate">Plate / name</label><input id="tr-v-plate" name="plate" class="form-control" placeholder="TRK-204" required></div>
+        <div class="col-6 tr-field"><label for="tr-v-capacity">Capacity</label><input id="tr-v-capacity" name="capacity" class="form-control" placeholder="8 tonnes" required></div>
+      </div>
+      <div class="tr-field"><label for="tr-v-kind">Vehicle type</label><input id="tr-v-kind" name="kind" class="form-control" placeholder="Covered medium-duty truck" required></div>
+      <div class="tr-field"><label for="tr-v-area">Operating area</label><input id="tr-v-area" name="area" class="form-control" placeholder="Northern and South-West corridors"></div>
+      <div class="tr-field"><label for="tr-v-desc">Description</label><input id="tr-v-desc" name="description" class="form-control" placeholder="Covered cargo bed with tie-down rails"></div>
+      <div class="tr-field"><label for="tr-v-status">Status</label>
+        <select id="tr-v-status" name="status" class="form-select"><option value="available">Available</option><option value="assigned">Assigned</option><option value="maintenance">Maintenance</option></select></div>
+    </div>
+    <div class="modal-footer"><button type="button" class="tr-btn-outline" data-bs-dismiss="modal">Cancel</button><button type="submit" class="tr-btn">Save Vehicle</button></div>
+  </form>
+</div></div></div>
+{% endblock %}

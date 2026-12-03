@@ -1,0 +1,64 @@
+{#
+  Sample data shared by the admin pages so figures agree everywhere (no backend yet).
+  Import with:  {% from "admin/_data.html" import USERS, PRODUCTS %}
+  Platform-wide totals (1,284 users, 946 listings ...) are summary numbers and are not derived from these lists.
+#}
+
+{# verification: verified | pending | none      account: active | suspended | invited #}
+{% set USERS = [
+  {"id": "USR-1042", "name": "Amina Yusuf", "org": "Yusuf Family Farms", "role": "farmer", "email": "amina.yusuf@example.test", "phone": "+234 803 456 7812", "city": "Zaria", "state": "Kaduna", "verification": "pending", "account": "active", "joined": "2026-11-16",
+   "farm": "12 hectares - mixed crop production", "crops": "Grains, vegetables", "listings": "3 sample listings", "farms": "Zaria and Sabon Gari, Kaduna"},
+  {"id": "USR-1043", "name": "Chidi Okafor", "org": "Nri Foods Ltd", "role": "buyer", "email": "chidi.okafor@example.test", "phone": "+234 805 123 4455", "city": "Ikeja", "state": "Lagos", "verification": "verified", "account": "active", "joined": "2026-11-12",
+   "category": "Food processing and wholesale", "purchases": "12 completed purchases", "orders": "4 active, 12 completed", "primary": "Ikeja, Lagos"},
+  {"id": "USR-1044", "name": "Kunle Balogu", "org": "Balogun Haulage", "role": "transporter", "email": "kunle.balogu@example.test", "phone": "+234 807 998 1203", "city": "Kaduna", "state": "Kaduna", "verification": "pending", "account": "active", "joined": "2026-11-10",
+   "vehicles": "3 vehicles", "areas": "Kaduna, Abuja, Lagos corridors", "assignments": "2 active", "history": "18 completed deliveries"},
+  {"id": "USR-1045", "name": "Hauwa Bello", "org": "Bello Agro Farms", "role": "farmer", "email": "hauwa.bello@example.test", "phone": "+234 802 765 4310", "city": "Kano", "state": "Kano", "verification": "verified", "account": "active", "joined": "2026-11-05",
+   "farm": "8 hectares - rice and cowpeas", "crops": "Grains, legumes", "listings": "5 sample listings", "farms": "Kano and Bichi, Kano"},
+  {"id": "USR-1046", "name": "Tunde Adeyemi", "org": "Ogun Beans Growers", "role": "farmer", "email": "tunde.adeyemi@example.test", "phone": "+234 809 331 7789", "city": "Abeokuta", "state": "Ogun", "verification": "verified", "account": "active", "joined": "2026-10-28",
+   "farm": "15 hectares - beans and tomatoes", "crops": "Legumes, vegetables", "listings": "4 sample listings", "farms": "Abeokuta and Ijebu-Ode, Ogun"},
+  {"id": "USR-1047", "name": "Ngozi Eze", "org": "Eze Fresh Mart", "role": "buyer", "email": "ngozi.eze@example.test", "phone": "+234 806 214 9087", "city": "Wuse II", "state": "FCT", "verification": "pending", "account": "active", "joined": "2026-10-22",
+   "category": "Retail and fresh produce", "purchases": "7 completed purchases", "orders": "2 active, 7 completed", "primary": "Wuse II, Abuja"},
+  {"id": "USR-1048", "name": "Musa Danjuma", "org": "Danjuma Logistics", "role": "transporter", "email": "musa.danjuma@example.test", "phone": "+234 804 552 6671", "city": "Kano", "state": "Kano", "verification": "verified", "account": "active", "joined": "2026-10-18",
+   "vehicles": "5 vehicles", "areas": "Kano, Kaduna, Abuja corridors", "assignments": "3 active", "history": "41 completed deliveries"},
+  {"id": "USR-1049", "name": "Ibrahim Sani", "org": "Sani Grains", "role": "farmer", "email": "ibrahim.sani@example.test", "phone": "+234 810 442 1198", "city": "Gwale", "state": "Kano", "verification": "none", "account": "invited", "joined": "2026-10-09",
+   "farm": "4 hectares - maize", "crops": "Grains", "listings": "0 sample listings", "farms": "Gwale, Kano"},
+  {"id": "USR-1050", "name": "Femi Ade", "org": "Ade Haulage", "role": "transporter", "email": "femi.ade@example.test", "phone": "+234 813 670 2254", "city": "Ikeja", "state": "Lagos", "verification": "verified", "account": "suspended", "joined": "2026-10-02",
+   "vehicles": "2 vehicles", "areas": "Lagos and Ogun corridors", "assignments": "0 active", "history": "9 completed deliveries"},
+] %}
+
+{# "Joined" filter options on the user tables #}
+{% set MONTHS = {"2026-11": "Nov 2026", "2026-10": "Oct 2026"} %}
+
+{# status: active | draft | review | suspended #}
+{% set PRODUCTS = [
+  {"ref": "MKT-204", "name": "Premium Yellow Maize", "category": "Grains", "status": "active", "owner": "Yusuf Family Farms", "price": "₦23,000 / 50 kg bag", "qty": "80 bags", "listed": "16 Nov 2026"},
+  {"ref": "MKT-205", "name": "Premium White Beans", "category": "Legumes", "status": "active", "owner": "Ogun Beans Growers", "price": "₦23,000 / 50 kg bag", "qty": "110 bags", "listed": "14 Nov 2026"},
+  {"ref": "MKT-206", "name": "Premium Red Tomatoes", "category": "Vegetables", "status": "review", "owner": "Yusuf Family Farms", "price": "₦18,500 / 50 kg bag", "qty": "80 bags", "listed": "13 Nov 2026"},
+  {"ref": "MKT-207", "name": "Premium White Rice", "category": "Grains", "status": "draft", "owner": "Bello Agro Farms", "price": "₦41,000 / 50 kg bag", "qty": "150 bags", "listed": "12 Nov 2026"},
+  {"ref": "MKT-208", "name": "Fresh Yam Tubers", "category": "Tubers", "status": "active", "owner": "Bello Agro Farms", "price": "₦32,000 / 50 kg bag", "qty": "60 bags", "listed": "10 Nov 2026"},
+  {"ref": "MKT-209", "name": "Brown Cowpeas", "category": "Legumes", "status": "draft", "owner": "Sani Grains", "price": "₦24,500 / 50 kg bag", "qty": "95 bags", "listed": "09 Nov 2026"},
+] %}
+
+{# status: awaiting | processing | completed | disputed #}
+{% set ORDERS = [
+  {"ref": "OH-240618", "name": "Premium Yellow Maize", "status": "awaiting", "amount": "₦1,925,000", "buyer": "Nri Foods Ltd", "supplier": "Yusuf Family Farms", "date": "16 Nov 2026"},
+  {"ref": "OH-240617", "name": "Premium White Beans", "status": "awaiting", "amount": "₦1,150,000", "buyer": "Eze Fresh Mart", "supplier": "Ogun Beans Growers", "date": "15 Nov 2026"},
+  {"ref": "OH-240616", "name": "Premium Red Tomatoes", "status": "processing", "amount": "₦740,000", "buyer": "Nri Foods Ltd", "supplier": "Yusuf Family Farms", "date": "14 Nov 2026"},
+  {"ref": "OH-240615", "name": "Premium White Rice", "status": "completed", "amount": "₦3,280,000", "buyer": "Nri Foods Ltd", "supplier": "Bello Agro Farms", "date": "12 Nov 2026"},
+] %}
+
+{# status: pending | held | released | failed (label shown on the pill) #}
+{% set ESCROW = [
+  {"ref": "ESC-OH240618-02", "order": "OH-240618", "status": "pending", "label": "Pending", "amount": "₦1,925,000", "date": "16 Nov 2026"},
+  {"ref": "ESC-OH240617-01", "order": "OH-240617", "status": "held", "label": "Escrow-held", "amount": "₦1,150,000", "date": "15 Nov 2026"},
+  {"ref": "ESC-OH240615-01", "order": "OH-240615", "status": "released", "label": "Released", "amount": "₦3,280,000", "date": "13 Nov 2026"},
+  {"ref": "ESC-OH240612-03", "order": "OH-240612", "status": "failed", "label": "Failed", "amount": "₦480,000", "date": "10 Nov 2026"},
+] %}
+
+{# status: unassigned | assigned | transit | completed #}
+{% set DELIVERIES = [
+  {"ref": "DLV-80418", "route": "Zaria - Ikeja", "status": "completed", "transporter": "Balogun Haulage", "order": "OH-240618", "sched": "19 Nov 2026 - 08:00"},
+  {"ref": "DLV-80417", "route": "Zaria - Wuse, Abuja", "status": "transit", "transporter": "Danjuma Logistics", "order": "OH-240617", "sched": "25 Nov 2026 - 08:00"},
+  {"ref": "DLV-80416", "route": "Kano - Ikeja", "status": "assigned", "transporter": "Balogun Haulage", "order": "OH-240616", "sched": "28 Nov 2026 - 06:30"},
+  {"ref": "DLV-80415", "route": "Abeokuta - Ikeja", "status": "unassigned", "transporter": "Not yet assigned", "order": "OH-240615", "sched": "30 Nov 2026 - 07:00"},
+] %}

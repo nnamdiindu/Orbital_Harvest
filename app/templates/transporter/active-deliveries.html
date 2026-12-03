@@ -1,0 +1,79 @@
+{% extends "transporter/base.html" %}
+{% from "transporter/_macros.html" import page_header, pill, row_menu, delivery_attrs %}
+{% from "transporter/_data.html" import DELIVERIES, HISTORY %}
+{% set page = "active-deliveries" %}
+{% block title %}Active Deliveries{% endblock %}
+
+{% block content %}
+  {{ page_header("Transporter overview - Opportunities", "Active Deliveries", "Review delivery status, history and activity") }}
+
+  {% set tabs = [("all", "All"), ("assigned", "Assigned"), ("awaiting", "Awaiting Pickup"), ("picked", "Picked Up"), ("transit", "In Transit"), ("delivered", "Delivered"), ("completed", "Completed"), ("canceled", "Canceled")] %}
+
+  <section class="tr-card overflow-hidden">
+    <div class="tr-tabs" role="tablist">
+      {% for key, label in tabs %}<button type="button" class="tr-tab{{ ' active' if loop.first }}" data-filter="{{ key }}">{{ label }}</button>{% endfor %}
+    </div>
+    <div id="tr-dlist" aria-live="polite">
+      {% for d in DELIVERIES %}
+      <article class="tr-dcard" {{ delivery_attrs(d) }}>
+        <div class="tr-dtop">
+          <div><span class="tr-k">Delivery</span><span class="tr-did">{{ d.id }}</span><span class="tr-dorder">{{ d.order }}</span></div>
+          <span data-pill-slot>{{ pill(d.status) }}</span>
+        </div>
+        <div class="tr-endpoints">
+          <div><div class="tr-k">Pickup</div><div class="tr-v">{{ d.pickup }}</div></div>
+          <div class="text-md-end"><div class="tr-k">Destination</div><div class="tr-v">{{ d.destination }}</div></div>
+        </div>
+        <dl class="tr-dgrid">
+          <div><dt class="tr-k">Product</dt><dd class="tr-v mb-0">{{ d.product }}</dd></div>
+          <div><dt class="tr-k">Quantity</dt><dd class="tr-v mb-0">{{ d.qty }}</dd></div>
+          <div><dt class="tr-k">Schedule</dt><dd class="tr-v mb-0">{{ d.sched }}</dd></div>
+          <div><dt class="tr-k">Vehicle</dt><dd class="tr-v mb-0">{{ d.vehicle }}</dd></div>
+        </dl>
+        <div class="tr-dfoot">
+          <button type="button" class="tr-link" data-action="details">View Delivery Details</button>
+          <button type="button" class="tr-btn" data-action="advance" hidden></button>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    <p class="tr-empty" id="tr-dempty" hidden>No deliveries in this view.</p>
+  </section>
+
+  <h2 class="tr-section-title" id="history">Delivery History</h2>
+  <p class="tr-lead mb-3">Review completed sample trips separately from their payment confirmation status</p>
+  <section class="tr-card overflow-hidden">
+    <div class="table-responsive">
+      <table class="tr-table">
+        <thead><tr><th>Delivery</th><th>Order</th><th>Date</th><th>Pickup point</th><th>Destination</th><th>Product</th><th>Status</th><th></th></tr></thead>
+        <tbody>
+          {% for h in HISTORY %}
+          <tr>
+            <td class="strong">{{ h.id }}</td>
+            <td>{{ h.order }}</td>
+            <td>{{ h.date }}</td>
+            <td>{{ h.pickup }}</td>
+            <td class="strong">{{ h.destination }}</td>
+            <td><div class="strong">{{ h.product }}</div><div class="sub">{{ h.qty }}</div></td>
+            <td>{{ pill("completed", false) }}</td>
+            <td>{{ row_menu([("payment", "View payment record")]) }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="tr-banner" role="note">
+    <i class="bi bi-info-circle"></i>
+    <div><strong>Delivery completion does not equal payment confirmation</strong><span>Payment records are shown separately in Earnings / Payments and must have a confirmed transaction record</span></div>
+  </div>
+{% endblock %}
+
+{% block modals %}
+<div class="modal fade tr-modal" id="tr-detail-modal" tabindex="-1" aria-labelledby="tr-detail-title" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+  <div class="modal-header"><h2 class="modal-title" id="tr-detail-title">Delivery</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+  <div class="modal-body" id="tr-detail-body"></div>
+  <div class="modal-footer"><button type="button" class="tr-btn" data-bs-dismiss="modal">Close</button></div>
+</div></div></div>
+{% endblock %}

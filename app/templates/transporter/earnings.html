@@ -1,0 +1,69 @@
+{% extends "transporter/base.html" %}
+{% from "transporter/_macros.html" import page_header, card_head, stat_tile, pill %}
+{% from "transporter/_data.html" import HISTORY, TRANSACTIONS %}
+{% set page = "earnings" %}
+{% block title %}Earnings / Payments{% endblock %}
+
+{% block content %}
+  {# Totals come from the transaction list so they always agree with the table below. #}
+  {% set released = TRANSACTIONS|selectattr("status", "equalto", "released")|list %}
+  {% set pending = TRANSACTIONS|selectattr("status", "equalto", "pending")|list %}
+
+  {{ page_header("Transporter overview - Opportunities", "Earnings / Payments", "Compare completed delivery records with separately confirmed payment records") }}
+
+  <div class="row g-3 mb-4">
+    {{ stat_tile("Total confirmed earnings", "₦" ~ "{:,}".format(released|sum(attribute="amount")), "bi-wallet2", "", cols="col-12 col-md-4") }}
+    {{ stat_tile("Pending earnings", "₦" ~ "{:,}".format(pending|sum(attribute="amount")), "bi-clock", "amber", cols="col-12 col-md-4") }}
+    {{ stat_tile("Completed deliveries", HISTORY|length, "bi-folder-check", "blue", cols="col-12 col-md-4") }}
+  </div>
+
+  <div class="row g-3 mb-4">
+    <div class="col-lg-6"><section class="tr-card h-100">
+      {{ card_head("Completed Delivery Records", "Operational completion only") }}
+      <div class="tr-records">
+        {% for h in HISTORY %}
+        <div class="tr-record">
+          <span class="tr-icon-sq lg"><i class="bi bi-truck"></i></span>
+          <div class="tr-record-main"><div class="tr-record-id">{{ h.id }}</div><div class="tr-record-sub">{{ h.order }}. {{ h.product }}</div></div>
+          {{ pill("completed") }}
+        </div>
+        {% endfor %}
+      </div>
+    </section></div>
+
+    <div class="col-lg-6"><section class="tr-card h-100">
+      {{ card_head("Confirmed Payment Records", "Only transactions marked released") }}
+      <div class="tr-records">
+        {% for t in released %}
+        <div class="tr-record">
+          <span class="tr-icon-sq lg"><i class="bi bi-wallet2"></i></span>
+          <div class="tr-record-main"><div class="tr-record-id">{{ t.id }}</div><div class="tr-record-sub">{{ t.delivery }}. {{ t.date }}</div></div>
+          <div class="tr-record-amount">₦{{ "{:,}".format(t.amount) }}</div>
+        </div>
+        {% endfor %}
+      </div>
+    </section></div>
+  </div>
+
+  <section class="tr-card overflow-hidden">
+    {{ card_head("Transaction History", "Sample metadata. No payment provider is connected") }}
+    <div class="table-responsive">
+      <table class="tr-table">
+        <thead><tr><th>Transaction</th><th>Delivery</th><th>Order</th><th>Type</th><th>Date</th><th>Amount</th><th>Status</th></tr></thead>
+        <tbody>
+          {% for t in TRANSACTIONS %}
+          <tr>
+            <td class="strong">{{ t.id }}</td>
+            <td>{{ t.delivery }}</td>
+            <td>{{ t.order }}</td>
+            <td>{{ t.type }}</td>
+            <td>{{ t.date }}</td>
+            <td class="money">₦{{ "{:,}".format(t.amount) }}</td>
+            <td>{{ pill(t.status, false) }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+{% endblock %}

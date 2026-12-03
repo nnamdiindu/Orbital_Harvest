@@ -1,0 +1,90 @@
+{# Page title block. #}
+{% macro page_header(title, sub, eyebrow="Administrator control center") -%}
+<div class="adm-head">
+  <div class="adm-eyebrow">{{ eyebrow }}</div>
+  <h1 class="adm-h1">{{ title }}</h1>
+  <p class="adm-lead">{{ sub }}</p>
+</div>
+{%- endmacro %}
+
+{# Section heading used when one page holds two sections (Payments & Transactions). #}
+{% macro section_head(title, sub) -%}
+<div class="adm-head adm-head-section">
+  <h2 class="adm-h1 adm-h2">{{ title }}</h2>
+  <p class="adm-lead">{{ sub }}</p>
+</div>
+{%- endmacro %}
+
+{# Card heading: title + subtitle, optional right-hand action via {% call %}. #}
+{% macro card_head(title, sub, divided=true) -%}
+<div class="adm-card-head{{ ' divided' if divided }}">
+  <div><h2 class="adm-title">{{ title }}</h2><p class="adm-sub">{{ sub }}</p></div>
+  {% if caller %}{{ caller() }}{% endif %}
+</div>
+{%- endmacro %}
+
+{# Stat tile. stat = name used by admin.js to keep the number in sync after an action. #}
+{% macro stat_tile(label, value, note=none, cols="col-12 col-sm-6 col-xl-3", stat=none) -%}
+<div class="{{ cols }}"><div class="adm-card adm-stat">
+  <div class="adm-stat-label">{{ label }}</div>
+  <div class="adm-stat-value"{% if stat %} data-stat="{{ stat }}"{% endif %}>{{ value }}</div>
+  {% if note %}<div class="adm-stat-note">{{ note }}</div>{% endif %}
+</div></div>
+{%- endmacro %}
+
+{# Status pill from a status key (label can be overridden). #}
+{% macro pill(status, label=none) -%}
+{%- set labels = {"verified": "Verified record", "pending": "Pending review", "none": "Not submitted", "suspended": "Suspended", "invited": "Invited", "active": "Active", "draft": "Draft", "review": "Under review", "awaiting": "Awaiting confirmation", "processing": "Processing", "completed": "Completed", "disputed": "Disputed", "held": "Escrow-held", "released": "Released", "failed": "Failed", "unassigned": "Awaiting transporter", "assigned": "Assigned", "transit": "In transit"} -%}
+<span class="adm-pill adm-pill-{{ status }}" data-pill>{{ label or labels[status] }}</span>
+{%- endmacro %}
+
+{# The four section tabs shared by the user / farmer / buyer / transporter management pages. #}
+{% macro mgmt_tabs(active) -%}
+{%- set tabs = [("user-management", "User Management"), ("farmer-management", "Farmer Management"), ("buyer-management", "Buyer Management"), ("transporter-management", "Transporter Management")] -%}
+<nav class="adm-tabs" aria-label="User sections">
+  {% for slug, label in tabs %}<a class="adm-tab{{ ' active' if slug == active }}" href="/admin/{{ slug }}.html"{% if slug == active %} aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}
+</nav>
+{%- endmacro %}
+
+{# Three-dot row menu. items = [(action, label), ...]; admin.js hides the ones that don't apply to a row. #}
+{% macro row_menu(items) -%}
+<div class="dropdown">
+  <button type="button" class="adm-kebab" data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' aria-label="Actions"><i class="bi bi-three-dots-vertical"></i></button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    {% for action, label in items %}<li><button type="button" class="dropdown-item" data-action="{{ action }}">{{ label }}</button></li>{% endfor %}
+  </ul>
+</div>
+{%- endmacro %}
+
+{# Row menu for the user-style tables. #}
+{% macro user_menu() -%}
+{{ row_menu([("view", "View profile"), ("approve", "Approve verification"), ("suspend", "Suspend account"), ("reactivate", "Reactivate account")]) }}
+{%- endmacro %}
+
+{# Attributes that feed the shared details modal: a title and [label, value] pairs. #}
+{% macro detail_attrs(title, rows) -%}
+data-title="{{ title }}" data-detail='{{ rows|tojson }}'
+{%- endmacro %}
+
+{# Reference / Record / Status / Context table used on the listings, orders, escrow and deliveries pages. #}
+{% macro records_card(title, sub, rows, kind="records") -%}
+<section class="adm-card overflow-hidden" data-adm-table data-kind="{{ kind }}">
+  {{ card_head(title, sub, false) }}
+  <div class="table-responsive">
+    <table class="adm-table">
+      <thead><tr><th>Reference</th><th>Record</th><th>Status</th><th>Context</th><th></th></tr></thead>
+      <tbody>
+        {% for r in rows %}
+        <tr data-status="{{ r.status }}" {{ detail_attrs(r.ref, r.detail) }}>
+          <td class="strong">{{ r.ref }}</td>
+          <td>{{ r.record }}</td>
+          <td data-status-cell>{{ pill(r.status, r.get("label")) }}</td>
+          <td>{{ r.context }}</td>
+          <td class="text-end">{{ row_menu(r.actions) }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{%- endmacro %}

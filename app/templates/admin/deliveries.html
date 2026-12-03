@@ -1,0 +1,26 @@
+{% extends "admin/base.html" %}
+{% from "admin/_macros.html" import page_header, stat_tile, records_card %}
+{% from "admin/_data.html" import DELIVERIES %}
+{% set page = "deliveries" %}
+{% block title %}Deliveries &amp; Logistics{% endblock %}
+
+{% block content %}
+  {% set rows = [] %}
+  {% for d in DELIVERIES %}
+    {% set _ = rows.append({
+      "ref": d.ref, "record": d.route, "status": d.status, "context": d.transporter,
+      "detail": [("Delivery", d.ref), ("Route", d.route), ("Transporter", d.transporter), ("Order", d.order), ("Scheduled", d.sched)],
+      "actions": [("view", "View delivery")]
+    }) %}
+  {% endfor %}
+
+  {{ page_header("Deliveries & Logistics", "Monitor delivery assignments, transporter activity and fulfilment progress") }}
+
+  <div class="row g-3 mb-4">
+    {{ stat_tile("Active deliveries", 38, cols="col-12 col-md-4") }}
+    {{ stat_tile("Awaiting transporter", 12, cols="col-12 col-md-4") }}
+    {{ stat_tile("Completed", 574, cols="col-12 col-md-4") }}
+  </div>
+
+  {{ records_card("Delivery records", "Operational data", rows) }}
+{% endblock %}

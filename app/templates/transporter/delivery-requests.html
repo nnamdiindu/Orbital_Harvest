@@ -1,0 +1,70 @@
+{% extends "transporter/base.html" %}
+{% from "transporter/_macros.html" import page_header, request_actions, request_attrs %}
+{% from "transporter/_data.html" import REQUESTS %}
+{% set page = "delivery-requests" %}
+{% block title %}Delivery Requests{% endblock %}
+
+{% block content %}
+  {{ page_header("Transporter overview - Opportunities", "Delivery Requests", "Find opportunities that match your routes, vehicle capacity, and operating area") }}
+
+  <!-- Filters -->
+  <section class="tr-card tr-filters" aria-label="Filter requests">
+    <label class="tr-search" for="tr-req-search"><i class="bi bi-search"></i><input id="tr-req-search" type="search" placeholder="Search request, product, pickup, or destination.."></label>
+    <select class="tr-select" id="tr-f-state" aria-label="Location">
+      <option value="all">All locations</option>
+      {% for s in REQUESTS|map(attribute="state")|unique|sort %}<option value="{{ s }}">{{ s }}</option>{% endfor %}
+    </select>
+    <select class="tr-select" id="tr-f-category" aria-label="Category">
+      <option value="all">All categories</option>
+      {% for c in REQUESTS|map(attribute="category")|unique|sort %}<option value="{{ c }}">{{ c|capitalize }}</option>{% endfor %}
+    </select>
+    <select class="tr-select" id="tr-f-km" aria-label="Distance">
+      <option value="all">All distances</option>
+      <option value="lt100">Under 100 km</option>
+      <option value="100-500">100 - 500 km</option>
+      <option value="gt500">Over 500 km</option>
+    </select>
+    <select class="tr-select" id="tr-f-kg" aria-label="Capacity">
+      <option value="all">All capacities</option>
+      <option value="lt1000">Under 1 tonne</option>
+      <option value="1000-5000">1 - 5 tonnes</option>
+      <option value="gt5000">Over 5 tonnes</option>
+    </select>
+    <select class="tr-select" id="tr-f-date" aria-label="Date">
+      <option value="all">All dates</option>
+      {% for r in REQUESTS|sort(attribute="iso") %}<option value="{{ r.iso }}">{{ r.date.split(" . ")[0] }}</option>{% endfor %}
+    </select>
+  </section>
+
+  <!-- Requests -->
+  <div id="tr-req-list" aria-live="polite">
+    {% for r in REQUESTS %}
+    <article class="tr-card tr-req" {{ request_attrs(r) }}>
+      <div class="tr-req-top">
+        <div><div class="tr-req-code">{{ r.id.replace("-", " - ") }}</div><h2 class="tr-req-title">{{ r.load }}</h2></div>
+        <button type="button" class="tr-btn-outline" data-action="details">View Details</button>
+      </div>
+      <div class="tr-endpoints">
+        <div><div class="tr-k">Pickup</div><div class="tr-v">{{ r.pickup }}</div></div>
+        <div class="text-md-end"><div class="tr-k">Destination</div><div class="tr-v">{{ r.destination }}</div></div>
+      </div>
+      <div class="tr-facts">
+        <div class="tr-fact"><span class="tr-icon-sq outline"><i class="bi bi-box-seam"></i></span><div><div class="tr-k">Load</div><div class="tr-v">{{ r.size }}</div></div></div>
+        <div class="tr-fact"><span class="tr-icon-sq outline"><i class="bi bi-truck-front"></i></span><div><div class="tr-k">Vehicle</div><div class="tr-v">{{ r.vehicle }}</div></div></div>
+        <div class="tr-fact"><span class="tr-icon-sq outline"><i class="bi bi-clock"></i></span><div><div class="tr-k">Schedule</div><div class="tr-v">{{ r.date.replace(" . ", " - ") }}</div></div></div>
+        <div class="tr-fact"><span class="tr-icon-sq outline"><i class="bi bi-geo-alt"></i></span><div><div class="tr-k">Distance</div><div class="tr-v">{{ "{:,}".format(r.km) }} km</div></div></div>
+      </div>
+      {{ request_actions() }}
+    </article>
+    {% endfor %}
+  </div>
+  <p class="tr-empty" id="tr-req-empty" hidden>No delivery requests match your filters.</p>
+{% endblock %}
+
+{% block modals %}
+<div class="modal fade tr-modal" id="tr-detail-modal" tabindex="-1" aria-labelledby="tr-detail-title" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+  <div class="modal-header"><h2 class="modal-title" id="tr-detail-title">Request</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+  <div class="modal-body" id="tr-detail-body"></div>
+  <div class="modal-footer"><button type="button" class="tr-btn" data-bs-dismiss="modal">Close</button></div>
+</div></div></div>
+{% endblock %}

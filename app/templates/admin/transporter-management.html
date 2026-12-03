@@ -1,0 +1,50 @@
+{% extends "admin/base.html" %}
+{% from "admin/_macros.html" import page_header, mgmt_tabs, stat_tile, pill, user_menu, detail_attrs %}
+{% from "admin/_data.html" import USERS %}
+{% set page = "transporter-management" %}
+{% set nav = "user-management" %}
+{% block title %}Transporter Management{% endblock %}
+
+{% block content %}
+  {% set rows = USERS|selectattr("role", "equalto", "transporter")|list %}
+
+  {{ page_header("Transporter Management", "Review transporter profiles, vehicle records, service areas, engagements and delivery history") }}
+  {{ mgmt_tabs("transporter-management") }}
+
+  <div class="row g-3 mb-4">
+    {{ stat_tile("Total records", rows|length, stat="total", cols="col-12 col-md-4") }}
+    {{ stat_tile("Active accounts", rows|selectattr("account", "equalto", "active")|list|length, stat="active", cols="col-12 col-md-4") }}
+    {{ stat_tile("Verification attention", rows|rejectattr("verification", "equalto", "verified")|list|length, stat="attention", cols="col-12 col-md-4") }}
+  </div>
+
+  <section class="adm-card adm-filters" aria-label="Filter transporters">
+    <label class="adm-search" for="adm-search"><i class="bi bi-search"></i><input id="adm-search" type="search" placeholder="Search transporter name, organization or location..."></label>
+    <select class="adm-select" data-filter="status" aria-label="Status">
+      <option value="">All statuses</option><option value="verified">Verified record</option><option value="pending">Pending review</option><option value="none">Not submitted</option><option value="suspended">Suspended</option>
+    </select>
+  </section>
+
+  <section class="adm-card overflow-hidden" data-adm-table data-kind="users">
+    <div class="table-responsive">
+      <table class="adm-table">
+        <thead><tr><th>Profile</th><th>Location</th><th>Vehicle records</th><th>Service areas</th><th>Assignments</th><th>Delivery history</th><th>Verification</th><th></th></tr></thead>
+        <tbody>
+          {% for u in rows %}
+          {% set detail = [("User ID", u.id), ("Transporter", u.name), ("Organisation", u.org), ("Email", u.email), ("Phone", u.phone), ("Location", u.city ~ ", " ~ u.state), ("Vehicle records", u.vehicles), ("Service areas", u.areas), ("Assignments", u.assignments), ("Delivery history", u.history)] %}
+          <tr data-verification="{{ u.verification }}" data-account="{{ u.account }}" {{ detail_attrs(u.name, detail) }}>
+            <td><span class="strong">{{ u.name }}</span><span class="sub">{{ u.id }}-{{ u.org }}</span></td>
+            <td>{{ u.city }}, {{ u.state }}</td>
+            <td>{{ u.vehicles }}</td>
+            <td>{{ u.areas }}</td>
+            <td>{{ u.assignments }}</td>
+            <td>{{ u.history }}</td>
+            <td data-verify-cell>{{ pill(u.verification) }}{% if u.account == "suspended" %}{{ pill("suspended") }}{% endif %}</td>
+            <td class="text-end">{{ user_menu() }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p class="adm-empty" id="adm-empty" hidden>No transporters match your filters.</p>
+  </section>
+{% endblock %}

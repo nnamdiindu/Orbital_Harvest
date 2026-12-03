@@ -1,0 +1,26 @@
+{% extends "admin/base.html" %}
+{% from "admin/_macros.html" import page_header, stat_tile, records_card %}
+{% from "admin/_data.html" import PRODUCTS %}
+{% set page = "product-listings" %}
+{% block title %}Product Listings{% endblock %}
+
+{% block content %}
+  {% set rows = [] %}
+  {% for p in PRODUCTS %}
+    {% set _ = rows.append({
+      "ref": p.ref, "record": p.name, "status": p.status, "context": p.category,
+      "detail": [("Reference", p.ref), ("Product", p.name), ("Category", p.category), ("Farmer", p.owner), ("Price", p.price), ("Quantity", p.qty), ("Listed", p.listed)],
+      "actions": [("view", "View listing"), ("approve", "Approve listing"), ("suspend", "Suspend listing")]
+    }) %}
+  {% endfor %}
+
+  {{ page_header("Product Listings", "Review marketplace listings, categories, quantities and moderation status") }}
+
+  <div class="row g-3 mb-4">
+    {{ stat_tile("Total listings", 946, stat="total", cols="col-12 col-md-4") }}
+    {{ stat_tile("Active records", 824, stat="active", cols="col-12 col-md-4") }}
+    {{ stat_tile("Draft / Review", 122, stat="review", cols="col-12 col-md-4") }}
+  </div>
+
+  {{ records_card("Recent Records", "Operational data", rows) }}
+{% endblock %}

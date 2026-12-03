@@ -1,0 +1,40 @@
+{#
+  Sample data shared by the transporter pages so figures agree everywhere (no backend yet).
+  Import with:  {% from "transporter/_data.html" import REQUESTS, DELIVERIES %}
+  km / kg / iso / state / category on a request drive the Delivery Requests filters.
+#}
+{% set REQUESTS = [
+  {"id": "REQ-0909", "load": "Fresh Roma Tomatoes", "size": "42 crates - approx. 840 kg", "pickup": "Sabon Gari farm gate, Zaria", "destination": "Wuse produce depot, Abuja", "date": "28 Nov 2026 . 06:30", "iso": "2026-11-28", "vehicle": "Covered light truck", "note": "Call the sender before entering the farm", "km": 246, "kg": 840, "state": "Kaduna", "category": "vegetables"},
+  {"id": "REQ-0910", "load": "Premium White Rice", "size": "120 bags - approx. 6 tonnes", "pickup": "Kano Rice Co-op yard, Kano", "destination": "Ikeja receiving centre, Lagos", "date": "26 Nov 2026 . 08:00", "iso": "2026-11-26", "vehicle": "Covered medium-duty truck", "note": "Security check at the gate, bring ID", "km": 1010, "kg": 6000, "state": "Kano", "category": "grains"},
+  {"id": "REQ-0911", "load": "Brown Beans", "size": "60 bags - approx. 3 tonnes", "pickup": "Abeokuta market gate, Ogun", "destination": "Ikeja receiving centre, Lagos", "date": "25 Nov 2026 . 06:30", "iso": "2026-11-25", "vehicle": "Covered light truck", "note": "Bags are weighed at pickup", "km": 110, "kg": 3000, "state": "Ogun", "category": "legumes"},
+] %}
+
+{# status keys match the pill macro: assigned, awaiting, picked, transit, delivered, completed, canceled #}
+{% set DELIVERIES = [
+  {"id": "DLV-80418", "order": "OH-240618", "status": "transit", "product": "Premium Red Maize", "qty": "80 bags - approx. 4 tonnes", "pickup": "Sabon Gari farm gate, Zaria", "destination": "Ikeja receiving centre, Lagos", "sched": "25 Nov 2026 - 08:00", "vehicle": "TRK-204 - 8-tonne covered truck", "sender": "Yusuf Family Farms", "receiver": "Nri Foods Ltd"},
+  {"id": "DLV-80417", "order": "OH-240617", "status": "awaiting", "product": "Premium Red Maize", "qty": "80 bags - approx. 4 tonnes", "pickup": "Sabon Gari farm gate, Zaria", "destination": "Ikeja receiving centre, Lagos", "sched": "25 Nov 2026 - 08:00", "vehicle": "TRK-117 - 5-tonne covered truck", "sender": "Yusuf Family Farms", "receiver": "Nri Foods Ltd"},
+  {"id": "DLV-80416", "order": "OH-240616", "status": "assigned", "product": "Fresh Roma Tomatoes", "qty": "42 crates - approx. 840 kg", "pickup": "Sabon Gari farm gate, Zaria", "destination": "Wuse produce depot, Abuja", "sched": "28 Nov 2026 - 06:30", "vehicle": "TRK-088 - Covered light truck", "sender": "Yusuf Family Farms", "receiver": "Wuse Produce Depot"},
+  {"id": "DLV-80415", "order": "OH-240615", "status": "picked", "product": "Premium White Rice", "qty": "120 bags - approx. 6 tonnes", "pickup": "Kano Rice Co-op yard, Kano", "destination": "Ikeja receiving centre, Lagos", "sched": "26 Nov 2026 - 08:00", "vehicle": "TRK-204 - 8-tonne covered truck", "sender": "Kano Rice Co-op", "receiver": "Nri Foods Ltd"},
+  {"id": "DLV-80414", "order": "OH-240614", "status": "delivered", "product": "Brown Beans", "qty": "60 bags - approx. 3 tonnes", "pickup": "Abeokuta market gate, Ogun", "destination": "Ikeja receiving centre, Lagos", "sched": "24 Nov 2026 - 06:30", "vehicle": "TRK-117 - 5-tonne covered truck", "sender": "Ogun Beans Growers", "receiver": "Nri Foods Ltd"},
+  {"id": "DLV-80398", "order": "OH-240607", "status": "completed", "product": "Brown Beans", "qty": "42 crates - approx. 840 kg", "pickup": "Yusuf Family Farms, Kano", "destination": "Ikeja receiving centre, Lagos", "sched": "20 Nov 2026 - 07:30", "vehicle": "TRK-088 - Covered light truck", "sender": "Yusuf Family Farms", "receiver": "Nri Foods Ltd"},
+] %}
+
+{# Completed trips, shown separately from payment confirmation #}
+{% set HISTORY = [
+  {"id": "DLV-80398", "order": "OH-240607", "date": "20 Nov 2026, 07:30", "pickup": "Yusuf Family Farms, Kano", "destination": "Ikeja, Lagos", "product": "Brown Beans", "qty": "42 crates - approx. 840 kg"},
+  {"id": "DLV-80397", "order": "OH-240606", "date": "18 Nov 2026, 07:30", "pickup": "Yusuf Family Farms, Kano", "destination": "Ikeja, Lagos", "product": "Brown Beans", "qty": "42 crates - approx. 840 kg"},
+] %}
+
+{% set VEHICLES = [
+  {"id": "VEH-01", "plate": "TRK-204", "kind": "Covered medium-duty truck", "capacity": "8 tonnes", "area": "Northern and South-West corridors", "description": "Covered cargo bed with tie-down rails", "status": "assigned", "assigned": 1},
+  {"id": "VEH-02", "plate": "TRK-117", "kind": "Covered medium-duty truck", "capacity": "5 tonnes", "area": "Northern and South-West corridors", "description": "Covered cargo bed with tie-down rails", "status": "available", "assigned": 0},
+  {"id": "VEH-03", "plate": "TRK-088", "kind": "Covered light truck", "capacity": "2 tonnes", "area": "Kaduna and Abuja", "description": "Covered cargo bed with tie-down rails", "status": "maintenance", "assigned": 0},
+] %}
+
+{% set TRANSACTIONS = [
+  {"id": "TRX-6028", "delivery": "DLV-80398", "order": "OH-240607", "type": "Confirmed payment record", "date": "20 Nov 2026", "amount": 185000, "status": "released"},
+  {"id": "TRX-6027", "delivery": "DLV-80397", "order": "OH-240606", "type": "Confirmed payment record", "date": "18 Nov 2026", "amount": 92000, "status": "released"},
+  {"id": "TRX-6029", "delivery": "DLV-80418", "order": "OH-240618", "type": "Expected payment record", "date": "25 Nov 2026", "amount": 96000, "status": "pending"},
+  {"id": "TRX-6030", "delivery": "DLV-80417", "order": "OH-240617", "type": "Expected payment record", "date": "25 Nov 2026", "amount": 96000, "status": "pending"},
+  {"id": "TRX-6031", "delivery": "DLV-80416", "order": "OH-240616", "type": "Expected payment record", "date": "28 Nov 2026", "amount": 96000, "status": "pending"},
+] %}

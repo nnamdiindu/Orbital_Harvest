@@ -1,0 +1,70 @@
+{# Page title block; wrap action buttons with {% call page_header(...) %}...{% endcall %}. #}
+{% macro page_header(eyebrow, title, sub) -%}
+<div class="tr-head">
+  <div>
+    <div class="tr-eyebrow">{{ eyebrow }}</div>
+    <h1 class="tr-h1">{{ title }}</h1>
+    <p class="tr-lead">{{ sub }}</p>
+  </div>
+  {% if caller %}<div class="tr-head-actions">{{ caller() }}</div>{% endif %}
+</div>
+{%- endmacro %}
+
+{# Card heading: title + subtitle, optional right-hand action via {% call %}. #}
+{% macro card_head(title, sub, divided=true) -%}
+<div class="tr-card-head{{ ' divided' if divided }}">
+  <div><h2 class="tr-title">{{ title }}</h2>{% if sub %}<p class="tr-sub">{{ sub }}</p>{% endif %}</div>
+  {% if caller %}{{ caller() }}{% endif %}
+</div>
+{%- endmacro %}
+
+{# Stat tile. tone: "" (green) | "blue" | "amber". #}
+{% macro stat_tile(label, value, icon, tone="", note=none, note_icon=none, id=none, cols="col-12 col-sm-6 col-xl-3") -%}
+<div class="{{ cols }}"><div class="tr-card tr-stat">
+  <div class="tr-stat-top"><span class="tr-stat-label">{{ label }}</span><span class="tr-stat-icon {{ tone }}"><i class="bi {{ icon }}"></i></span></div>
+  <div class="tr-stat-value"{% if id %} id="{{ id }}"{% endif %}>{{ value }}</div>
+  {% if note %}<div class="tr-stat-note">{% if note_icon %}<i class="bi {{ note_icon }}"></i> {% endif %}{{ note }}</div>{% endif %}
+</div></div>
+{%- endmacro %}
+
+{# Status pill from a status key. caps=true gives the uppercase style used on delivery / vehicle statuses. #}
+{% macro pill(status, caps=true, label=none) -%}
+{%- set labels = {"new": "New", "assigned": "Assigned", "awaiting": "Awaiting pickup", "picked": "Picked up", "transit": "In transit", "delivered": "Delivered", "completed": "Completed", "canceled": "Canceled", "available": "Available", "maintenance": "Maintenance", "released": "Released", "pending": "Pending", "accepted": "Accepted", "declined": "Declined"} -%}
+<span class="tr-pill tr-pill-{{ status }}{{ ' caps' if caps }}" data-pill>{{ label or labels[status] }}</span>
+{%- endmacro %}
+
+{# Three-dot row menu. items = [(action, label), ...]. #}
+{% macro row_menu(items) -%}
+<div class="dropdown">
+  <button type="button" class="tr-kebab" data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' aria-label="Actions"><i class="bi bi-three-dots-vertical"></i></button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    {% for action, label in items %}<li><button type="button" class="dropdown-item" data-action="{{ action }}">{{ label }}</button></li>{% endfor %}
+  </ul>
+</div>
+{%- endmacro %}
+
+{# Pickup -> destination pair with the dotted connector (overview request tiles). #}
+{% macro route(pickup, destination) -%}
+<ol class="tr-route">
+  <li><span class="tr-route-dot out"></span><div><div class="tr-k">Pickup</div><div class="tr-route-v">{{ pickup }}</div></div></li>
+  <li><span class="tr-route-dot in"></span><div><div class="tr-k">Destination</div><div class="tr-route-v">{{ destination }}</div></div></li>
+</ol>
+{%- endmacro %}
+
+{# Decline / Accept pair. Both pages share the data-action hooks used by transporter.js. #}
+{% macro request_actions() -%}
+<div class="tr-req-actions" data-request-actions>
+  <button type="button" class="tr-link" data-action="decline">Decline</button>
+  <button type="button" class="tr-btn" data-action="accept">Accept Request</button>
+</div>
+{%- endmacro %}
+
+{# Data attributes read by transporter.js (details modal + filters). #}
+{% macro request_attrs(r) -%}
+data-request data-id="{{ r.id }}" data-load="{{ r.load }}" data-size="{{ r.size }}" data-pickup="{{ r.pickup }}" data-destination="{{ r.destination }}" data-date="{{ r.date }}" data-iso="{{ r.iso }}" data-vehicle="{{ r.vehicle }}" data-note="{{ r.note }}" data-km="{{ r.km }}" data-kg="{{ r.kg }}" data-state="{{ r.state }}" data-category="{{ r.category }}"
+{%- endmacro %}
+
+{# Data attributes for a delivery (details modal). #}
+{% macro delivery_attrs(d) -%}
+data-delivery data-status="{{ d.status }}" data-id="{{ d.id }}" data-order="{{ d.order }}" data-product="{{ d.product }}" data-qty="{{ d.qty }}" data-pickup="{{ d.pickup }}" data-destination="{{ d.destination }}" data-sched="{{ d.sched }}" data-vehicle="{{ d.vehicle }}" data-sender="{{ d.sender }}" data-receiver="{{ d.receiver }}"
+{%- endmacro %}

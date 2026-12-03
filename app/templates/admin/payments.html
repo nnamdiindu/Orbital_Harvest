@@ -1,0 +1,46 @@
+{% extends "admin/base.html" %}
+{% from "admin/_macros.html" import page_header, section_head, stat_tile, records_card %}
+{% from "admin/_data.html" import ORDERS, ESCROW %}
+{% set page = "payments" %}
+{% block title %}Payments &amp; Transactions{% endblock %}
+
+{% block content %}
+  {% set orders = [] %}
+  {% for o in ORDERS %}
+    {% set _ = orders.append({
+      "ref": o.ref, "record": o.name, "status": o.status, "context": o.amount,
+      "detail": [("Order", o.ref), ("Product", o.name), ("Buyer", o.buyer), ("Supplier", o.supplier), ("Amount", o.amount), ("Placed", o.date)],
+      "actions": [("view", "View order"), ("dispute", "Mark as disputed")]
+    }) %}
+  {% endfor %}
+  {% set escrow = [] %}
+  {% for e in ESCROW %}
+    {% set _ = escrow.append({
+      "ref": e.ref, "record": e.order, "status": e.status, "label": e.label, "context": e.amount,
+      "detail": [("Escrow reference", e.ref), ("Order", e.order), ("Amount", e.amount), ("State", e.label), ("Date", e.date)],
+      "actions": [("view", "View escrow record")]
+    }) %}
+  {% endfor %}
+
+  {{ page_header("Orders & Transactions", "Monitor order states, transaction relationships and reported disputes") }}
+
+  <div class="row g-3 mb-4">
+    {{ stat_tile("Active orders", 128, stat="active", cols="col-12 col-md-4") }}
+    {{ stat_tile("Awaiting confirmation", 31, stat="awaiting", cols="col-12 col-md-4") }}
+    {{ stat_tile("Disputed", 4, stat="disputed", cols="col-12 col-md-4") }}
+  </div>
+
+  {{ records_card("Orders", "Current order records", orders) }}
+
+  <div class="mt-4">
+    {{ section_head("Payments & Escrow", "Review payment metadata and escrow states without initiating financial operations") }}
+  </div>
+
+  <div class="row g-3 mb-4">
+    {{ stat_tile("Pending", "₦6.8m", cols="col-12 col-md-4") }}
+    {{ stat_tile("Escrow-held", "₦21.4m", cols="col-12 col-md-4") }}
+    {{ stat_tile("Failed", "₦1.5m", cols="col-12 col-md-4") }}
+  </div>
+
+  {{ records_card("Escrow records", "Read-only payment states", escrow, kind="escrow") }}
+{% endblock %}

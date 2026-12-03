@@ -1,111 +1,115 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Transporter Overview | Orbital Harvest</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-  <link href="/static/css/styles.css" rel="stylesheet">
-  <link href="/static/css/transporter.css" rel="stylesheet">
-</head>
-<body data-role="transporter" data-page="overview">
-  <main id="page-content">
-    <div class="mb-4">
-      <div class="oh-eyebrow">Transporter Overview - Kunle Foods Ltd</div>
-      <h1 class="oh-page-title">Welcome back, Kunle</h1>
-      <p class="oh-page-sub mb-0">Manage delivery requests, assignments and active trips</p>
+{% extends "transporter/base.html" %}
+{% from "transporter/_macros.html" import page_header, card_head, stat_tile, pill, route, request_actions, request_attrs, delivery_attrs %}
+{% from "transporter/_data.html" import REQUESTS, DELIVERIES, HISTORY, VEHICLES, TRANSACTIONS %}
+{% set page = "overview" %}
+{% block title %}Overview{% endblock %}
+
+{% block content %}
+  {% set pending_total = TRANSACTIONS|selectattr("status", "equalto", "pending")|sum(attribute="amount") %}
+  {% set completed_count = HISTORY|length %}
+
+  {{ page_header("Transporter overview - Kunle Foods Ltd", "Welcome back, Kunle", "Manage delivery requests, assignments and active trips") }}
+
+  <!-- Stats -->
+  <div class="row g-3 mb-4">
+    {{ stat_tile("New Delivery Requests", REQUESTS|length, "bi-file-earmark-text", "blue", "Requests awaiting review", "bi-info-circle", id="tr-new-count") }}
+    {{ stat_tile("Active Assignments", 2, "bi-truck", "amber", "Require trip updates") }}
+    {{ stat_tile("Completed Deliveries", completed_count, "bi-check2-square", "", "For entire period") }}
+    {{ stat_tile("Pending Payments", "₦" ~ "{:,}".format(pending_total), "bi-wallet2", "", "Expected not confirmed payment") }}
+  </div>
+
+  <!-- New delivery requests -->
+  <section class="mb-4" aria-labelledby="tr-req-heading">
+    <div class="tr-card-head px-1">
+      <div><h2 class="tr-title" id="tr-req-heading">New Delivery Requests</h2><p class="tr-sub">Review handling needs and route details before responding</p></div>
+      <a href="/transporter/delivery-requests.html" class="tr-link-muted">View all requests <i class="bi bi-chevron-right"></i></a>
     </div>
-
-    <!-- Stats -->
-    <div class="row g-3 mb-4">
-      <div class="col-6 col-xl-3"><div class="oh-card oh-stat h-100">
-        <div class="d-flex justify-content-between"><span class="oh-stat-label">New Delivery Requests</span><span class="oh-stat-icon"><i class="bi bi-file-earmark-text"></i></span></div>
-        <div class="oh-stat-value">3</div>
-        <div class="oh-stat-note"><i class="bi bi-exclamation-circle"></i> Requests awaiting review</div>
-      </div></div>
-      <div class="col-6 col-xl-3"><div class="oh-card oh-stat h-100">
-        <div class="d-flex justify-content-between"><span class="oh-stat-label">Active Assignments</span><span class="oh-stat-icon tr-icon-blue"><i class="bi bi-truck"></i></span></div>
-        <div class="oh-stat-value">2</div>
-        <div class="oh-stat-note">Require trip updates</div>
-      </div></div>
-      <div class="col-6 col-xl-3"><div class="oh-card oh-stat h-100">
-        <div class="d-flex justify-content-between"><span class="oh-stat-label">Completed Deliveries</span><span class="oh-stat-icon"><i class="bi bi-check2-square"></i></span></div>
-        <div class="oh-stat-value">2</div>
-        <div class="oh-stat-note">For entire period</div>
-      </div></div>
-      <div class="col-6 col-xl-3"><div class="oh-card oh-stat h-100">
-        <div class="d-flex justify-content-between"><span class="oh-stat-label">Pending Payments</span><span class="oh-stat-icon tr-icon-amber"><i class="bi bi-wallet2"></i></span></div>
-        <div class="oh-stat-value">&#8358;288,000</div>
-        <div class="oh-stat-note">Expected not confirmed payment</div>
-      </div></div>
+    <div class="row g-3">
+      {% for r in REQUESTS %}
+      <div class="col-lg-4"><article class="tr-request" {{ request_attrs(r) }}>
+        <div class="d-flex justify-content-between align-items-start">
+          <div><div class="tr-k">Request</div><div class="tr-req-id">{{ r.id }}</div></div>
+          {{ pill("new") }}
+        </div>
+        <div class="tr-loadbox">
+          <span class="tr-icon-sq soft"><i class="bi bi-box-seam"></i></span>
+          <div><div class="tr-load-name">{{ r.load }}</div><div class="tr-load-size">{{ r.size }}</div></div>
+        </div>
+        {{ route(r.pickup, r.destination) }}
+        <dl class="tr-kv">
+          <div><dt>Preferred date</dt><dd>{{ r.date }}</dd></div>
+          <div><dt>Vehicle</dt><dd>{{ r.vehicle }}</dd></div>
+          <div><dt>Instructions</dt><dd>{{ r.note }}</dd></div>
+        </dl>
+        {{ request_actions() }}
+      </article></div>
+      {% endfor %}
     </div>
+  </section>
 
-    <!-- New delivery requests -->
-    <section class="oh-card mb-4">
-      <div class="oh-card-header">
-        <h2 class="oh-card-title">New Delivery Requests</h2>
-        <a href="/transporter/delivery-requests.html" class="small text-decoration-none text-secondary">View all requests <i class="bi bi-chevron-right"></i></a>
+  <!-- Active deliveries -->
+  <section class="tr-card mb-4">
+    {{ card_head("Active Deliveries", "Quick access to assignments that needs status update") }}
+    <div id="tr-active-list">
+      {% for d in DELIVERIES[:2] %}
+      <div class="tr-arow" {{ delivery_attrs(d) }}>
+        <span class="tr-icon-sq lg"><i class="bi bi-truck"></i></span>
+        <div class="tr-aid">{{ d.id }}<strong>{{ d.order }}</strong></div>
+        <div><div class="tr-k">Route</div><div class="tr-v">{{ d.pickup }} - {{ d.destination }}</div></div>
+        <div><div class="tr-k">Sender / Receiver</div><div class="tr-v">{{ d.sender }} - {{ d.receiver }}</div></div>
+        <div><div class="tr-k">Load</div><div class="tr-v">{{ d.product }}<small>{{ d.qty }}</small></div></div>
+        <div><div class="tr-k">Scheduled</div><div class="tr-v">{{ d.sched }}</div></div>
+        <span data-pill-slot>{{ pill(d.status) }}</span>
+        <button type="button" class="tr-btn sm" data-action="advance" data-keep-label>Update Status</button>
       </div>
-      <div class="oh-card-body">
-        <div class="row g-3" id="request-list"></div>
-      </div>
-    </section>
-
-    <div class="row g-4 mb-4">
-      <!-- Active deliveries -->
-      <div class="col-lg-8">
-        <section class="oh-card h-100">
-          <div class="oh-card-header">
-            <div><h2 class="oh-card-title">Active Deliveries</h2><p class="oh-card-sub">Quick access to assignments that needs status update</p></div>
-          </div>
-          <div class="oh-card-body d-flex flex-column gap-3" id="active-list"></div>
-        </section>
-      </div>
-      <!-- Schedule -->
-      <div class="col-lg-4">
-        <section class="oh-card h-100">
-          <div class="oh-card-header">
-            <div><h2 class="oh-card-title">Delivery Schedule</h2><p class="oh-card-sub">Agenda breakdown - Nov 2026</p></div>
-          </div>
-          <div class="oh-card-body" id="schedule-list"></div>
-          <div class="px-3 pb-3 oh-card-sub">Completed trips and pending assignments are included as schedule records</div>
-        </section>
-      </div>
+      {% endfor %}
     </div>
+  </section>
 
-    <div class="row g-4">
-      <div class="col-lg-4">
-        <section class="oh-card h-100">
-          <div class="oh-card-header">
-            <div><h2 class="oh-card-title">Route Overview</h2><p class="oh-card-sub">DLV-80418 - Current sample assignment</p></div>
-            <a href="/transporter/active-deliveries.html" class="small text-decoration-none text-secondary">Open route <i class="bi bi-chevron-right"></i></a>
-          </div>
-          <div class="oh-card-body"><img class="tr-route-map" src="/static/img/transporter/route-map.png" alt="Route map for delivery DLV-80418"></div>
-        </section>
+  <!-- Schedule + route -->
+  <div class="row g-3 mb-4">
+    <div class="col-lg-5"><section class="tr-card h-100">
+      {{ card_head("Delivery Schedule", "Agenda breakdown - Nov 2026") }}
+      {% for day, wk, tag, name, tone in [("25", "WED", "In transit - DLV-80418", "Ikeja delivery", ""), ("26", "THU", "In transit - DLV-80418", "Ikeja delivery", ""), ("27", "FRI", "Pending - REQ-0909", "Awaiting response", "pending"), ("28", "SAT", "Pending - REQ-0909", "Awaiting response", "pending")] %}
+      <div class="tr-sched">
+        <div class="tr-sched-date"><strong>{{ day }}</strong><span>{{ wk }}</span></div>
+        <span class="tr-sched-dot {{ tone }}"></span>
+        <div><div class="tr-sched-tag">{{ tag }}</div><div class="tr-sched-name">{{ name }}</div></div>
       </div>
-      <div class="col-lg-4">
-        <section class="oh-card h-100">
-          <div class="oh-card-header"><div><h2 class="oh-card-title">Vehicle Summary</h2><p class="oh-card-sub">Fleet availability at a glance</p></div></div>
-          <div id="vehicle-list"></div>
-        </section>
-      </div>
-      <div class="col-lg-4">
-        <section class="oh-card h-100">
-          <div class="oh-card-header"><div><h2 class="oh-card-title">Quick Actions</h2><p class="oh-card-sub">Common transporter tasks</p></div></div>
-          <div class="tr-actions">
-            <a href="/transporter/delivery-requests.html"><i class="bi bi-file-earmark-text"></i>View Requests<i class="bi bi-chevron-right ms-auto"></i></a>
-            <a href="/transporter/active-deliveries.html"><i class="bi bi-truck"></i>Update Delivery Status<i class="bi bi-chevron-right ms-auto"></i></a>
-            <a href="/transporter/vehicles.html"><i class="bi bi-car-front"></i>Manage Vehicles<i class="bi bi-chevron-right ms-auto"></i></a>
-            <a href="/transporter/active-deliveries.html"><i class="bi bi-clock-history"></i>View History<i class="bi bi-chevron-right ms-auto"></i></a>
-          </div>
-        </section>
-      </div>
-    </div>
-  </main>
+      {% endfor %}
+      <p class="tr-note">Completed trips and pending assignments are included as schedule records</p>
+    </section></div>
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="/static/js/layout.js"></script>
-  <script src="/static/js/transporter.js"></script>
-</body>
-</html>
+    <div class="col-lg-7"><section class="tr-card h-100 d-flex flex-column">
+      {% call card_head("Route Overview", "DLV-80418 - Current sample assignment") %}
+        <a href="/transporter/active-deliveries.html" class="tr-link-muted">Open route <i class="bi bi-chevron-right"></i></a>
+      {% endcall %}
+      <div class="tr-card-pad flex-grow-1"><img class="tr-route-map" src="/static/img/transporter/route-map.png" alt="Route map for delivery DLV-80418"></div>
+    </section></div>
+  </div>
+
+  <!-- Vehicles + quick actions -->
+  <div class="row g-3">
+    <div class="col-lg-8"><section class="tr-card h-100">
+      {{ card_head("Vehicle Summary", "Fleet availability at a glance") }}
+      {% for v in VEHICLES %}
+      <div class="tr-vrow">
+        <span class="tr-icon-sq lg"><i class="bi bi-truck-front"></i></span>
+        <div><div class="plate">{{ v.plate }}</div><div class="desc">{{ v.kind }} - {{ v.capacity }}</div></div>
+        <div><div class="tr-k">Assigned deliveries</div><div class="count">{{ v.assigned }}</div></div>
+        {{ pill(v.status, false) }}
+      </div>
+      {% endfor %}
+    </section></div>
+
+    <div class="col-lg-4"><section class="tr-card h-100">
+      {{ card_head("Quick Actions", "Common transporter tasks") }}
+      <div class="tr-quick py-2">
+        <a href="/transporter/delivery-requests.html"><i class="bi bi-pencil-square"></i>View Requests<i class="bi bi-chevron-right"></i></a>
+        <a href="/transporter/active-deliveries.html"><i class="bi bi-truck"></i>Update Delivery Status<i class="bi bi-chevron-right"></i></a>
+        <a href="/transporter/vehicles.html"><i class="bi bi-truck-front"></i>Manage Vehicles<i class="bi bi-chevron-right"></i></a>
+        <a href="/transporter/active-deliveries.html#history"><i class="bi bi-clock-history"></i>View History<i class="bi bi-chevron-right"></i></a>
+      </div>
+    </section></div>
+  </div>
+{% endblock %}

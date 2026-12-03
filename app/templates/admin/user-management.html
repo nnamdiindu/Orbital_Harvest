@@ -1,102 +1,64 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>User Management | Orbital Harvest Admin</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
-  <link href="/static/css/styles.css" rel="stylesheet">
-  <link href="/static/css/admin.css" rel="stylesheet">
-</head>
-<body data-role="admin" data-page="user-management">
-<main id="page-content">
-  <div class="oh-eyebrow">ADMINISTRATOR CONTROL CENTER</div>
-  <h1 class="oh-page-title">User Management</h1>
-  <p class="oh-page-sub">Search accounts, review verification information, and manage access</p>
+{% extends "admin/base.html" %}
+{% from "admin/_macros.html" import page_header, mgmt_tabs, stat_tile, pill, user_menu, detail_attrs %}
+{% from "admin/_data.html" import USERS, MONTHS %}
+{% set page = "user-management" %}
+{% block title %}User Management{% endblock %}
 
-  <nav class="adm-tabs">
-    <a class="adm-tab active" href="/admin/user-management.html">User Management</a>
-    <a class="adm-tab" href="/admin/farmer-management.html">Farmer Management</a>
-    <a class="adm-tab" href="/admin/buyer-management.html">Buyer Management</a>
-    <a class="adm-tab" href="/admin/transporter-management.html">Transporter Management</a>
-  </nav>
+{% block content %}
+  {{ page_header("User Management", "Search accounts, review verification information, and manage access") }}
+  {{ mgmt_tabs("user-management") }}
 
   <div class="row g-3 mb-4">
-    <div class="col-6 col-lg-3"><div class="adm-stat"><div class="adm-stat-label">All Users</div><div class="adm-stat-value">9</div></div></div>
-    <div class="col-6 col-lg-3"><div class="adm-stat"><div class="adm-stat-label">Pending Verification</div><div class="adm-stat-value">3</div></div></div>
-    <div class="col-6 col-lg-3"><div class="adm-stat"><div class="adm-stat-label">Suspended</div><div class="adm-stat-value">1</div></div></div>
-    <div class="col-6 col-lg-3"><div class="adm-stat"><div class="adm-stat-label">Active</div><div class="adm-stat-value">7</div></div></div>
+    {{ stat_tile("All Users", USERS|length, stat="total", cols="col-12 col-sm-6 col-xl-3") }}
+    {{ stat_tile("Pending Verification", USERS|selectattr("verification", "equalto", "pending")|list|length, stat="pending", cols="col-12 col-sm-6 col-xl-3") }}
+    {{ stat_tile("Suspended", USERS|selectattr("account", "equalto", "suspended")|list|length, stat="suspended", cols="col-12 col-sm-6 col-xl-3") }}
+    {{ stat_tile("Active", USERS|selectattr("account", "equalto", "active")|list|length, stat="active", cols="col-12 col-sm-6 col-xl-3") }}
   </div>
 
-  <div class="adm-panel mb-4 d-flex flex-wrap gap-2 align-items-center">
-    <div class="adm-search"><i class="bi bi-search"></i><input id="adm-search" type="search" placeholder="Search ID name, email, phone, or location..."></div>
-    <select class="adm-select form-select w-auto" data-filter="role" aria-label="Role">
+  <!-- Filters -->
+  <section class="adm-card adm-filters" aria-label="Filter users">
+    <label class="adm-search" for="adm-search"><i class="bi bi-search"></i><input id="adm-search" type="search" placeholder="Search ID name, email, phone, or location..."></label>
+    <select class="adm-select" data-filter="role" aria-label="Role">
       <option value="">All roles</option><option value="farmer">Farmer</option><option value="buyer">Buyer</option><option value="transporter">Transporter</option>
     </select>
-    <select class="adm-select form-select w-auto" data-filter="verification" aria-label="Verification status">
-      <option value="">All verification status</option><option value="verified">Verified record</option><option value="pending">Pending review</option><option value="none">Not submitted</option><option value="suspended">Suspended</option>
+    <select class="adm-select" data-filter="verification" aria-label="Verification status">
+      <option value="">All verification status</option><option value="verified">Verified record</option><option value="pending">Pending review</option><option value="none">Not submitted</option>
     </select>
-    <select class="adm-select form-select w-auto" data-filter="state" aria-label="State">
-      <option value="">All states</option><option value="kaduna">Kaduna</option><option value="lagos">Lagos</option>
+    <select class="adm-select" data-filter="account" aria-label="Account status">
+      <option value="">All account status</option><option value="active">Active</option><option value="suspended">Suspended</option><option value="invited">Invited</option>
     </select>
-  </div>
+    <select class="adm-select" data-filter="state" aria-label="State">
+      <option value="">All states</option>
+      {% for s in USERS|map(attribute="state")|unique|sort %}<option value="{{ s }}">{{ s }}</option>{% endfor %}
+    </select>
+    <select class="adm-select" data-filter="month" aria-label="Date joined">
+      <option value="">All dates</option>
+      {% for key, label in MONTHS.items() %}<option value="{{ key }}">{{ label }}</option>{% endfor %}
+    </select>
+  </section>
 
-  <div class="adm-panel p-0 overflow-hidden">
+  <!-- Users -->
+  <section class="adm-card overflow-hidden" data-adm-table data-kind="users">
     <div class="table-responsive">
-      <table class="adm-table" id="adm-users">
-        <thead>
-          <tr><th>User ID</th><th>Full name</th><th>Role</th><th>Email</th><th>Phone</th><th>Location</th><th>Verification</th><th></th></tr>
-        </thead>
+      <table class="adm-table">
+        <thead><tr><th>User ID</th><th>Full name</th><th>Role</th><th>Email</th><th>Phone</th><th>Location</th><th>Verification</th><th></th></tr></thead>
         <tbody>
-          <tr data-role="farmer" data-verification="pending" data-state="kaduna">
-            <td><strong>USR-1042</strong></td><td><strong>Amina Yusuf</strong><br>Yusuf Family Farms</td><td><span class="adm-chip">Farmer</span></td>
-            <td>amina.yusuf@example.test</td><td>+234 803 456 7812</td><td>Zaria, Kaduna</td><td><span class="adm-pill pending">Pending review</span></td>
-            <td class="text-end"><div class="dropdown"><button class="btn btn-sm" data-bs-toggle="dropdown" aria-label="Actions"><i class="bi bi-three-dots-vertical"></i></button><ul class="dropdown-menu dropdown-menu-end"><li><button class="dropdown-item" data-action="approve">Approve verification</button></li><li><button class="dropdown-item text-danger" data-action="suspend">Suspend account</button></li></ul></div></td>
+          {% for u in USERS %}
+          {% set detail = [("User ID", u.id), ("Full name", u.name), ("Organisation", u.org), ("Role", u.role|capitalize), ("Email", u.email), ("Phone", u.phone), ("Location", u.city ~ ", " ~ u.state), ("Joined", u.joined)] %}
+          <tr data-role="{{ u.role }}" data-verification="{{ u.verification }}" data-account="{{ u.account }}" data-state="{{ u.state }}" data-month="{{ u.joined[:7] }}" {{ detail_attrs(u.name, detail) }}>
+            <td class="strong">{{ u.id }}</td>
+            <td><span class="strong">{{ u.name }}</span><span class="sub">{{ u.org }}</span></td>
+            <td><span class="adm-chip">{{ u.role|capitalize }}</span></td>
+            <td>{{ u.email }}</td>
+            <td>{{ u.phone }}</td>
+            <td>{{ u.city }}, {{ u.state }}</td>
+            <td data-verify-cell>{{ pill(u.verification) }}{% if u.account == "suspended" %}{{ pill("suspended") }}{% endif %}</td>
+            <td class="text-end">{{ user_menu() }}</td>
           </tr>
-          <tr data-role="buyer" data-verification="verified" data-state="kaduna">
-            <td><strong>USR-1043</strong></td><td><strong>Amina Yusuf</strong><br>Yusuf Family Farms</td><td><span class="adm-chip">Buyer</span></td>
-            <td>amina.yusuf@example.test</td><td>+234 803 456 7812</td><td>Zaria, Kaduna</td><td><span class="adm-pill verified">Verified record</span></td>
-            <td class="text-end"><div class="dropdown"><button class="btn btn-sm" data-bs-toggle="dropdown" aria-label="Actions"><i class="bi bi-three-dots-vertical"></i></button><ul class="dropdown-menu dropdown-menu-end"><li><button class="dropdown-item" data-action="approve">Approve verification</button></li><li><button class="dropdown-item text-danger" data-action="suspend">Suspend account</button></li></ul></div></td>
-          </tr>
-          <tr data-role="transporter" data-verification="pending" data-state="kaduna">
-            <td><strong>USR-1044</strong></td><td><strong>Amina Yusuf</strong><br>Yusuf Family Farms</td><td><span class="adm-chip">Transporter</span></td>
-            <td>amina.yusuf@example.test</td><td>+234 803 456 7812</td><td>Zaria, Kaduna</td><td><span class="adm-pill pending">Pending review</span></td>
-            <td class="text-end"><div class="dropdown"><button class="btn btn-sm" data-bs-toggle="dropdown" aria-label="Actions"><i class="bi bi-three-dots-vertical"></i></button><ul class="dropdown-menu dropdown-menu-end"><li><button class="dropdown-item" data-action="approve">Approve verification</button></li><li><button class="dropdown-item text-danger" data-action="suspend">Suspend account</button></li></ul></div></td>
-          </tr>
-          <tr data-role="farmer" data-verification="verified" data-state="kaduna">
-            <td><strong>USR-1045</strong></td><td><strong>Amina Yusuf</strong><br>Yusuf Family Farms</td><td><span class="adm-chip">Farmer</span></td>
-            <td>amina.yusuf@example.test</td><td>+234 803 456 7812</td><td>Zaria, Kaduna</td><td><span class="adm-pill verified">Verified record</span></td>
-            <td class="text-end"><div class="dropdown"><button class="btn btn-sm" data-bs-toggle="dropdown" aria-label="Actions"><i class="bi bi-three-dots-vertical"></i></button><ul class="dropdown-menu dropdown-menu-end"><li><button class="dropdown-item" data-action="approve">Approve verification</button></li><li><button class="dropdown-item text-danger" data-action="suspend">Suspend account</button></li></ul></div></td>
-          </tr>
-          <tr data-role="farmer" data-verification="pending" data-state="kaduna">
-            <td><strong>USR-1046</strong></td><td><strong>Amina Yusuf</strong><br>Yusuf Family Farms</td><td><span class="adm-chip">Farmer</span></td>
-            <td>amina.yusuf@example.test</td><td>+234 803 456 7812</td><td>Zaria, Kaduna</td><td><span class="adm-pill pending">Pending review</span></td>
-            <td class="text-end"><div class="dropdown"><button class="btn btn-sm" data-bs-toggle="dropdown" aria-label="Actions"><i class="bi bi-three-dots-vertical"></i></button><ul class="dropdown-menu dropdown-menu-end"><li><button class="dropdown-item" data-action="approve">Approve verification</button></li><li><button class="dropdown-item text-danger" data-action="suspend">Suspend account</button></li></ul></div></td>
-          </tr>
-          <tr data-role="farmer" data-verification="verified" data-state="kaduna">
-            <td><strong>USR-1047</strong></td><td><strong>Amina Yusuf</strong><br>Yusuf Family Farms</td><td><span class="adm-chip">Farmer</span></td>
-            <td>amina.yusuf@example.test</td><td>+234 803 456 7812</td><td>Zaria, Kaduna</td><td><span class="adm-pill verified">Verified record</span></td>
-            <td class="text-end"><div class="dropdown"><button class="btn btn-sm" data-bs-toggle="dropdown" aria-label="Actions"><i class="bi bi-three-dots-vertical"></i></button><ul class="dropdown-menu dropdown-menu-end"><li><button class="dropdown-item" data-action="approve">Approve verification</button></li><li><button class="dropdown-item text-danger" data-action="suspend">Suspend account</button></li></ul></div></td>
-          </tr>
-          <tr data-role="farmer" data-verification="none" data-state="kaduna">
-            <td><strong>USR-1048</strong></td><td><strong>Amina Yusuf</strong><br>Yusuf Family Farms</td><td><span class="adm-chip">Farmer</span></td>
-            <td>amina.yusuf@example.test</td><td>+234 803 456 7812</td><td>Zaria, Kaduna</td><td><span class="adm-pill none">Not submitted</span></td>
-            <td class="text-end"><div class="dropdown"><button class="btn btn-sm" data-bs-toggle="dropdown" aria-label="Actions"><i class="bi bi-three-dots-vertical"></i></button><ul class="dropdown-menu dropdown-menu-end"><li><button class="dropdown-item" data-action="approve">Approve verification</button></li><li><button class="dropdown-item text-danger" data-action="suspend">Suspend account</button></li></ul></div></td>
-          </tr>
-          <tr data-role="farmer" data-verification="pending" data-state="kaduna">
-            <td><strong>USR-1049</strong></td><td><strong>Amina Yusuf</strong><br>Yusuf Family Farms</td><td><span class="adm-chip">Farmer</span></td>
-            <td>amina.yusuf@example.test</td><td>+234 803 456 7812</td><td>Zaria, Kaduna</td><td><span class="adm-pill pending">Pending review</span></td>
-            <td class="text-end"><div class="dropdown"><button class="btn btn-sm" data-bs-toggle="dropdown" aria-label="Actions"><i class="bi bi-three-dots-vertical"></i></button><ul class="dropdown-menu dropdown-menu-end"><li><button class="dropdown-item" data-action="approve">Approve verification</button></li><li><button class="dropdown-item text-danger" data-action="suspend">Suspend account</button></li></ul></div></td>
-          </tr>
+          {% endfor %}
         </tbody>
       </table>
     </div>
-    <p id="adm-empty" class="text-center text-muted small py-4 mb-0" hidden>No users match your filters.</p>
-  </div>
-</main>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script src="/static/js/layout.js"></script>
-<script src="/static/js/admin.js"></script>
-</body>
-</html>
+    <p class="adm-empty" id="adm-empty" hidden>No users match your filters.</p>
+  </section>
+{% endblock %}
