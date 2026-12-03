@@ -36,32 +36,41 @@ const ROLES = {
   transporter: {
     label: "Transporter Workspace",
     user: { name: "Kunle Balogu", sub: "KUNLE FOODS LTD" },
+    rich: true, // same fuller topbar as the farmer / buyer frames
+    search: "Search marketplace, orders, suppliers...",
     nav: [
       ["overview", "Overview", "bi-grid"],
-      ["delivery-requests", "Delivery Requests", "bi-inbox", 3],
+      ["delivery-requests", "Delivery Requests", "bi-pencil-square", 3],
       ["active-deliveries", "Active Deliveries", "bi-truck", 3],
-      ["vehicles", "Vehicles", "bi-car-front"],
-      ["earnings", "Earnings / Payments", "bi-wallet2"],
+      ["vehicles", "Vehicles", "bi-truck-front"],
+      ["earnings", "Earnings / Payments", "bi-credit-card-2-front"],
+      // Pages not built yet: a sixth item overrides the link.
+      ["notifications", "Notifications", "bi-bell", 3, "#"],
+      ["settings", "Settings", "bi-gear", null, "#"],
     ],
   },
   admin: {
-    label: "Admin Workspace",
-    user: { name: "Admin", sub: "Administrator" },
+    label: "Administrator Control Centre",
+    user: { name: "Anna B", sub: "Admin" },
+    rich: true, // same fuller topbar as the other workspaces
+    search: "Search users, orders, listings, transactions..",
+    // Farmer / Buyer / Transporter Management are tabs inside User Management (their pages set data-nav).
     nav: [
       ["overview", "Overview", "bi-grid"],
-      ["user-management", "User Management", "bi-people"],
-      ["farmer-management", "Farmer Management", "bi-flower1"],
-      ["buyer-management", "Buyer Management", "bi-bag"],
-      ["transporter-management", "Transporter Management", "bi-truck"],
-      ["product-listings", "Product Listings", "bi-box-seam"],
-      ["payments", "Payments & Transactions", "bi-cash-stack"],
-      ["deliveries", "Deliveries & Logistics", "bi-geo-alt"],
+      ["user-management", "User Management", "bi-people", 3],
+      ["product-listings", "Product Listings", "bi-boxes"],
+      ["payments", "Payments & Transactions", "bi-clipboard-check"],
+      ["deliveries", "Deliveries & Logistics", "bi-truck"],
+      // Pages not built yet: a sixth item overrides the link.
+      ["notifications", "Notifications", "bi-bell", null, "#"],
+      ["settings", "Settings", "bi-gear", null, "#"],
     ],
   },
 };
 
 function renderShell() {
   const { role, page } = document.body.dataset;
+  const current = document.body.dataset.nav || page; // a page can highlight a different nav item via data-nav
   const cfg = ROLES[role];
   const content = document.getElementById("page-content");
   if (!cfg || !content) return;
@@ -69,7 +78,7 @@ function renderShell() {
   const initial = cfg.user.name.charAt(0);
   const links = cfg.nav
     .map(([slug, label, icon, count, href]) => `
-      <a href="${href || `/${role}/${slug}.html`}" class="${slug === page ? "active" : ""}">
+      <a href="${href || `/${role}/${slug}.html`}" class="${slug === current ? "active" : ""}">
         <i class="bi ${icon}"></i><span>${label}</span>${count ? `<span class="oh-count">${count}</span>` : ""}
       </a>`)
     .join("");

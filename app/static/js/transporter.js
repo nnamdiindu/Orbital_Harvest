@@ -1,111 +1,225 @@
-// Transporter workspace behaviour (sample data, no backend yet)
-const REQUESTS = [1, 2, 3].map(() => ({
-  id: "REQ-0909", load: "Fresh Roma Tomatoes", size: "42 crates - approx. 840 kg",
-  pickup: "Sabon Gari farm gate, Zaira", destination: "Wuse produce depot, Abuja",
-  date: "28 Nov 2026 . 06:30", vehicle: "Covered light truck", note: "Call the sender before entering the farm",
-}));
+// Transporter workspace interactions (sample data, no backend yet).
+// Each page's init runs only when its key matches <body data-page>.
+document.addEventListener("DOMContentLoaded", () => {
+  const inits = {
+    overview: initOverview,
+    "delivery-requests": initRequests,
+    "active-deliveries": initActive,
+    vehicles: initVehicles,
+  };
+  (inits[document.body.dataset.page] || (() => {}))();
+});
 
-const ACTIVE = [
-  { id: "DLV-80418", order: "OH-240618", load: "Premium Red Maize", size: "80 bags -appro. 4 tonnes", when: "25 Nov 2026 - 08:00", status: "In transit", cls: "transit" },
-  { id: "DLV-80418", order: "OH-240618", load: "Premium Red Maize", size: "80 bags -appro. 4 tonnes", when: "25 Nov 2026 - 08:00", status: "Awaiting pickup", cls: "pending" },
-];
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const modalFor = (el) => bootstrap.Modal.getOrCreateInstance(el);
 
-const SCHEDULE = [
-  ["25", "WED", "In transit - DLV-80418", "Ikeja delivery"],
-  ["26", "THU", "In transit - DLV-80418", "Ikeja delivery"],
-  ["27", "FRI", "Pending - REQ-80418", "Awaiting response"],
-  ["28", "SAT", "Pending - REQ-80418", "Awaiting response"],
-];
+// Same markup as the pill macro in templates/transporter/_macros.html (used where it is rendered in JS).
+const PILL_LABELS = { new: "New", assigned: "Assigned", awaiting: "Awaiting pickup", picked: "Picked up", transit: "In transit", delivered: "Delivered", completed: "Completed", canceled: "Canceled", available: "Available", maintenance: "Maintenance", released: "Released", pending: "Pending", accepted: "Accepted", declined: "Declined" };
+const pillHtml = (status, caps = true) => `<span class="tr-pill tr-pill-${status}${caps ? " caps" : ""}" data-pill>${PILL_LABELS[status]}</span>`;
 
-const VEHICLES = [
-  { plate: "TRK - 204", desc: "Covered medium - duty truck - 8 tonnes", count: 1, status: "Assigned", cls: "transit" },
-  { plate: "TRK - 204", desc: "Covered medium - duty truck - 8 tonnes", count: 0, status: "Maintenance", cls: "pending" },
-  { plate: "TRK - 204", desc: "Covered medium - duty truck - 8 tonnes", count: 0, status: "Maintenance", cls: "pending" },
-];
-
-function requestCard(r, i) {
-  return `
-    <div class="col-lg-4" data-request="${i}">
-      <article class="tr-request">
-        <div class="d-flex align-items-center justify-content-between">
-          <div><div class="tr-meta-label">Request</div><strong>${r.id}</strong></div>
-          <span class="oh-badge oh-badge-info">NEW</span>
-        </div>
-        <hr>
-        <div class="d-flex gap-2 align-items-center">
-          <span class="tr-load-icon"><i class="bi bi-box-seam"></i></span>
-          <div><strong>${r.load}</strong><div class="text-secondary">${r.size}</div></div>
-        </div>
-        <div><div class="tr-meta-label">Pickup</div>${r.pickup}</div>
-        <div><div class="tr-meta-label">Destination</div>${r.destination}</div>
-        <hr>
-        <div><div class="tr-meta-label">Preferred date</div>${r.date}</div>
-        <div><div class="tr-meta-label">Vehicle</div>${r.vehicle}</div>
-        <div><div class="tr-meta-label">Instructions</div>${r.note}</div>
-        <div class="d-flex gap-2 mt-auto">
-          <button class="btn btn-oh-outline btn-sm flex-fill" data-action="decline">Decline</button>
-          <button class="btn btn-oh btn-sm flex-fill" data-action="accept">Accept Request</button>
-        </div>
-      </article>
-    </div>`;
+const detailList = (rows) => `<dl class="row mb-0 small">${rows.map(([k, v]) => `<dt class="col-5">${esc(k)}</dt><dd class="col-7">${esc(v)}</dd>`).join("")}</dl>`;
+function showDetails(title, rows) {
+  document.getElementById("tr-detail-title").textContent = title;
+  document.getElementById("tr-detail-body").innerHTML = detailList(rows);
+  modalFor(document.getElementById("tr-detail-modal")).show();
 }
 
-function activeCard(d) {
-  return `
-    <article class="tr-delivery">
-      <span class="tr-load-icon"><i class="bi bi-truck"></i></span>
-      <div class="d-flex justify-content-between flex-wrap gap-2">
-        <div><strong>${d.id}</strong><div class="text-secondary">${d.order}</div></div>
-      </div>
-      <div class="tr-cols" style="grid-column:1/-1">
-        <div><div class="tr-meta-label">Route</div>Sabon Gari &rarr; Ikeja</div>
-        <div><div class="tr-meta-label">Sender / Receiver</div>Billy Kimber Farms / Nara Foods</div>
-        <div><div class="tr-meta-label">Load</div>${d.load}<div class="text-secondary">${d.size}</div></div>
-      </div>
-      <div class="tr-footer">
-        <div><span class="tr-meta-label">Scheduled</span><div>${d.when}</div></div>
-        <span class="oh-badge oh-badge-${d.cls}">${d.status.toUpperCase()}</span>
-        <button class="btn btn-oh btn-sm" data-action="update-status">Update Status</button>
-      </div>
-    </article>`;
+// ---------------------------------------------------------------- Requests (overview + delivery-requests)
+function requestDetails(card) {
+  const d = card.dataset;
+  showDetails(`${d.id} · ${d.load}`, [
+    ["Load", d.size], ["Pickup", d.pickup], ["Destination", d.destination],
+    ["Preferred date", d.date], ["Vehicle", d.vehicle], ["Distance", `${Number(d.km).toLocaleString("en-NG")} km`],
+    ["Instructions", d.note],
+  ]);
 }
 
-function renderOverview() {
-  const reqs = document.getElementById("request-list");
-  if (!reqs) return;
-  reqs.innerHTML = REQUESTS.map(requestCard).join("");
-  document.getElementById("active-list").innerHTML = ACTIVE.map(activeCard).join("");
-  document.getElementById("schedule-list").innerHTML = SCHEDULE.map(([n, day, t, s]) => `
-    <div class="tr-schedule-item">
-      <div class="tr-schedule-date"><strong>${n}</strong><span>${day}</span></div>
-      <div><div class="fw-medium">${t}</div><div class="text-secondary">${s}</div></div>
-    </div>`).join("");
-  document.getElementById("vehicle-list").innerHTML = VEHICLES.map((v) => `
-    <div class="tr-vehicle">
-      <span class="tr-load-icon"><i class="bi bi-truck"></i></span>
-      <div class="flex-grow-1"><strong>${v.plate}</strong><div class="text-secondary">${v.desc}</div>
-        <div class="text-secondary">Assigned deliveries <strong class="text-dark">${v.count}</strong></div></div>
-      <span class="oh-badge oh-badge-${v.cls}">${v.status}</span>
-    </div>`).join("");
-
-  // Accept / decline remove the card; the pending-requests stat follows.
-  reqs.addEventListener("click", (e) => {
+// Accept / Decline replace the buttons with the outcome; the overview tile also updates its NEW pill and count.
+function bindRequestActions(root) {
+  root.addEventListener("click", (e) => {
     const btn = e.target.closest("[data-action]");
-    if (!btn) return;
-    btn.closest("[data-request]").remove();
-    const stat = document.querySelector(".oh-stat-value");
-    if (stat) stat.textContent = reqs.children.length;
-  });
+    const card = btn && btn.closest("[data-request]");
+    if (!card) return;
+    const action = btn.dataset.action;
+    if (action === "details") return requestDetails(card);
+    if (action !== "accept" && action !== "decline") return;
 
-  // Advance a delivery's status.
-  document.getElementById("active-list").addEventListener("click", (e) => {
-    const btn = e.target.closest('[data-action="update-status"]');
-    if (!btn) return;
-    const badge = btn.closest(".tr-footer").querySelector(".oh-badge");
-    const done = badge.textContent === "IN TRANSIT";
-    badge.textContent = done ? "DELIVERED" : "IN TRANSIT";
-    badge.className = `oh-badge oh-badge-${done ? "completed" : "transit"}`;
+    const outcome = action === "accept" ? "accepted" : "declined";
+    card.dataset.outcome = outcome;
+    card.classList.toggle("is-declined", outcome === "declined");
+    const head = card.querySelector("[data-pill]");
+    const actions = card.querySelector("[data-request-actions]");
+    if (head) { head.outerHTML = pillHtml(outcome); actions.remove(); }
+    else actions.outerHTML = `<div class="tr-req-done">${pillHtml(outcome)}</div>`;
+
+    const count = document.getElementById("tr-new-count");
+    if (count) count.textContent = document.querySelectorAll("[data-request]:not([data-outcome])").length;
   });
 }
 
-document.addEventListener("DOMContentLoaded", renderOverview);
+// ---------------------------------------------------------------- Deliveries (overview + active-deliveries)
+const FLOW = ["assigned", "awaiting", "picked", "transit", "delivered"];
+const NEXT_LABEL = { awaiting: "Awaiting Pickup", picked: "Picked Up", transit: "In Transit", delivered: "Delivered" };
+
+// Refresh a delivery's pill and its primary button for the current status.
+function syncDelivery(el) {
+  const status = el.dataset.status;
+  el.querySelector("[data-pill-slot]").innerHTML = pillHtml(status);
+  const btn = el.querySelector('[data-action="advance"]');
+  const next = FLOW[FLOW.indexOf(status) + 1]; // undefined once delivered, or for completed / canceled
+  btn.hidden = !next;
+  if (next && !btn.hasAttribute("data-keep-label")) btn.textContent = `Mark ${NEXT_LABEL[next]}`;
+}
+
+function bindDeliveryActions(root, onChange = () => {}) {
+  root.querySelectorAll("[data-delivery]").forEach(syncDelivery);
+  root.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-action]");
+    const el = btn && btn.closest("[data-delivery]");
+    if (!el) return;
+    if (btn.dataset.action === "advance") {
+      const next = FLOW[FLOW.indexOf(el.dataset.status) + 1];
+      if (!next) return;
+      el.dataset.status = next;
+      syncDelivery(el);
+      onChange();
+    }
+    if (btn.dataset.action === "details") {
+      const d = el.dataset;
+      showDetails(`${d.id} · Order ${d.order}`, [
+        ["Status", PILL_LABELS[d.status]], ["Product", d.product], ["Quantity", d.qty],
+        ["Pickup", d.pickup], ["Destination", d.destination], ["Schedule", d.sched],
+        ["Vehicle", d.vehicle], ["Sender", d.sender], ["Receiver", d.receiver],
+      ]);
+    }
+  });
+}
+
+// ---------------------------------------------------------------- Overview
+function initOverview() {
+  bindRequestActions(document);
+  bindDeliveryActions(document.getElementById("tr-active-list"));
+}
+
+// ---------------------------------------------------------------- Delivery Requests
+function initRequests() {
+  const list = document.getElementById("tr-req-list");
+  bindRequestActions(list);
+  const cards = [...list.querySelectorAll("[data-request]")];
+  const empty = document.getElementById("tr-req-empty");
+  const search = document.getElementById("tr-req-search");
+  const f = {
+    state: document.getElementById("tr-f-state"),
+    category: document.getElementById("tr-f-category"),
+    km: document.getElementById("tr-f-km"),
+    kg: document.getElementById("tr-f-kg"),
+    date: document.getElementById("tr-f-date"),
+  };
+  const inBucket = (value, bucket, low, high) =>
+    bucket === "all" || (bucket === `lt${low}` ? value < low : bucket === `gt${high}` ? value > high : value >= low && value <= high);
+
+  const apply = () => {
+    const q = search.value.trim().toLowerCase();
+    let shown = 0;
+    cards.forEach((c) => {
+      const d = c.dataset;
+      const ok = (f.state.value === "all" || d.state === f.state.value)
+        && (f.category.value === "all" || d.category === f.category.value)
+        && (f.date.value === "all" || d.iso === f.date.value)
+        && inBucket(+d.km, f.km.value, 100, 500)
+        && inBucket(+d.kg, f.kg.value, 1000, 5000)
+        && (!q || c.textContent.toLowerCase().includes(q));
+      c.hidden = !ok;
+      if (ok) shown++;
+    });
+    empty.hidden = shown > 0;
+  };
+  [search, ...Object.values(f)].forEach((el) => el.addEventListener("input", apply));
+}
+
+// ---------------------------------------------------------------- Active Deliveries
+function initActive() {
+  const list = document.getElementById("tr-dlist");
+  const empty = document.getElementById("tr-dempty");
+  const tabs = [...document.querySelectorAll(".tr-tab")];
+  let current = "all";
+
+  const apply = () => {
+    let shown = 0;
+    list.querySelectorAll("[data-delivery]").forEach((el) => {
+      const ok = current === "all" || el.dataset.status === current;
+      el.hidden = !ok;
+      if (ok) shown++;
+    });
+    empty.hidden = shown > 0;
+  };
+  bindDeliveryActions(list, apply);
+  tabs.forEach((tab) => tab.addEventListener("click", () => {
+    current = tab.dataset.filter;
+    tabs.forEach((t) => t.classList.toggle("active", t === tab));
+    apply();
+  }));
+
+  // History row menu
+  document.querySelector(".tr-table tbody").addEventListener("click", (e) => {
+    if (e.target.closest('[data-action="payment"]')) location.href = "/transporter/earnings.html";
+  });
+  apply();
+}
+
+// ---------------------------------------------------------------- Vehicles
+function initVehicles() {
+  const vehicles = JSON.parse(document.getElementById("tr-vehicles-data").textContent);
+  const grid = document.getElementById("tr-vehicle-grid");
+  const empty = document.getElementById("tr-vehicle-empty");
+  const form = document.getElementById("tr-vehicle-form");
+  const modalEl = document.getElementById("tr-vehicle-modal");
+  const FIELDS = ["plate", "capacity", "kind", "area", "description", "status"];
+
+  const render = () => {
+    grid.innerHTML = vehicles.map((v, i) => `
+      <article class="tr-vcard">
+        <div class="tr-vtop"><span class="tr-icon-sq soft lg"><i class="bi bi-truck-front"></i></span>${pillHtml(v.status)}</div>
+        <div class="tr-vcode">${esc(v.id)}</div>
+        <h2 class="tr-vname">${esc(v.plate)}</h2>
+        <div class="tr-vkind">${esc(v.kind)}</div>
+        <dl class="tr-vrows">
+          <div><dt>Capacity</dt><dd>${esc(v.capacity)}</dd></div>
+          <div><dt>Operating area</dt><dd>${esc(v.area)}</dd></div>
+          <div><dt>Description</dt><dd>${esc(v.description)}</dd></div>
+          <div class="sep"><dt>Assigned deliveries</dt><dd>${esc(v.assigned)}</dd></div>
+        </dl>
+        <button type="button" class="tr-btn-outline block" data-edit="${i}">View Vehicle</button>
+      </article>`).join("");
+    empty.hidden = vehicles.length > 0;
+  };
+
+  const open = (index) => {
+    form.reset();
+    const v = vehicles[index];
+    document.getElementById("tr-vehicle-title").textContent = v ? `Vehicle ${v.id}` : "Add Vehicle";
+    form.elements.index.value = v ? index : "";
+    if (v) FIELDS.forEach((k) => (form.elements[k].value = v[k]));
+    modalFor(modalEl).show();
+  };
+  document.querySelector("[data-add-vehicle]").addEventListener("click", () => open(null));
+  grid.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-edit]");
+    if (btn) open(+btn.dataset.edit);
+  });
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+    const data = Object.fromEntries(FIELDS.map((k) => [k, form.elements[k].value.trim()]));
+    if (form.elements.index.value === "") {
+      const n = Math.max(0, ...vehicles.map((v) => +v.id.replace(/\D/g, ""))) + 1;
+      vehicles.push({ id: "VEH-" + String(n).padStart(2, "0"), assigned: 0, ...data });
+    } else {
+      Object.assign(vehicles[+form.elements.index.value], data);
+    }
+    modalFor(modalEl).hide();
+    render();
+  });
+  render();
+}
