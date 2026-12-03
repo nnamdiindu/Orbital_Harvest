@@ -1,23 +1,20 @@
-{% extends "onboarding/_shell.html" %}
-{% from "onboarding/_macros.html" import next_button, page_header, switch_row %}
-{% set step = 4 %}
+{% extends "onboarding/_split.html" %}
+{% from "onboarding/_macros.html" import next_button %}
 {% set back_href = "/onboarding/step-3.html" %}
-{% block title %}Preferences{% endblock %}
+{% block title %}Set up your profile{% endblock %}
 
 {% block header %}
-  {{ page_header("Make it yours", "What are you interested in?", "Pick as many as you like. You can change these later in settings.", title_id="ob-pref-title") }}
+  <p class="ob-eyebrow mb-0" id="ob-step-eyebrow">Farmer profile - 1 of 2</p>
+  <h1 class="ob-heading ob-title mb-0">Set up your profile</h1>
+  <p class="ob-lead mb-0" id="ob-step-lead">Keep it brief for now. You can update your farmer profile later.</p>
 {% endblock %}
 
 {% block content %}
-<section class="ob-card ob-narrow d-flex flex-column gap-4">
-  <div class="ob-chips" id="ob-interests" role="group" aria-label="Interests"></div>
-  <div>
-    <h2 class="h6 fw-bold mb-2" style="color:var(--ob-green-dark)">Notifications</h2>
-    {{ switch_row("n-sms", "sms", "SMS alerts for orders and deliveries", checked=true) }}
-    {{ switch_row("n-prices", "prices", "Market price updates", checked=true) }}
-    {{ switch_row("n-weather", "weather", "Weather and agricultural advisories") }}
-  </div>
-</section>
+{# Fields are rendered by onboarding.js from the role's config (step "profile"). #}
+<form class="ob-form" id="ob-step-form" data-step="profile" novalidate>
+  <div class="ob-form-grid" id="ob-step-fields"></div>
+  <div class="ob-farm-card" id="ob-farm-card" hidden></div>
+</form>
 {% endblock %}
 
-{% block footer_actions %}{{ next_button("/onboarding/step-5.html") }}{% endblock %}
+{% block footer_actions %}{{ next_button("/onboarding/step-5.html", "Save and Continue", disabled=true) }}{% endblock %}

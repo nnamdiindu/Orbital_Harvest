@@ -1,0 +1,26 @@
+{#
+  Split layout for onboarding steps 3-5: photo on the left, topbar + header + form + footer on the right.
+  Child pages set {% set back_href = "..." %} and fill the blocks: title, header, content, footer_actions.
+#}
+{% extends "onboarding/base.html" %}
+
+{% block body %}
+<main class="ob-split">
+  <img class="ob-split-img" src="/static/img/onboarding/farmer-side.jpg" alt="A farmer checking crops on a tablet inside a greenhouse">
+  <div class="ob-split-main">
+    {% include "onboarding/_topbar.html" %}
+
+    <header class="ob-split-header">
+      {% block header %}{% endblock %}
+    </header>
+
+    {% block content %}{% endblock %}
+
+    <footer class="ob-split-footer">
+      <a class="ob-back" href="{{ back_href }}"><img src="/static/img/onboarding/arrow-left.svg" width="24" alt="">Back</a>
+      {% block footer_actions %}{% endblock %}
+    </footer>
+    {% block after_footer %}{% endblock %}
+  </div>
+</main>
+{% endblock %}

@@ -1,18 +1,20 @@
-{% extends "onboarding/_shell.html" %}
+{% extends "onboarding/_split.html" %}
 {% from "onboarding/_macros.html" import next_button %}
-{% set step = 5 %}
 {% set back_href = "/onboarding/step-4.html" %}
-{% block title %}You're all set{% endblock %}
+{% block title %}Add operational details{% endblock %}
 
 {% block header %}
-  <div class="ob-done-badge mb-2"><img src="/static/img/onboarding/check.svg" alt=""></div>
-  <p class="ob-eyebrow mb-0">Welcome aboard</p>
-  <h1 class="ob-heading ob-title mb-0">You’re all set, <span class="ob-accent" id="ob-first-name">friend</span></h1>
-  <p class="ob-lead mb-0">Your <span id="ob-role-name">Farmer</span> workspace is ready. Here’s a summary of what we set up.</p>
+  <p class="ob-eyebrow mb-0" id="ob-step-eyebrow">Farmer profile - 2 of 2</p>
+  <h1 class="ob-heading ob-title mb-0">Add operational details</h1>
+  <p class="ob-lead mb-0" id="ob-step-lead">Keep it brief for now. You can update your farmer profile later.</p>
 {% endblock %}
 
 {% block content %}
-<section class="ob-card ob-narrow"><dl class="ob-summary" id="ob-summary"></dl></section>
+{# Fields are rendered by onboarding.js from the role's config (step "operations"). #}
+<form class="ob-form" id="ob-step-form" data-step="operations" novalidate>
+  <div class="ob-form-grid" id="ob-step-fields"></div>
+  <div class="ob-farm-card" id="ob-farm-card" hidden></div>
+</form>
 {% endblock %}
 
-{% block footer_actions %}{{ next_button("/farmer/overview.html", "Go to my workspace", id=none, finish=true) }}{% endblock %}
+{% block footer_actions %}{{ next_button("/farmer/overview.html", "Save and Continue", finish=true) }}{% endblock %}
