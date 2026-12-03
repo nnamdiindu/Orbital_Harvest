@@ -1,0 +1,385 @@
+{% from "landing/_icons.html" import icon %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Orbital Harvest | Building a Smarter, More Connected Agricultural Future</title>
+  <meta name="description" content="Orbital Harvest brings farmers, buyers, transporters and agricultural experts together through intelligent technology, trusted transactions and accessible digital services.">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <link href="/static/css/landing.css" rel="stylesheet">
+</head>
+<body class="lp">
+
+{# Rounded parallelogram masks (objectBoundingBox units) for the two slanted hero photos. #}
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <clipPath id="clip-slant-down" clipPathUnits="objectBoundingBox"><path d="M0.0616,0 L0.7983,0 Q0.8599,0 0.8754,0.1103 L0.9845,0.8897 Q1,1 0.9384,1 L0.2913,1 Q0.2297,1 0.2056,0.8951 L0.0241,0.1049 Q0,0 0.0616,0 Z"/></clipPath>
+    <clipPath id="clip-slant-up" clipPathUnits="objectBoundingBox"><path d="M0.2913,0 L0.9384,0 Q1,0 0.9845,0.1103 L0.8754,0.8897 Q0.8599,1 0.7983,1 L0.0616,1 Q0,1 0.0241,0.8951 L0.2056,0.1049 Q0.2297,0 0.2913,0 Z"/></clipPath>
+  </defs>
+</svg>
+
+<header class="lp-header" id="top">
+  <div class="lp-container lp-nav">
+    <a href="#top" class="lp-logo" aria-label="Orbital Harvest home"><img src="/static/img/onboarding/logo.svg" alt="Orbital Harvest"></a>
+    <nav class="lp-links" id="lp-links" aria-label="Main">
+      <a href="#top" class="active" data-spy="top">Home</a>
+      <a href="#platform" data-spy="platform">Platform</a>
+      <a href="#solutions" data-spy="solutions">Solutions</a>
+      <a href="#how-it-works" data-spy="how-it-works">How It Works</a>
+      <div class="lp-links-mobile">
+        <a href="/farmer/overview.html">Sign In</a>
+        <a href="/onboarding/step-1.html" class="lp-btn lp-btn-primary">Join Orbital</a>
+      </div>
+    </nav>
+    <div class="lp-nav-actions">
+      <a href="/farmer/overview.html" class="lp-signin">Sign In</a>
+      <a href="/onboarding/step-1.html" class="lp-btn lp-btn-primary lp-btn-md">Join Orbital</a>
+    </div>
+    <button class="lp-burger" id="lp-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="lp-links"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+  {# ---------- Hero ---------- #}
+  <section class="lp-hero">
+    <div class="lp-container lp-hero-grid">
+      <div class="lp-hero-copy">
+        <span class="lp-badge">{{ icon("sprout", 16) }} The Future of Agricultural Supply Chains</span>
+        <h1>Building a Smarter, More Connected <span>Agricultural Future</span></h1>
+        <p class="lp-hero-lead">Orbital Harvest brings farmers, buyers, transporters and agricultural experts together through intelligent technology, trusted transactions and accessible digital services.</p>
+        <div class="lp-hero-actions">
+          <a href="#platform" class="lp-btn lp-btn-primary lp-btn-pill">Explore the Platform {{ icon("arrow", 22) }}</a>
+          <a href="/onboarding/step-1.html" class="lp-btn lp-btn-outline lp-btn-pill">Join the Orbital Network</a>
+        </div>
+      </div>
+      <div class="lp-collage" aria-hidden="false">
+        <img class="lp-photo lp-photo-seedling" src="/static/img/landing/hero-seedling.jpg" alt="Hands holding a seedling in soil with agricultural data overlays">
+        <div class="lp-shape lp-shape-greenhouse"><img src="/static/img/landing/hero-greenhouse.jpg" alt="Farm worker carrying a crate of fresh greens in a greenhouse"></div>
+        <img class="lp-photo lp-photo-laptop" src="/static/img/landing/hero-laptop.jpg" alt="Two farmers reviewing information on a laptop">
+        <div class="lp-shape lp-shape-market"><img src="/static/img/landing/hero-market.jpg" alt="A trader weighing fresh produce for a customer"></div>
+      </div>
+    </div>
+  </section>
+
+  {# ---------- Stakeholders ---------- #}
+  <section class="lp-section lp-section-cream" id="solutions">
+    <div class="lp-container">
+      <div class="lp-head">
+        <p class="lp-eyebrow">Built around every stakeholder</p>
+        <h2>One Ecosystem. Multiple Possibilities</h2>
+        <p class="lp-lead">Whether you grow, buy, transport or support agricultural production, Orbital Harvest gives you the tools to participate in a more connected agricultural value chain.</p>
+      </div>
+      <div class="lp-cards-3">
+        {% for role, title, desc in [
+          ("farmer", "Farmers", "Manage farms, list agricultural products and access market opportunity."),
+          ("buyer", "Buyers", "Discover agricultural products, compare listings and purchase directly."),
+          ("transporter", "Transporters", "Access delivery requests and coordinate agricultural transportation."),
+          ("admin", "Administrators", "Monitor platform activities, transactions and agricultural operations.") ] %}
+        <article class="lp-role-card">
+          <span class="lp-watermark" aria-hidden="true"></span>
+          <span class="lp-role-icon"><img src="/static/img/onboarding/icon-{{ role }}.svg" alt=""></span>
+          <h3>{{ title }}</h3>
+          <p>{{ desc }}</p>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  {# ---------- Platform overview ---------- #}
+  <section class="lp-section lp-section-cream lp-section-after" id="platform">
+    <div class="lp-container">
+      <div class="lp-head lp-head-wide">
+        <p class="lp-eyebrow">The Orbital Harvest platform</p>
+        <h2>Everything Agriculture Needs. Connected in One Place</h2>
+        <p class="lp-lead">Orbital Harvest integrates the essential services of the agricultural supply chain into one intelligent platform. Designed as shared digital infrastructure for a stronger, more transparent and more accessible agricultural economy.</p>
+      </div>
+      <div class="lp-cards-3 lp-platform">
+        {% for img, alt, title, desc in [
+          ("marketplace", "Shoppers choosing fresh produce at a market stall", "Agricultural Marketplace", "Discover agricultural products, explore listings, compare prices and connect with farmers across the agricultural value chain."),
+          ("ai-assistant", "A farmer using a tablet in a greenhouse", "AI Agricultural Assistant", "Get contextual agricultural information, practical guidance and intelligent recommendations through a conversational AI assistant."),
+          ("logistics", "A warehouse worker scanning goods beside a screen", "Smart Logistics", "Connect agricultural products with transporters, coordinate deliveries and optimize routes for more efficient movement of goods."),
+          ("payments", "A woman making a digital payment on her phone", "Secure Transactions", "Make digital payments and benefits from an escrow-based transaction process designed to protect buyers and sellers."),
+          ("intelligence", "A scientist reviewing crop data in a laboratory", "Agricultural Intelligence", "Understand market information, explore demand and supply trends, and access data-driven agricultural insights."),
+          ("channels", "Three young men using mobile phones outdoors", "Multi-Channel Access", "Access essential agricultural services through web, mobile, USSD, SMS and voice-based interfaces.") ] %}
+        <article class="lp-platform-card">
+          <img src="/static/img/landing/platform-{{ img }}.jpg" alt="{{ alt }}" loading="lazy">
+          <h3>{{ title }}</h3>
+          <p>{{ desc }}</p>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  {# ---------- AI assistant ---------- #}
+  <section class="lp-section lp-ai" id="ai-assistant">
+    <div class="lp-container">
+      <div class="lp-head lp-head-wide">
+        <p class="lp-eyebrow">Intelligence that works for agriculture</p>
+        <h2>More Than Information Intelligent Agricultural Guidance</h2>
+        <p class="lp-lead">Orbital Harvest integrates Generative AI and Retrieval-Augmented Generation to provide context-aware agricultural assistance grounded in authorized agricultural knowledge.</p>
+      </div>
+      <div class="lp-ai-grid">
+        <ol class="lp-ai-list">
+          {% for n, ic, title, desc in [
+            ("01", "chat-dots", "Conventional agricultural assistance", "Ask natural-language questions and receive relevant agricultural information."),
+            ("02", "ai", "Knowledge-grounded responses", "The AI assistant retrieves relevant information from an agricultural knowledge base before generating specialized."),
+            ("03", "chart-window", "Agricultural decision support", "Get assistance interpreting agricultural, marketplace and supply-chain information."),
+            ("04", "languages", "Multilingual assistance", "Support communication and agricultural information in English and selected Nigerian Languages, including Hausa, Yoruba and Igbo.") ] %}
+          <li>
+            <div class="lp-ai-side"><span class="lp-ai-num">{{ n }}</span><span class="lp-ai-icon">{{ icon(ic, 24) }}</span></div>
+            <div><h3>{{ title }}</h3><p>{{ desc }}</p></div>
+          </li>
+          {% endfor %}
+        </ol>
+
+        <div class="lp-chat" aria-label="Orbital AI Assistant example conversation">
+          <div class="lp-chat-head">
+            <span class="lp-chat-logo">{{ icon("ai", 30) }}</span>
+            <div><strong>Orbital AI Assistant</strong><span class="lp-online"><i></i>Online</span></div>
+            <span class="lp-chat-badge">Knowledge grounded</span>
+          </div>
+          <div class="lp-chat-body" id="lp-chat-body" aria-live="polite">
+            <div class="lp-msg lp-msg-user">What should I consider before planting tomatoes?</div>
+            <div class="lp-msg-row"><span class="lp-chat-avatar">{{ icon("ai", 20) }}</span><div class="lp-msg lp-msg-ai">Before planting tomatoes, consider your soil condition, suitable varieties, water availability, planting season and access to reliable agricultural inputs. I can help you explore each area.</div></div>
+          </div>
+          <div class="lp-chat-foot">
+            <p class="lp-chat-label">Suggested questions</p>
+            <div class="lp-chat-chips">
+              <button type="button" data-ask="improve">How do I improve crop yield?</button>
+              <button type="button" data-ask="prices">What affects tomato market prices?</button>
+              <button type="button" data-ask="buyers">How can I find buyers for my produce?</button>
+            </div>
+            <form class="lp-chat-input" id="lp-chat-form">
+              <input type="text" id="lp-chat-text" placeholder="Ask Orbital anything about agriculture..." autocomplete="off" maxlength="200" aria-label="Ask Orbital anything about agriculture">
+              <button type="submit" aria-label="Send">{{ icon("send", 22) }}</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {# ---------- How it works ---------- #}
+  <section class="lp-section lp-section-light" id="how-it-works">
+    <div class="lp-container">
+      <div class="lp-head">
+        <p class="lp-eyebrow">A connected agricultural workflow</p>
+        <h2>From Farm to Market. Simplified</h2>
+        <p class="lp-lead">Orbital Harvest connects the different stages of agricultural commerce through an integrated digital workflow</p>
+      </div>
+      <div class="lp-steps">
+        {% for n, title, desc in [
+          ("01", "Register And Connect", "Farmers, buyers and transporters create accounts and establish their profiles."),
+          ("02", "Discover And Trade", "Farmers list available products while buyers search, compare and place orders."),
+          ("03", "Pay And Coordinate", "Payments are processed, transaction funds enter the escrow workflow and transporters are assigned."),
+          ("04", "Deliver And Confirm", "Products are delivered, buyers confirm receipt and the transaction progresses towards completion.") ] %}
+        <article class="lp-step">
+          <div class="lp-step-body">
+            <span class="lp-step-num" aria-hidden="true">{{ n }}</span>
+            <h3>{{ title }}</h3>
+            <p>{{ desc }}</p>
+          </div>
+          <div class="lp-step-foot"><span>Step</span><strong>{{ n }}</strong></div>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  {# ---------- Access channels ---------- #}
+  <section class="lp-section lp-section-cream" id="access">
+    <div class="lp-container">
+      <div class="lp-head">
+        <p class="lp-eyebrow">Inclusive digital access</p>
+        <h2>Agricultural Technology Should Be Accessible to Everyone</h2>
+        <p class="lp-lead">Not every agricultural stakeholder has access to smartphone or reliable internet connection. Orbital Harvest is designed around multiple access channels to make essential agricultural services more inclusive.</p>
+      </div>
+
+      {% set channels = [
+        ("web", "Web Portal", "globe", true, "Comprehensive access to marketplace services, dashboards, profiles and AI assistance.", "/static/img/landing/web-portal.jpg"),
+        ("mobile", "Mobile Application", "phone", true, "Manage your farm, listings, orders and deliveries from your phone, wherever you are.", none),
+        ("ussd", "USSD", "hash", false, "Reach essential marketplace services from any mobile phone using simple USSD codes, with no smartphone or data needed.", none),
+        ("sms", "SMS", "message", false, "Receive order, payment and delivery updates by text message, even in low-connectivity areas.", none),
+        ("voice", "Voice / IVR", "mic", false, "Voice-guided services for stakeholders who prefer to talk rather than type.", none),
+      ] %}
+      <div class="lp-tabs" role="tablist" aria-label="Access channels">
+        {% for id, name, ic, live, desc, img in channels %}
+        <button class="lp-tab{{ ' active' if loop.first }}" role="tab" id="tab-{{ id }}" aria-selected="{{ 'true' if loop.first else 'false' }}" aria-controls="panel-{{ id }}" data-tab="{{ id }}" type="button">
+          <span class="lp-tab-icon">{{ icon(ic, 22) }}</span>
+          <span class="lp-tab-name">{{ name }}</span>
+          <span class="lp-pill {{ 'lp-pill-live' if live else 'lp-pill-soon' }}">{{ 'Available Now' if live else 'Coming Soon' }}</span>
+        </button>
+        {% endfor %}
+      </div>
+
+      {% for id, name, ic, live, desc, img in channels %}
+      <div class="lp-panel" role="tabpanel" id="panel-{{ id }}" aria-labelledby="tab-{{ id }}"{{ '' if loop.first else ' hidden' }}>
+        <div class="lp-panel-copy">
+          <span class="lp-pill lp-pill-outline {{ 'lp-pill-live' if live else 'lp-pill-soon' }}">{{ 'Available Now' if live else 'Coming Soon' }}</span>
+          <h3>{{ name }}</h3>
+          <p>{{ desc }}</p>
+          <hr>
+          <div class="lp-note"><span class="lp-tab-icon">{{ icon(ic, 22) }}</span><span>Different devices. Different levels of connectivity. One connected agricultural ecosystem.</span></div>
+        </div>
+        {% if img %}
+        <img class="lp-panel-img" src="{{ img }}" alt="Orbital Harvest farmer dashboard open on a laptop">
+        {% else %}
+        <div class="lp-panel-img lp-panel-art" aria-hidden="true">{{ icon(ic, 96) }}</div>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  {# ---------- Marketplace ---------- #}
+  <section class="lp-section lp-section-light" id="marketplace">
+    <div class="lp-container">
+      <div class="lp-head">
+        <p class="lp-eyebrow">The agricultural marketplace</p>
+        <h2>Better Market Access Starts Here</h2>
+        <p class="lp-lead">Discover agricultural products, explore available quantities and connect with farmers through a centralized marketplace.</p>
+      </div>
+
+      <label class="lp-search">{{ icon("search", 26) }}<input type="search" id="lp-search" placeholder="Search produce or state" autocomplete="off" aria-label="Search produce or state"></label>
+      <div class="lp-filters" role="group" aria-label="Product category">
+        {% for c in ["All products", "Vegetables", "Grains", "Roots"] %}
+        <button type="button" class="lp-filter{{ ' active' if loop.first }}" data-category="{{ 'all' if loop.first else c }}">{{ c }}</button>
+        {% endfor %}
+      </div>
+
+      <div class="lp-products" id="lp-products">
+        {% for img, category, qty, name, price, farmer, state in [
+          ("tomatoes", "Vegetables", 300, "Fresh Tomatoes", "1,250", "Chinedu Okafor", "Benue State"),
+          ("cassava", "Roots", 250, "Cassava", "185,000", "Jane Matthew", "Enugu State"),
+          ("pepper", "Vegetables", 450, "Fresh Pepper", "2,100", "Angelo Faith", "Lagos State"),
+          ("maize", "Grains", 180, "Yellow Maize", "45,000", "Peter Lawrence", "Kaduna") ] %}
+        <article class="lp-product" data-category="{{ category }}" data-search="{{ (name ~ ' ' ~ state ~ ' ' ~ category)|lower }}">
+          <div class="lp-product-img">
+            <img src="/static/img/landing/product-{{ img }}.jpg" alt="{{ name }}" loading="lazy">
+            <span class="lp-avail"><i></i>Available</span>
+          </div>
+          <div class="lp-product-body">
+            <div class="lp-product-meta"><span>{{ category }}</span><span>{{ qty }} kg available</span></div>
+            <h3>{{ name }}</h3>
+            <p class="lp-price"><strong>₦{{ price }}</strong> per kg</p>
+            <div class="lp-farmer">
+              <span class="lp-avatar">{{ farmer[0] }}</span>
+              <div><strong>{{ farmer }}</strong><span>{{ icon("pin", 14) }}{{ state }}</span></div>
+            </div>
+            <a href="/buyer/marketplace.html" class="lp-btn lp-btn-primary lp-btn-pill lp-btn-block">View Product</a>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+      <p class="lp-empty" id="lp-empty" hidden>No products match your search.</p>
+    </div>
+  </section>
+
+  {# ---------- Logistics ---------- #}
+  <section class="lp-section lp-section-light lp-section-tight">
+    <div class="lp-container">
+      <div class="lp-head">
+        <p class="lp-eyebrow">Logistics and supply chain</p>
+        <h2>Moving Agricultural Products More Efficiently</h2>
+        <p class="lp-lead">Orbital Harvest brings farmers, buyers and transporters together to improve delivery coordination across the agricultural supply chain.</p>
+      </div>
+      <img class="lp-map" src="/static/img/landing/logistics-map.jpg" alt="A delivery van following a route between pickup and drop-off points on a map" loading="lazy">
+      <ul class="lp-features">
+        {% for ic, text in [("truck", "Transporter assignment"), ("package", "Pickup and delivery coordination"), ("pin", "Geographic farm and market information"), ("route", "Route optimization"), ("check-circle", "Delivery status updates")] %}
+        <li><span class="lp-feature-icon">{{ icon(ic, 16) }}</span>{{ text }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </section>
+
+  {# ---------- Security ---------- #}
+  <section class="lp-section lp-section-light lp-section-tight">
+    <div class="lp-container">
+      <div class="lp-head">
+        <p class="lp-eyebrow">Security and transaction trust</p>
+        <h2>Every Transaction Deserves Transparency</h2>
+        <p class="lp-lead">Orbital Harvest is designed to support more secure and accountable agricultural commerce through electronic payments, escrow-based transaction processing and auditable transaction records.</p>
+      </div>
+      <div class="lp-trust">
+        {% for ic, title, desc in [
+          ("card", "Secure Digital Payments", "Integrated payment processing"),
+          ("shield", "Escrow Protection", "Transaction funds are held and released according to predefined conditions."),
+          ("kanban", "Transaction Transparency", "Track order, payment and delivery status.") ] %}
+        <article class="lp-trust-card">
+          <span class="lp-trust-icon">{{ icon(ic, 26) }}</span>
+          <div><h3>{{ title }}</h3><p>{{ desc }}</p></div>
+        </article>
+        {% endfor %}
+      </div>
+
+      <div class="lp-order">
+        <div class="lp-order-head">
+          <div><p class="lp-eyebrow">Protected transaction</p><h3>Order #ORB-2048</h3></div>
+          <div class="lp-order-value"><span>Order Value</span><strong>₦325,800</strong></div>
+        </div>
+        <ol class="lp-timeline">
+          {% for title, state in [("Order Created", "done"), ("Payment Confirmed", "done"), ("Escrow", "current"), ("Delivery Confirmed", "pending"), ("Transaction Completed", "pending")] %}
+          <li class="{{ state }}">
+            <span class="lp-dot">{% if state == 'done' %}{{ icon("check", 18) }}{% else %}0{{ loop.index }}{% endif %}</span>
+            <strong>{{ title }}</strong>
+            <em>{{ 'Confirmed' if state == 'done' else 'Current Stage' if state == 'current' else 'Pending' }}</em>
+          </li>
+          {% endfor %}
+        </ol>
+        <p class="lp-order-foot">{{ icon("file", 18) }} Order, payment and delivery events create a clear transaction record for the participants involved.</p>
+      </div>
+    </div>
+  </section>
+
+  {# ---------- Call to action ---------- #}
+  <section class="lp-cta">
+    <div class="lp-container">
+      <p class="lp-eyebrow">Join the connected ecosystem</p>
+      <h2>Let’s Build a Better Connected Agricultural Future</h2>
+      <p class="lp-cta-lead">Be part of an ecosystem transforming how agricultural stakeholders access information, connect to markets and coordinate the supply chain.</p>
+      <div class="lp-cta-actions">
+        <a href="/onboarding/step-1.html" class="lp-btn lp-btn-white lp-btn-pill">Join the Orbital Network {{ icon("arrow", 22) }}</a>
+        <a href="#" class="lp-btn lp-btn-primary lp-btn-pill lp-btn-ring">Partner With Us</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="lp-footer">
+  <div class="lp-container">
+    <div class="lp-footer-top">
+      <div class="lp-footer-brand">
+        <img src="/static/img/onboarding/logo.svg" alt="Orbital Harvest">
+        <p>Connecting agricultural stakeholders through intelligent technology, inclusive access and trusted supply chain services.</p>
+        <div class="lp-social">
+          <a href="#" aria-label="Instagram">{{ icon("instagram", 20) }}</a>
+          <a href="#" aria-label="X">{{ icon("x", 20) }}</a>
+          <a href="#" aria-label="Facebook">{{ icon("facebook", 20) }}</a>
+        </div>
+      </div>
+      <nav class="lp-footer-links" aria-label="Footer">
+        {% for heading, items in [
+          ("Platform", [("Marketplace", "#marketplace"), ("AI Assistant", "#ai-assistant"), ("Logistics", "#"), ("Transactions", "#")]),
+          ("Solutions", [("For Farmers", "#"), ("For Buyers", "#"), ("For Transporters", "#"), ("For Agricultural Partners", "#")]),
+          ("Company", [("About Orbital", "#"), ("Contact", "#"), ("Partnerships", "#")]),
+          ("Resources", [("Help Center", "#"), ("Agricultural Insights", "#"), ("FAQs", "#")]) ] %}
+        <div>
+          <h4>{{ heading }}</h4>
+          <ul>{% for label, href in items %}<li><a href="{{ href }}">{{ label }}</a></li>{% endfor %}</ul>
+        </div>
+        {% endfor %}
+      </nav>
+    </div>
+    <div class="lp-footer-bottom">
+      <span>© 2026 Orbital Harvest. All rights reserved.</span>
+      <span class="lp-footer-legal"><a href="#">Privacy Policy</a><a href="#">Terms of Service</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="/static/js/landing.js"></script>
+</body>
+</html>
